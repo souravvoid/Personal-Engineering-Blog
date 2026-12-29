@@ -1,21 +1,23 @@
 ---
-import HeroMesh from '../components/HeroMesh.astro';
+import HeroArt from '../components/HeroArt.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found">
 	<section class="page-header">
-		<HeroMesh />
-		<div class="container">
-			<p class="eyebrow">404</p>
-			<h1 class="page-title">Page not found</h1>
-			<p class="page-description">
-				The page you were looking for does not exist or has moved.
-			</p>
-			<div class="not-found-links">
-				<a href="/">Go home</a>
-				<a href="/search">Search the guides</a>
+		<div class="container page-header-layout">
+			<div class="page-header-copy">
+				<p class="eyebrow">404</p>
+				<h1 class="page-title">Page not found</h1>
+				<p class="page-description">
+					The page you were looking for does not exist or has moved.
+				</p>
+				<div class="not-found-links">
+					<a href="/">Go home</a>
+					<a href="/search">Search the guides</a>
+				</div>
 			</div>
+			<HeroArt />
 		</div>
 	</section>
 </BaseLayout>

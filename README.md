@@ -10,9 +10,10 @@ All code examples in articles are **Python or TypeScript only**. A build-time va
 
 - [Astro](https://astro.build) with MDX and static output
 - TypeScript
-- Plain CSS with design tokens (no UI framework)
-- Inter Variable and Geist Mono via Fontsource (self-hosted)
+- Plain CSS with design tokens (no UI framework), Neubrutalist visual system with a four-colour palette and hard borders/shadows
+- System UI font stack for body and UI, with JetBrains Mono via Fontsource (self-hosted) for code and metadata
 - Static client-side search over `/search-index.json`
+- Palette-only custom Shiki theme for syntax-highlighted code blocks
 
 No database, CMS, server runtime, analytics, or third-party scripts.
 
@@ -77,7 +78,7 @@ def retry(attempt: int) -> bool:
 ```
 ````
 
-Anything else — `bash`, `json`, `yaml`, `text`, or a fence with no language — fails `npm run validate:content` and the build.
+Anything else — `bash`, `json`, `yaml`, `text`, or a fence with no language — fails `npm run validate:content` and the build. Code blocks are highlighted with the custom palette-only Shiki theme in `src/lib/shiki-theme.mjs`; keep it consistent with the four design tokens.
 
 ### Callouts
 
@@ -127,7 +128,7 @@ src/
   content/articles/    MDX articles (empty at launch)
   data/                Categories, featured order, site metadata
   layouts/             Base HTML layout
-  lib/                 Article helpers, search, search index, date formatting, code-fence remark plugin
+  lib/                 Article helpers, search, search index, date formatting, code-fence remark plugin, Shiki theme
   pages/               Home, search, category and article routes, 404, search-index.json
   styles/global.css    Design tokens and all site styles
   content.config.ts    Content collection schema

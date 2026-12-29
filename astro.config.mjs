@@ -3,6 +3,7 @@ import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import { defineConfig } from 'astro/config';
 import { remarkRestrictCodeLanguages } from './src/lib/remark-code-languages.mjs';
+import { neubrutalistTheme } from './src/lib/shiki-theme.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,7 +16,7 @@ export default defineConfig({
 			remarkPlugins: [remarkRestrictCodeLanguages],
 		}),
 		shikiConfig: {
-			theme: 'github-light',
+			theme: neubrutalistTheme,
 			wrap: true,
 		},
 	},

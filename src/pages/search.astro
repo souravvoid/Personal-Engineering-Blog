@@ -1,5 +1,5 @@
 ---
-import HeroMesh from '../components/HeroMesh.astro';
+import HeroArt from '../components/HeroArt.astro';
 import SearchPrompt from '../components/SearchPrompt.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -9,18 +9,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	description="Search Sourav's engineering guides on system design, operating systems, and AI engineering."
 >
 	<section class="page-header page-header-search">
-		<HeroMesh />
-		<div class="container">
-			<p class="eyebrow">Search</p>
-			<h1 class="page-title page-title-search">What do you want to understand?</h1>
-			<p class="page-description">Search every guide by question or topic.</p>
-			<SearchPrompt compact />
+		<div class="container page-header-layout">
+			<div class="page-header-copy">
+				<p class="eyebrow">Search</p>
+				<h1 class="page-title page-title-search">What do you want to understand?</h1>
+				<p class="page-description">Search every guide by question or topic.</p>
+				<SearchPrompt compact />
+			</div>
+			<HeroArt />
 		</div>
 	</section>
 
 	<section class="section section-soft section-search-results" aria-label="Search results">
 		<div class="container container-narrow">
-			<p id="search-status" class="search-status" role="status" aria-live="polite">Loading guides…</p>
+			<div id="search-status-panel" class="search-status-panel" data-state="loading">
+				<span class="search-status-icon" aria-hidden="true">
+					<svg class="icon-search" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<circle cx="11" cy="11" r="8" />
+						<path d="m21 21-4.3-4.3" />
+					</svg>
+					<svg class="icon-alert" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+						<path d="M12 9v4" />
+						<path d="M12 17h.01" />
+					</svg>
+				</span>
+				<p id="search-status" class="search-status" role="status" aria-live="polite">Loading guides…</p>
+				<a id="search-status-action" class="search-status-action" href="/#categories" hidden>Browse categories</a>
+			</div>
 			<ol id="search-results" class="search-results"></ol>
 		</div>
 	</section>
@@ -32,16 +48,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 	const form = document.querySelector<HTMLFormElement>('[data-search-form]');
 	const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+	const panel = document.querySelector<HTMLDivElement>('#search-status-panel');
 	const statusElement = document.querySelector<HTMLParagraphElement>('#search-status');
+	const actionElement = document.querySelector<HTMLAnchorElement>('#search-status-action');
 	const resultsElement = document.querySelector<HTMLOListElement>('#search-results');
 
-	if (form && input && statusElement && resultsElement) {
+	if (form && input && panel && statusElement && actionElement && resultsElement) {
 		let documents: SearchDocument[] | null = null;
 		let loadError = false;
 		let debounceTimer: number | undefined;
 
 		const setStatus = (message: string) => {
 			statusElement.textContent = message;
+		};
+
+		const setPanelState = (
+			state: 'loading' | 'error' | 'empty' | 'results',
+			action?: { label: string; href: string },
+		) => {
+			panel.dataset.state = state;
+
+			if (action) {
+				actionElement.textContent = action.label;
+				actionElement.href = action.href;
+				actionElement.hidden = false;
+			} else {
+				actionElement.hidden = true;
+				actionElement.removeAttribute('href');
+			}
 		};
 
 		const syncUrl = (rawQuery: string) => {
@@ -101,21 +135,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			resultsElement.replaceChildren();
 
 			if (loadError) {
+				setPanelState('error', { label: 'Go home', href: '/' });
 				setStatus('Search is temporarily unavailable. Please try again.');
 				return;
 			}
 
 			if (documents === null) {
+				setPanelState('loading');
 				setStatus('Loading guides…');
 				return;
 			}
 
 			if (documents.length === 0) {
+				setPanelState('empty', { label: 'Browse categories', href: '/#categories' });
 				setStatus('No guides published yet. The first guides are being written.');
 				return;
 			}
 
 			if (!query) {
+				setPanelState('empty', { label: 'Browse categories', href: '/#categories' });
 				setStatus('Ask a question or search by topic to find a guide.');
 				return;
 			}
@@ -123,10 +161,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			const results = searchArticles(documents, query);
 
 			if (results.length === 0) {
+				setPanelState('empty', { label: 'Clear search', href: '/search' });
 				setStatus(`No guides match “${query}”. Try fewer or different words.`);
 				return;
 			}
 
+			setPanelState('results');
 			setStatus(`${results.length} ${results.length === 1 ? 'guide' : 'guides'} found for “${query}”.`);
 			resultsElement.append(...results.map(createResult));
 		};

@@ -74,8 +74,8 @@ Jobs:
 | About page | None; no About link anywhere |
 | Framework | Astro with MDX |
 | Language | TypeScript |
-| Styling | Plain CSS with design tokens |
-| Fonts | Inter Variable and Geist Mono via Fontsource |
+| Styling | Plain CSS with design tokens; Neubrutalist visual system |
+| Fonts | System UI stack for body/UI; JetBrains Mono via Fontsource for code, metadata, and technical values |
 | Hosting | Vercel, static deployment |
 | Content source | MDX files in Git |
 | Categories | System Design → Operating Systems → AI Engineering, fixed order |
@@ -91,11 +91,11 @@ Jobs:
 | Article slugs | Derived from filename only; no frontmatter override |
 | Article layout | Centered reading column (~68–72ch); sticky right-side desktop TOC; subtle heading anchor links |
 | Article components | MDX `<Note>` and `<Warning>` callouts only; text and code only (no images in v1) |
-| Article code blocks | Shiki `github-light`; copy button + language badge; no filename label or line numbers |
+| Article code blocks | Palette-only custom Shiki theme (`src/lib/shiki-theme.mjs`); copy button + language badge; no filename label or line numbers |
 | Article footer nav | Back to category + back home; internal and external links open in the same tab |
 | Drafts | No draft mechanism; anything in `src/content/articles` is published |
 | Article code languages | Python and TypeScript only; strict fence policy (`python`, `py`, `typescript`, `ts` allowed; everything else fails) |
-| Visual direction | Stripe-inspired light theme |
+| Visual direction | Neubrutalism (per supplied `DESIGN.md`), light mode only |
 | Empty content | Show calm empty states with honest counts; no placeholder/fake articles |
 | Existing project | Delete old Vercel project and local app; reset Git history to clean initial commit |
 | Launch content | No articles at launch; first article topic to be chosen after scaffold |
@@ -115,8 +115,7 @@ Jobs:
 - `@astrojs/mdx` 8.2.1
 - `typescript` 6.0.3
 - `@astrojs/check` 0.9.12
-- `@fontsource-variable/inter` 6.0.1
-- `@fontsource-variable/geist-mono` 6.0.1
+- `@fontsource-variable/jetbrains-mono` 6.0.1
 - Node engine minimum: `>=22.23.4`
 
 **Package policy:** before adding or updating a dependency, check the latest stable version from npm, install it, commit `package-lock.json`, and run `npm run validate:content`, `npm run check`, and `npm run build`.
@@ -245,7 +244,7 @@ Sections in order:
 - Heading anchor links: subtle link icon on hover/focus, keyboard accessible, copies/reveals section URL.
 - Rendered MDX content; authors may use `<Note>` and `<Warning>` callout components.
 - Images are not supported in v1.
-- Syntax-highlighted code blocks using Shiki `github-light`, with a copy button and language badge (no filename label or line numbers).
+- Syntax-highlighted code blocks using the palette-only custom Shiki theme (`src/lib/shiki-theme.mjs`), with a copy button and language badge (no filename label or line numbers).
 - Links inside articles open in the same tab.
 - Footer navigation: back to category and back home.
 - No reading progress bar, share sheet, related posts, or view counter unless later requested.
@@ -258,49 +257,47 @@ Sections in order:
 
 ## 9. Visual design requirements
 
-Direction: **Stripe-inspired light theme**, light mode only.
+Direction: **Neubrutalism** per the supplied `DESIGN.md`, light mode only. This section supersedes the earlier Stripe-inspired direction; product copy, routes, data, and features are unchanged.
 
-### Color tokens
+### Colour tokens
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--color-primary` | `#533afd` | Primary actions, links, focus rings |
-| `--color-primary-deep` | `#4434d4` | Primary hover |
-| `--color-primary-press` | `#2e2b8c` | Primary active |
-| `--color-primary-subdued` | `#b9b9f9` | Selection, muted brand fills |
-| `--color-ink` | `#0d253d` | Primary text |
-| `--color-ink-secondary` | `#273951` | Supporting copy |
-| `--color-ink-mute` | `#64748d` | Metadata and secondary labels |
-| `--color-canvas` | `#ffffff` | Page background |
-| `--color-canvas-soft` | `#f6f9fc` | Soft section bands, code headers, subtle fills |
-| `--color-canvas-cream` | `#f5e9d4` | Warm mesh tone |
-| `--color-hairline` | `#e3e8ee` | Borders and dividers |
-| `--color-hairline-input` | `#a8c3de` | Input borders |
-| `--color-lemon` | `#9b6829` | Warning accents |
-| Mesh accents | `#f4b183`, `#665efd`, `#f96bee`, `#ea2261` | Atmospheric hero/header gradient mesh |
+| `--color-primary` | `#FFEB3B` | Primary surfaces, buttons, links, yellow accents |
+| `--color-secondary` | `#FF5252` | Secondary surfaces, eyebrows, emphasis, error panels |
+| `--color-tertiary` | `#2196F3` | Tertiary surfaces, page headers, info/loading panels, active nav |
+| `--color-neutral` | `#000000` | Text, borders, hard shadows, footer background, code blocks |
+
+- Use only these four colours (plus transparency/derived hover/disabled states from the same tokens); no off-palette colours, gradients, blurs, or glass effects.
+- Text is black on yellow, red, and blue surfaces; footer text uses yellow on black. Yellow text is reserved for black surfaces. Input/button focus rings use black for contrast.
+- Hover states darken with `color-mix()` within the same palette token.
 
 ### Typography and layout
 
-- Inter Variable for UI, headings, and body at weight 300; Geist Mono for code and inline code. `ss01` is enabled globally; numeric metadata and counts use `tnum`.
-- Desktop hero headline up to 64px at weight 300 with tight negative tracking (-0.03em); scales down cleanly on mobile.
-- Body copy 17px desktop / 16px mobile; article measure ~68–72ch.
-- Container max width 1200px with 24px gutters.
-- Radius: 12px cards and containers, 6px inputs, pill buttons.
-- Pill primary buttons use `#533afd` background with `#ffffff` text and `8px 16px` padding.
-- Subtle 120–150ms color/border/background transitions; all motion disabled under `prefers-reduced-motion`.
-- Sticky header with subtle blur and 1px bottom border.
-- Visible keyboard focus ring: indigo outline with offset and soft ring on inputs.
-- Atmospheric gradient-mesh hero/header with a light scrim behind copy so text stays legible; fades to white at the bottom.
-- Soft `#f6f9fc` bands separate major sections; cards use hairline borders and low-opacity navy shadows.
-- Target WCAG 2.2 AA color contrast.
+- System UI stack for UI, headings, and body copy; JetBrains Mono for code, metadata, counts, dates, and technical values.
+- Body copy `1rem` with `1.6` line-height and a `72ch` max measure. Hero headline `clamp(2.5rem, 5vw, 4rem)` at weight 700; page/article H1 `2.25rem`; H2 `1.5rem`; small/meta `.875rem`.
+- Container max width `1280px`, centered, with `1.5rem` side padding. Base spacing rhythm is `0.5rem`; section gap is `clamp(4rem, 8vw, 8rem)`.
+- Homepage hero is split text-left / geometric art-right on desktop and stacks below `768px`. Page headers use the same split layout.
+- No equal three-column feature grid: category cards use an asymmetric two-column desktop layout with the first card spanning two rows, collapsing to one column below `768px`.
+- Base radius `8px` (`0.5rem`). Borders are `3px` black for cards, buttons, and sections; `2px` for secondary accents; inputs use `1px`; ghost actions use a thinner border. No horizontal overflow at 360px or 1440px.
+
+### Elevation, states, and motion
+
+- Hard elevation only: `4px 4px 0 #000` default, `8px 8px 0 #000` hover lift, `2px 2px 0 #000` compact controls; no blurred shadows.
+- Sticky header with a solid yellow background and `3px` black bottom border; no blur. Mobile header keeps wordmark + Categories + Search inline; no hamburger menu and no JavaScript required.
+- Primary buttons use yellow background, black text, `3px` black border, `8px` radius, and hard shadow; ghost/secondary actions use outlined treatment with black text. Hover increases shadow and shifts the element; active presses it into the shadow.
+- Inputs have a visible label above, `1px` black border, `8px` radius, hard shadow, and a `2px` black focus ring offset `2px`. Disabled controls use not-allowed cursor, reduced opacity, and no shadow. Invalid inputs use secondary red.
+- Empty states include a palette SVG icon (Lucide/Heroicons-style, never emoji), descriptive copy, and an action link. Search renders explicit loading, error, empty, and results states; loading uses an animated shimmer bar, never a circular spinner.
+- Motion: ease-out `200-300ms` for colour/shadow hovers, `420ms` entry fade + `16px` translate-Y with `80ms` list stagger, and `200ms` page fade. Animate only transform/opacity for motion effects; disable motion under `prefers-reduced-motion`.
+- Target WCAG 2.2 AA color contrast; verify at `360px` and `1440px`.
 
 ### Page-specific visual rules
 
-- Homepage hero is left-aligned.
-- Curated guides use numbered vertical rows (rank, title, description, category, date).
-- Category cards use a 3-up bordered grid on desktop, stacking on mobile, showing name, description, real guide count, and arrow.
-- Mobile header keeps wordmark + Categories + Search inline; no hamburger menu.
-- Article code blocks: bordered container with a small header strip holding the language badge and copy button; Shiki `github-light` theme; no filename label or line numbers.
+- Homepage hero uses the geometric palette-only `HeroArt` SVG; no gradient mesh.
+- Curated guides use numbered vertical rows (rank, title, description, category, date) as hard-shadow cards.
+- Category cards show name, description, real guide count, and an inline SVG arrow.
+- Article code blocks: black container with `3px` black border and hard shadow; blue header strip holds the language badge and copy button; Shiki tokens are restricted to the four palette colours; no filename label or line numbers.
+- Article layout keeps the centered reading column, sticky desktop TOC, collapsible mobile TOC, and black-on-palette `<Note>`/`<Warning>` callouts.
 
 ---
 
@@ -313,6 +310,7 @@ src/
     ArticleToc.astro
     CategoryCard.astro
     CopyButton.astro
+    HeroArt.astro
     SearchPrompt.astro
     SiteFooter.astro
     SiteHeader.astro
@@ -332,6 +330,7 @@ src/
     remark-code-languages.mjs
     search-index.ts
     search.ts
+    shiki-theme.mjs
   pages/
     articles/[slug].astro
     categories/[category].astro
@@ -429,7 +428,7 @@ Before release:
 4. **TOC:** sticky right-side TOC on desktop, built from H2/H3; hidden or collapsible on smaller screens.
 5. **Heading anchors:** subtle anchor link on hover/focus, keyboard accessible.
 6. **Code extras:** copy button + language badge only. No filename labels or line numbers.
-7. **Shiki theme:** `github-light`.
+7. **Shiki theme:** palette-only custom Neubrutalist theme (supersedes the earlier `github-light` choice).
 8. **MDX components:** `<Note>` and `<Warning>` only.
 9. **Images:** not supported in v1; text and code only.
 10. **Drafts:** no draft mechanism; anything in `src/content/articles` is published.
@@ -440,19 +439,22 @@ Before release:
 
 ### Round 4 — Visual system, accessibility, and responsive behavior — RESOLVED
 
-1. **Palette:** Vercel light — page `#ffffff`, surface `#fafafa`, text `#0a0a0a`, muted `#666666`, border `#eaeaea`, accent `#0070f3`.
-2. **Primary button:** black background with white text; blue reserved for links and focus rings.
-3. **Hero alignment:** left-aligned.
-4. **Hero headline:** large, ~64px desktop, scaling down on mobile.
+> Updated 2026-12-29: the visual system was refreshed to the supplied Neubrutalism `DESIGN.md`. Product copy, routes, data, and features did not change. The points below reflect the current implementation.
+
+1. **Palette:** Neubrutalism — `#FFEB3B` primary, `#FF5252` secondary, `#2196F3` tertiary, `#000000` neutral only.
+2. **Primary button:** yellow background with black text, 3px black border, hard shadow, 8px radius; links and metadata stay black on palette surfaces.
+3. **Hero alignment:** split text-left / geometric art-right on desktop; stacks below 768px.
+4. **Hero headline:** `clamp(2.5rem, 5vw, 4rem)` at weight 700.
 5. **Dark mode:** light only in v1; no theme toggle.
-6. **Header:** sticky with subtle blur and a 1px bottom border.
-7. **Curated guides:** numbered vertical rows — rank, title, description, category, date.
-8. **Category cards:** 3-up bordered grid on desktop, stacking on mobile; name, description, count, arrow.
-9. **Radius:** 8px cards, 6px controls.
-10. **Body text:** 17px desktop / 16px mobile.
-11. **Container:** 1120px max width with 24px gutters.
-12. **Motion:** subtle 120–150ms color/border/background transitions; disabled under `prefers-reduced-motion`.
+6. **Header:** sticky with a solid yellow background and a 3px black bottom border; no blur.
+7. **Curated guides:** numbered vertical rows as hard-shadow cards — rank, title, description, category, date.
+8. **Category cards:** asymmetric two-column desktop grid with the first card spanning two rows; stacks on mobile; name, description, count, SVG arrow.
+9. **Radius:** 8px cards, controls, and inputs; hard 3px/2px black borders and `4px 4px 0` shadows.
+10. **Body text:** 1rem / 1.6; hero clamp; page H1 2.25rem; H2 1.5rem; max 72ch reading measure.
+11. **Container:** 1280px max width with 24px gutters; 0.5rem spacing rhythm and `clamp(4rem, 8vw, 8rem)` section gaps.
+12. **Motion:** 200–300ms ease-out for hover states; 420ms fade + 16px translate-Y entries with 80ms stagger; motion disabled under `prefers-reduced-motion`.
 13. **Mobile header:** wordmark + Categories + Search kept inline; no hamburger menu, no JavaScript needed.
+14. **States and icons:** visible labels, focus/hover/disabled/empty/loading/error states, shimmer skeletons, inline Lucide/Heroicons-style SVG icons, and no emoji characters.
 
 ### Round 5 — Authoring, validation, deployment, and maintenance — RESOLVED
 
