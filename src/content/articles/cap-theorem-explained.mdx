@@ -28,6 +28,13 @@ Distributed systems need the CAP theorem because real-world infrastructure faces
 
 The theorem does not say "pick two." It says: *in the presence of a partition, you must choose between consistency and availability*. When there is no partition, all three properties can be satisfied. The real engineering challenge is designing systems that make the right trade-off under partition, not avoiding the choice entirely.
 
+<figure>
+  <img src="/diagrams/cap-theorem-visual.png" alt="CAP theorem visual illustration: distributed system consistency, availability, and partition trade-offs" class="article-diagram" loading="eager" style="max-width: 100%; height: auto; margin: 2rem 0; border: 3px solid #191714; border-radius: 8px; background: #f7f1e3;" />
+  <figcaption style="padding: 1rem 0 0 0; color: #191714; font-size: 0.875rem; line-height: 1.5; text-align: center;">
+    Figure: CAP theorem illustration depicting the consistency-availability-partition trade-off in distributed systems.
+  </figcaption>
+</figure>
+
 ---
 
 ## 1. Consistency: Strong vs. Eventual
