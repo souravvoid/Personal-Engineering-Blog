@@ -37,8 +37,9 @@ const count = articles.length;
 		</div>
 	</section>
 
-	<section class="section" aria-label={`${category.name} guides`}>
+	<section class="section" aria-labelledby="category-guides-heading">
 		<div class="container">
+			<h2 id="category-guides-heading" class="sr-only">Guides in {category.name}</h2>
 			{
 				articles.length > 0 ? (
 					<ul class="article-list">

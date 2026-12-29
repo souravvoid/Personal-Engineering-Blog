@@ -23,7 +23,7 @@ const label = languageLabels[language] ?? (language ? language : 'Code');
 		<span class="code-block-language">{label}</span>
 		<button class="copy-button" type="button" data-copy-code aria-live="polite">Copy</button>
 	</figcaption>
-	<pre class={className} {...rest}><slot /></pre>
+	<pre class={className} translate="no" {...rest}><slot /></pre>
 </figure>
 
 <script>
