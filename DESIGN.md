@@ -108,6 +108,68 @@ tables scroll horizontally within their own container.
   the choice. System changes apply only when the visitor has not saved a choice.
 - `meta name="theme-color"` follows the chosen surface family.
 
+### Light Theme Policy
+
+Light mode is the primary visual identity of this engineering publication. The
+light theme establishes the site's editorial voice, reading rhythm, and colour
+palette. It is the identity that visitors encounter first and remember.
+
+- The light theme must achieve excellent readability during long technical
+  reading sessions (18px serif on desktop, 1rem below 768px, 44rem measure).
+- Colours must complement the existing Editorial Neubrutalism palette: warm ivory
+  surfaces (`#f7f1e3`), charcoal ink (`#191714`), restrained yellow accents
+  (`#ffeb3b`), and black syntax-highlighted code.
+- All colours must have accessible contrast (WCAG 2.2 AA for normal text, 3:1 for
+  UI graphics/controls) verified against both light and dark surface variations.
+- The light theme must not be compromised for the sake of a dark theme; if a
+  dark theme cannot achieve equivalent visual quality, readability, and
+  accessibility, the site remains light‑only.
+- The light theme takes priority in all design decisions, including token
+  values, spacing, and layout. The dark theme is a complementary experience,
+  not an afterthought.
+
+### Dark Mode Policy
+
+Do not implement dark mode merely for feature completeness.
+
+Only introduce dark mode if it can achieve the same level of visual quality,
+readability, accessibility and design consistency as the primary light theme.
+
+If a genuinely excellent dark theme cannot be achieved, keep the website light-only.
+
+Do not ship an unfinished, automatically inverted or visually inferior dark theme.
+
+The quality of the reading experience takes priority over the number of theme options.
+
+- The dark theme must use the same design token family as the light theme, with
+  appropriate inversions and accent adjustments.
+- Contrast ratios must meet WCAG 2.2 AA in both themes.
+- Meaningful UI graphics and controls must have at least 3:1 contrast against
+  adjacent colours where required.
+- The dark theme is toggleable via the theme control; system preference
+  (`prefers-color-scheme`) is applied only when the visitor has not saved a
+  choice.
+- If the dark theme cannot meet these standards, it must not be shipped.
+
+**Do / don't**
+
+**Do**
+- Verify both themes at 360, 390, 430, 768, 1024, and 1440 widths.
+- Use the existing design tokens for both themes; do not introduce new accent
+  colours or break the token family.
+- Show honest empty, loading, error, and zero-count states in both themes.
+- Keep the light theme as the primary/default visual identity.
+
+**Don't**
+- Add gradients, blur, glass panels, drop-shadow fuzz, or new accent colours.
+- Use tiny type or place muted text below AA contrast in either theme.
+- Animate layout properties or add scroll-jacking.
+- Ship a dark theme that is visually inferior, has lower contrast, or was
+  automatically inverted without design review.
+- Prioritize the existence of a dark theme over the quality of the reading
+  experience in either theme.
+EOF
+
 ## Components
 
 - **Header**: sticky, `--bg-elevated`, `3px` bottom border. Wordmark is a hard-shadow
