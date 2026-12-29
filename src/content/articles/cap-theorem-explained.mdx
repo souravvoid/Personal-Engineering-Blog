@@ -231,27 +231,27 @@ The framework is not prescriptive; it is a decision aid. The right choice depend
 The following SVG diagrams are rendered as part of the build process. They are original work, responsive, and use the editorial Neubrutalism design tokens. The Mermaid source that inspired each diagram is preserved in the article text and references for transparency.
 
 ### 1. CAP Theorem Trade-off During Network Partition
-<img src="/diagrams/cap-theorem-partition.svg" alt="CAP theorem trade-off during network partition" class="svg-diagram" loading="lazy" />
+<img src="/diagrams/cap-theorem-partition.svg" alt="CAP theorem trade-off during network partition" class="svg-diagram"  />
 
 Illustrates the CP vs. AP choice point when a network partition isolates replicas. The CP system rejects writes to maintain consistency; the AP system accepts writes that may be stale.
 
 ### 2. Distributed Database Replication Architecture
-<img src="/diagrams/database-replication.svg" alt="Distributed database replication architecture" class="svg-diagram" loading="lazy" />
+<img src="/diagrams/database-replication.svg" alt="Distributed database replication architecture" class="svg-diagram"  />
 
 Shows a 5-node ring architecture with replication factor 3, consistent hashing, and quorum-based read/write paths.
 
 ### 3. Amazon Dynamo Conceptual Architecture
-<img src="/diagrams/dynamo-architecture.svg" alt="Amazon Dynamo conceptual architecture" class="svg-diagram" loading="lazy" />
+<img src="/diagrams/dynamo-architecture.svg" alt="Amazon Dynamo conceptual architecture" class="svg-diagram"  />
 
 Depicts the consistent hashing ring, node responsibilities, vector clocks for causality tracking, and hinted handover for unavailable nodes.
 
 ### 4. Cassandra Replication and Consistency Workflow
-<img src="/diagrams/cassandra-replication.svg" alt="Cassandra replication and consistency workflow" class="svg-diagram" loading="lazy" />
+<img src="/diagrams/cassandra-replication.svg" alt="Cassandra replication and consistency workflow" class="svg-diagram"  />
 
 Compares THREE consistency levels: `ONE` (write to 1 replica), `QUORUM` (write to majority), and `ALL` (write to all replicas), with read paths for each.
 
 ### 5. CP vs. AP Behavior During Network Failure
-<img src="/diagrams/cp-ap-behavior.svg" alt="CP vs AP behavior during network failure" class="svg-diagram" loading="lazy" />
+<img src="/diagrams/cp-ap-behavior.svg" alt="CP vs AP behavior during network failure" class="svg-diagram"  />
 
 Abstract illustration of the two fundamental behaviors when a network partition isolates clients and replicas.
 
