@@ -25,7 +25,7 @@ Static Astro 7 + MDX + TypeScript engineering blog. No backend, CMS, or analytic
 
 ## Architecture and deployment gotchas
 
-- Styling is plain CSS with design tokens in `src/styles/global.css` (no UI framework, light mode only). Geist Sans/Mono are self-hosted through Fontsource.
+- Styling is plain CSS with design tokens in `src/styles/global.css` (no UI framework, light mode only). Inter Variable and Geist Mono are self-hosted through Fontsource.
 - Astro uses its Astro 7 `unified()` markdown processor (`markdown.processor` in `astro.config.mjs`) with the code-language remark plugin. Do not move that plugin into a legacy markdown option.
 - Search is fully static: `src/pages/search-index.json.ts` builds the index from `src/lib/search-index.ts`; `src/pages/search.astro` fetches it and calls `searchArticles` in `src/lib/search.ts`. Keep the index shape and client search fields in sync. Matching is AND across query terms, and `?q=` is updated with `history.replaceState`.
 - `build.format: 'file'` produces `.html` files in `dist/`; extensionless URLs rely on `cleanUrls: true` in `vercel.json`.

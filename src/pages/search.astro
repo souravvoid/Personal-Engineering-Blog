@@ -1,4 +1,5 @@
 ---
+import HeroMesh from '../components/HeroMesh.astro';
 import SearchPrompt from '../components/SearchPrompt.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -8,6 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	description="Search Sourav's engineering guides on system design, operating systems, and AI engineering."
 >
 	<section class="page-header page-header-search">
+		<HeroMesh />
 		<div class="container">
 			<p class="eyebrow">Search</p>
 			<h1 class="page-title page-title-search">What do you want to understand?</h1>
@@ -16,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		</div>
 	</section>
 
-	<section class="section section-search-results" aria-label="Search results">
+	<section class="section section-soft section-search-results" aria-label="Search results">
 		<div class="container container-narrow">
 			<p id="search-status" class="search-status" role="status" aria-live="polite">Loading guides…</p>
 			<ol id="search-results" class="search-results"></ol>

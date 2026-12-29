@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import HeroMesh from '../../components/HeroMesh.astro';
 import { categories, getCategory, type CategorySlug } from '../../data/categories';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getArticlesByCategory } from '../../lib/articles';
@@ -23,6 +24,7 @@ const count = articles.length;
 
 <BaseLayout title={category.name} description={category.description}>
 	<section class="page-header">
+		<HeroMesh />
 		<div class="container">
 			<nav class="breadcrumbs" aria-label="Breadcrumb">
 				<ol>

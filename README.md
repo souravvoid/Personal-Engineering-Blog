@@ -11,7 +11,7 @@ All code examples in articles are **Python or TypeScript only**. A build-time va
 - [Astro](https://astro.build) with MDX and static output
 - TypeScript
 - Plain CSS with design tokens (no UI framework)
-- Geist Sans and Geist Mono via Fontsource (self-hosted)
+- Inter Variable and Geist Mono via Fontsource (self-hosted)
 - Static client-side search over `/search-index.json`
 
 No database, CMS, server runtime, analytics, or third-party scripts.

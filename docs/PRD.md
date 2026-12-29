@@ -75,7 +75,7 @@ Jobs:
 | Framework | Astro with MDX |
 | Language | TypeScript |
 | Styling | Plain CSS with design tokens |
-| Fonts | Geist Sans and Geist Mono via Fontsource |
+| Fonts | Inter Variable and Geist Mono via Fontsource |
 | Hosting | Vercel, static deployment |
 | Content source | MDX files in Git |
 | Categories | System Design → Operating Systems → AI Engineering, fixed order |
@@ -95,7 +95,7 @@ Jobs:
 | Article footer nav | Back to category + back home; internal and external links open in the same tab |
 | Drafts | No draft mechanism; anything in `src/content/articles` is published |
 | Article code languages | Python and TypeScript only; strict fence policy (`python`, `py`, `typescript`, `ts` allowed; everything else fails) |
-| Visual direction | Vercel-inspired light theme |
+| Visual direction | Stripe-inspired light theme |
 | Empty content | Show calm empty states with honest counts; no placeholder/fake articles |
 | Existing project | Delete old Vercel project and local app; reset Git history to clean initial commit |
 | Launch content | No articles at launch; first article topic to be chosen after scaffold |
@@ -115,7 +115,7 @@ Jobs:
 - `@astrojs/mdx` 8.2.1
 - `typescript` 6.0.3
 - `@astrojs/check` 0.9.12
-- `@fontsource-variable/geist` 6.0.1
+- `@fontsource-variable/inter` 6.0.1
 - `@fontsource-variable/geist-mono` 6.0.1
 - Node engine minimum: `>=22.23.4`
 
@@ -258,31 +258,40 @@ Sections in order:
 
 ## 9. Visual design requirements
 
-Direction: **Vercel-inspired light theme**, light mode only.
+Direction: **Stripe-inspired light theme**, light mode only.
 
 ### Color tokens
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--color-bg` | `#ffffff` | Page background |
-| `--color-surface` | `#fafafa` | Cards, code surfaces, subtle fills |
-| `--color-text` | `#0a0a0a` | Primary text |
-| `--color-muted` | `#666666` | Secondary text, metadata |
-| `--color-border` | `#eaeaea` | Borders and dividers |
-| `--color-accent` | `#0070f3` | Links and focus rings only |
-| Button primary | `#0a0a0a` bg / `#ffffff` text | Search submit buttons |
+| `--color-primary` | `#533afd` | Primary actions, links, focus rings |
+| `--color-primary-deep` | `#4434d4` | Primary hover |
+| `--color-primary-press` | `#2e2b8c` | Primary active |
+| `--color-primary-subdued` | `#b9b9f9` | Selection, muted brand fills |
+| `--color-ink` | `#0d253d` | Primary text |
+| `--color-ink-secondary` | `#273951` | Supporting copy |
+| `--color-ink-mute` | `#64748d` | Metadata and secondary labels |
+| `--color-canvas` | `#ffffff` | Page background |
+| `--color-canvas-soft` | `#f6f9fc` | Soft section bands, code headers, subtle fills |
+| `--color-canvas-cream` | `#f5e9d4` | Warm mesh tone |
+| `--color-hairline` | `#e3e8ee` | Borders and dividers |
+| `--color-hairline-input` | `#a8c3de` | Input borders |
+| `--color-lemon` | `#9b6829` | Warning accents |
+| Mesh accents | `#f4b183`, `#665efd`, `#f96bee`, `#ea2261` | Atmospheric hero/header gradient mesh |
 
 ### Typography and layout
 
-- Geist Sans for UI and headings; Geist Mono for eyebrow labels, metadata, language badges, and code.
-- Desktop hero headline ~64px with tight letter spacing; scales down cleanly on mobile.
+- Inter Variable for UI, headings, and body at weight 300; Geist Mono for code and inline code. `ss01` is enabled globally; numeric metadata and counts use `tnum`.
+- Desktop hero headline up to 64px at weight 300 with tight negative tracking (-0.03em); scales down cleanly on mobile.
 - Body copy 17px desktop / 16px mobile; article measure ~68–72ch.
-- Container max width 1120px with 24px gutters.
-- Radius: 8px cards, 6px controls.
+- Container max width 1200px with 24px gutters.
+- Radius: 12px cards and containers, 6px inputs, pill buttons.
+- Pill primary buttons use `#533afd` background with `#ffffff` text and `8px 16px` padding.
 - Subtle 120–150ms color/border/background transitions; all motion disabled under `prefers-reduced-motion`.
 - Sticky header with subtle blur and 1px bottom border.
-- Visible keyboard focus ring: accent-colored outline with offset.
-- No heavy shadows, gradients, or decorative illustrations.
+- Visible keyboard focus ring: indigo outline with offset and soft ring on inputs.
+- Atmospheric gradient-mesh hero/header with a light scrim behind copy so text stays legible; fades to white at the bottom.
+- Soft `#f6f9fc` bands separate major sections; cards use hairline borders and low-opacity navy shadows.
 - Target WCAG 2.2 AA color contrast.
 
 ### Page-specific visual rules
