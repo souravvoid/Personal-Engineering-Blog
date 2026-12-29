@@ -1,0 +1,19 @@
+---
+import { categories } from '../data/categories';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<p class="footer-copy">© {year} {site.name}</p>
+		<nav class="footer-nav" aria-label="Footer">
+			{categories.map((category) => <a href={`/categories/${category.slug}`}>{category.name}</a>)}
+			<span class="footer-external">
+				<a href={site.github.url} rel="me">{site.github.label}</a>
+				<a href={site.linkedin.url} rel="me">{site.linkedin.label}</a>
+			</span>
+		</nav>
+	</div>
+</footer>

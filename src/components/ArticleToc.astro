@@ -1,0 +1,49 @@
+---
+interface TocHeading {
+	depth: number;
+	slug: string;
+	text: string;
+}
+
+interface Props {
+	headings: TocHeading[];
+	variant?: 'aside' | 'details';
+}
+
+const { headings, variant = 'aside' } = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+	items.length > 0 && variant === 'aside' && (
+		<aside class="article-toc" aria-label="On this page">
+			<p class="toc-label">On this page</p>
+			<nav aria-label="Table of contents">
+				<ol class="toc-list">
+					{items.map((heading) => (
+						<li class:list={['toc-item', `toc-depth-${heading.depth}`]}>
+							<a href={`#${heading.slug}`}>{heading.text}</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		</aside>
+	)
+}
+
+{
+	items.length > 0 && variant === 'details' && (
+		<details class="toc-mobile">
+			<summary>On this page</summary>
+			<nav aria-label="Table of contents">
+				<ol class="toc-list">
+					{items.map((heading) => (
+						<li class:list={['toc-item', `toc-depth-${heading.depth}`]}>
+							<a href={`#${heading.slug}`}>{heading.text}</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		</details>
+	)
+}

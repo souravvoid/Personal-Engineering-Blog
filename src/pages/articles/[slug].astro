@@ -1,0 +1,84 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ArticleToc from '../../components/ArticleToc.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import Heading2 from '../../components/mdx/Heading2.astro';
+import Heading3 from '../../components/mdx/Heading3.astro';
+import Heading4 from '../../components/mdx/Heading4.astro';
+import Note from '../../components/mdx/Note.astro';
+import Warning from '../../components/mdx/Warning.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllArticles, getArticleCategory, type Article } from '../../lib/articles';
+import { formatDate } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+	const articles = await getAllArticles();
+
+	return articles.map((article) => ({
+		params: { slug: article.id },
+		props: { article },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	article: Article;
+}
+
+const { article } = Astro.props;
+const category = getArticleCategory(article);
+const { Content, headings } = await render(article);
+const hasToc = headings.some((heading) => heading.depth === 2 || heading.depth === 3);
+const publishedAt = article.data.publishedAt;
+const updatedAt = article.data.updatedAt;
+const components = {
+	pre: CodeBlock,
+	h2: Heading2,
+	h3: Heading3,
+	h4: Heading4,
+	Note,
+	Warning,
+};
+---
+
+<BaseLayout title={article.data.title} description={article.data.description}>
+	<article class="article">
+		<div class="container">
+			<div class:list={['article-layout', { 'article-layout-with-toc': hasToc }]}>
+				<header class="article-header">
+					<nav class="breadcrumbs" aria-label="Breadcrumb">
+						<ol>
+							<li><a href="/">Home</a></li>
+							<li><a href={`/categories/${category.slug}`}>{category.name}</a></li>
+							<li aria-current="page">{article.data.title}</li>
+						</ol>
+					</nav>
+					<h1 class="article-title">{article.data.title}</h1>
+					<p class="article-description">{article.data.description}</p>
+					<div class="article-meta">
+						<a href={`/categories/${category.slug}`}>{category.name}</a>
+						<span>Published <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time></span>
+						{
+							updatedAt && (
+								<span>Updated <time datetime={updatedAt.toISOString()}>{formatDate(updatedAt)}</time></span>
+							)
+						}
+					</div>
+				</header>
+
+				{hasToc && <div class="article-toc-inline"><ArticleToc headings={headings} variant="details" /></div>}
+
+				<div class="article-content prose">
+					<Content components={components} />
+				</div>
+
+				<footer class="article-footer">
+					<a class="back-link" href={`/categories/${category.slug}`}>← Back to {category.name}</a>
+					<a class="back-link" href="/">Back home</a>
+				</footer>
+
+				{hasToc && <ArticleToc headings={headings} variant="aside" />}
+			</div>
+		</div>
+	</article>
+</BaseLayout>

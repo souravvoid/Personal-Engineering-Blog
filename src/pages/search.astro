@@ -1,0 +1,180 @@
+---
+import SearchPrompt from '../components/SearchPrompt.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Search"
+	description="Search Sourav's engineering guides on system design, operating systems, and AI engineering."
+>
+	<section class="page-header page-header-search">
+		<div class="container">
+			<p class="eyebrow">Search</p>
+			<h1 class="page-title page-title-search">What do you want to understand?</h1>
+			<p class="page-description">Search every guide by question or topic.</p>
+			<SearchPrompt compact />
+		</div>
+	</section>
+
+	<section class="section section-search-results" aria-label="Search results">
+		<div class="container container-narrow">
+			<p id="search-status" class="search-status" role="status" aria-live="polite">Loading guides…</p>
+			<ol id="search-results" class="search-results"></ol>
+		</div>
+	</section>
+</BaseLayout>
+
+<script>
+	import { formatDate } from '../lib/format';
+	import { searchArticles, type SearchDocument } from '../lib/search';
+
+	const form = document.querySelector<HTMLFormElement>('[data-search-form]');
+	const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+	const statusElement = document.querySelector<HTMLParagraphElement>('#search-status');
+	const resultsElement = document.querySelector<HTMLOListElement>('#search-results');
+
+	if (form && input && statusElement && resultsElement) {
+		let documents: SearchDocument[] | null = null;
+		let loadError = false;
+		let debounceTimer: number | undefined;
+
+		const setStatus = (message: string) => {
+			statusElement.textContent = message;
+		};
+
+		const syncUrl = (rawQuery: string) => {
+			const query = rawQuery.trim();
+			const url = new URL(window.location.href);
+
+			if (query) {
+				url.searchParams.set('q', query);
+			} else {
+				url.searchParams.delete('q');
+			}
+
+			window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+		};
+
+		const createResult = (entry: SearchDocument): HTMLLIElement => {
+			const item = document.createElement('li');
+			item.className = 'search-result';
+
+			const link = document.createElement('a');
+			link.className = 'search-result-link';
+			link.href = `/articles/${entry.slug}`;
+
+			const title = document.createElement('h2');
+			title.className = 'search-result-title';
+			title.textContent = entry.title;
+
+			const description = document.createElement('p');
+			description.className = 'search-result-description';
+			description.textContent = entry.description;
+
+			const meta = document.createElement('p');
+			meta.className = 'search-result-meta';
+
+			const category = document.createElement('span');
+			category.className = 'search-result-category';
+			category.textContent = entry.category.name;
+
+			const date = document.createElement('time');
+			date.dateTime = entry.publishedAt;
+			date.textContent = formatDate(entry.publishedAt);
+
+			meta.append(category, date);
+			link.append(title, description, meta);
+			item.append(link);
+
+			return item;
+		};
+
+		const render = (rawQuery: string, updateUrl: boolean) => {
+			const query = rawQuery.trim();
+
+			if (updateUrl) {
+				syncUrl(rawQuery);
+			}
+
+			resultsElement.replaceChildren();
+
+			if (loadError) {
+				setStatus('Search is temporarily unavailable. Please try again.');
+				return;
+			}
+
+			if (documents === null) {
+				setStatus('Loading guides…');
+				return;
+			}
+
+			if (documents.length === 0) {
+				setStatus('No guides published yet. The first guides are being written.');
+				return;
+			}
+
+			if (!query) {
+				setStatus('Ask a question or search by topic to find a guide.');
+				return;
+			}
+
+			const results = searchArticles(documents, query);
+
+			if (results.length === 0) {
+				setStatus(`No guides match “${query}”. Try fewer or different words.`);
+				return;
+			}
+
+			setStatus(`${results.length} ${results.length === 1 ? 'guide' : 'guides'} found for “${query}”.`);
+			resultsElement.append(...results.map(createResult));
+		};
+
+		const load = async () => {
+			try {
+				const response = await fetch('/search-index.json', {
+					headers: { Accept: 'application/json' },
+				});
+
+				if (!response.ok) {
+					throw new Error(`Search index request failed with ${response.status}.`);
+				}
+
+				const data: unknown = await response.json();
+
+				if (!Array.isArray(data)) {
+					throw new Error('Search index is not an array.');
+				}
+
+				documents = data as SearchDocument[];
+			} catch {
+				loadError = true;
+				documents = [];
+			}
+		};
+
+		const runSearch = (rawQuery: string, updateUrl: boolean) => {
+			render(rawQuery, updateUrl);
+		};
+
+		input.addEventListener('input', () => {
+			window.clearTimeout(debounceTimer);
+			debounceTimer = window.setTimeout(() => {
+				runSearch(input.value, true);
+			}, 120);
+		});
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			window.clearTimeout(debounceTimer);
+			runSearch(input.value, true);
+		});
+
+		const initialQuery = new URLSearchParams(window.location.search).get('q') ?? '';
+		input.value = initialQuery;
+		setStatus('Loading guides…');
+
+		void load().then(() => {
+			runSearch(input.value, false);
+		});
+	}
+</script>

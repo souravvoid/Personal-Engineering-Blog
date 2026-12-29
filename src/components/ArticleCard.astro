@@ -1,0 +1,27 @@
+---
+import { getCategory } from '../data/categories';
+import { articlePath, type Article } from '../lib/articles';
+import { formatDate } from '../lib/format';
+
+interface Props {
+	article: Article;
+	rank?: number;
+}
+
+const { article, rank } = Astro.props;
+const category = getCategory(article.data.category);
+---
+
+<a class:list={['article-row', { 'article-row-ranked': rank !== undefined }]} href={articlePath(article)}>
+	{rank !== undefined && (
+		<span class="article-rank" aria-hidden="true">{String(rank).padStart(2, '0')}</span>
+	)}
+	<div class="article-row-main">
+		<h3 class="article-row-title">{article.data.title}</h3>
+		<p class="article-row-description">{article.data.description}</p>
+		<div class="article-row-meta">
+			<span class="article-row-category">{category.name}</span>
+			<time datetime={article.data.publishedAt.toISOString()}>{formatDate(article.data.publishedAt)}</time>
+		</div>
+	</div>
+</a>

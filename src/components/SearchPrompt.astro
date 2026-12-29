@@ -1,0 +1,28 @@
+---
+interface Props {
+	compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<form
+	class:list={['search-prompt', { 'search-prompt-compact': compact }]}
+	action="/search"
+	method="get"
+	role="search"
+	data-search-form
+>
+	<label class="sr-only" for="search-query">Ask a question or search the guides</label>
+	<input
+		id="search-query"
+		class="search-input"
+		type="search"
+		name="q"
+		placeholder="How does a job queue work?"
+		autocomplete="off"
+		spellcheck="false"
+		data-search-input
+	/>
+	<button class="search-button" type="submit">Search</button>
+</form>
