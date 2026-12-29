@@ -1,0 +1,40 @@
+---
+import { getCategory } from '../data/categories';
+import { articlePath, getReadingTime, type Article } from '../lib/articles';
+import { formatDate } from '../lib/format';
+import ArticleCover from './ArticleCover.astro';
+
+interface Props {
+	article: Article;
+}
+
+const { article } = Astro.props;
+const category = getCategory(article.data.category);
+const readingTime = getReadingTime(article);
+---
+
+<article class="featured-card">
+	<a class="featured-card-link" href={articlePath(article)}>
+		<ArticleCover article={article} class="featured-card-cover" />
+		<div class="featured-card-body">
+			<div class="featured-card-label">
+				<span class="article-row-category">{category.name}</span>
+				<span class="featured-kicker">Featured guide</span>
+			</div>
+			<h3 class="featured-card-title">{article.data.title}</h3>
+			<p class="featured-card-description">{article.data.description}</p>
+			<p class="featured-card-meta">
+				<span>By {article.data.author}</span>
+				<time datetime={article.data.publishedAt.toISOString()}>{formatDate(article.data.publishedAt)}</time>
+				<span>{readingTime} min read</span>
+			</p>
+			<span class="featured-card-cta">
+				Read the guide
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M5 12h14" />
+					<path d="m12 5 7 7-7 7" />
+				</svg>
+			</span>
+		</div>
+	</a>
+</article>

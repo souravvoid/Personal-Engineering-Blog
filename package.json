@@ -13,6 +13,7 @@
     "check": "astro check",
     "build": "npm run validate:content && astro check && astro build",
     "preview": "astro preview",
+    "analytics:sync": "node scripts/sync-popularity.mjs",
     "astro": "astro"
   },
   "dependencies": {

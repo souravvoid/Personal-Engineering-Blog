@@ -1,0 +1,127 @@
+---
+import type { Article, PopularityRange } from '../lib/articles';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+	weekly: Array<{ article: Article; views: number }>;
+	monthly: Array<{ article: Article; views: number }>;
+	allTime: Array<{ article: Article; views: number }>;
+	generatedAt: string | null;
+}
+
+const { weekly, monthly, allTime, generatedAt } = Astro.props;
+const ranges: Array<{ key: PopularityRange; label: string; entries: Array<{ article: Article; views: number }> }> = [
+	{ key: 'weekly', label: 'This week', entries: weekly },
+	{ key: 'monthly', label: 'This month', entries: monthly },
+	{ key: 'allTime', label: 'All time', entries: allTime },
+];
+const hasData = ranges.some((range) => range.entries.length > 0);
+---
+
+<section class="section section-muted" aria-labelledby="most-read-heading">
+	<div class="container">
+		<div class="section-header">
+			<p class="eyebrow">Reader activity</p>
+			<h2 id="most-read-heading" class="section-title">Most-read guides</h2>
+			<p class="section-description">
+				Ranked from recorded article reads. Counts are never fabricated or estimated.
+			</p>
+		</div>
+
+		{
+			hasData ? (
+				<div class="popularity-tabs" data-popularity-tabs>
+					<div class="popularity-tablist" role="tablist" aria-label="Most-read period">
+						{ranges.map((range, index) => (
+							<button
+								type="button"
+								class="popularity-tab"
+								id={`popularity-tab-${range.key}`}
+								role="tab"
+								aria-selected={index === 0 ? 'true' : 'false'}
+								aria-controls={`popularity-panel-${range.key}`}
+								tabindex={index === 0 ? 0 : -1}
+								data-range-tab={range.key}
+							>
+								{range.label}
+							</button>
+						))}
+					</div>
+					{ranges.map((range, index) => (
+						<ol
+							class="article-list popularity-panel"
+							id={`popularity-panel-${range.key}`}
+							role="tabpanel"
+							aria-labelledby={`popularity-tab-${range.key}`}
+							data-range-panel={range.key}
+							hidden={index !== 0}
+						>
+							{range.entries.length > 0 ? (
+								range.entries.map((entry, entryIndex) => (
+									<li>
+										<ArticleCard article={entry.article} rank={entryIndex + 1} views={entry.views} />
+									</li>
+								))
+							) : (
+								<li class="popularity-empty">No recorded reads for this period yet.</li>
+							)}
+						</ol>
+					))}
+					{generatedAt && <p class="popularity-note">Aggregated from recorded reads; last updated {new Date(generatedAt).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}.</p>}
+				</div>
+			) : (
+				<div class="empty-state">
+					<span class="empty-state-icon" aria-hidden="true">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M3 3v18h18" />
+							<path d="m19 9-5 5-4-4-3 3" />
+						</svg>
+					</span>
+					<div class="empty-state-body">
+						<p class="empty-state-title">No popularity data recorded yet.</p>
+						<p>This section only ranks real recorded article reads. Once analytics are collected, weekly, monthly, and all-time rankings will appear here.</p>
+						<a class="empty-state-action" href="/articles">Browse all articles</a>
+					</div>
+				</div>
+			)
+		}
+	</div>
+</section>
+
+<script>
+	for (const group of document.querySelectorAll<HTMLElement>('[data-popularity-tabs]')) {
+		const tabs = [...group.querySelectorAll<HTMLButtonElement>('[data-range-tab]')];
+		const panels = [...group.querySelectorAll<HTMLElement>('[data-range-panel]')];
+
+		function selectTab(tab: HTMLButtonElement, focus = false) {
+			const range = tab.dataset.rangeTab;
+			for (const item of tabs) {
+				const selected = item === tab;
+				item.setAttribute('aria-selected', String(selected));
+				item.tabIndex = selected ? 0 : -1;
+			}
+			for (const panel of panels) {
+				panel.hidden = panel.dataset.rangePanel !== range;
+			}
+			if (focus) {
+				tab.focus();
+			}
+		}
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener('click', () => selectTab(tab));
+			tab.addEventListener('keydown', (event) => {
+				const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+				if (!keys.includes(event.key)) return;
+				event.preventDefault();
+				let nextIndex = index;
+				if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+				if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+				if (event.key === 'Home') nextIndex = 0;
+				if (event.key === 'End') nextIndex = tabs.length - 1;
+				const next = tabs[nextIndex];
+				if (next) selectTab(next, true);
+			});
+		});
+	}
+</script>

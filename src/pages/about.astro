@@ -1,0 +1,78 @@
+---
+import { topics } from '../data/topics';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, personJsonLd, webPageJsonLd } from '../lib/seo';
+
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: 'About', path: '/about' },
+];
+---
+
+<BaseLayout
+	title="About"
+	description={`About ${site.name} and this engineering publication.`}
+	jsonLd={[
+		personJsonLd(),
+		webPageJsonLd({
+			name: 'About',
+			description: `About ${site.name} and this engineering publication.`,
+			path: '/about',
+		}),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
+	<section class="page-header">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li aria-current="page">About</li>
+				</ol>
+			</nav>
+			<p class="eyebrow">About</p>
+			<h1 class="page-title">Engineering notes by {site.name}</h1>
+			<p class="page-description">{site.description}</p>
+		</div>
+	</section>
+
+	<section class="section section-soft">
+		<div class="container prose-container">
+			<div id="author" class="about-author">
+				<div class="author-monogram author-monogram-large" aria-hidden="true">S</div>
+				<div>
+					<h2 class="section-title">The author</h2>
+					<p class="page-description">
+						{site.author.bio} This publication is a working record of that study: focused explanations,
+						trade-offs, and examples written in Python and TypeScript.
+					</p>
+					<p class="author-card-links">
+						<a href={site.github.url} rel="me">{site.github.label}</a>
+						<a href={site.linkedin.url} rel="me">{site.linkedin.label}</a>
+						<a href="/contact">Contact</a>
+					</p>
+				</div>
+			</div>
+
+			<h2 class="section-title">What this publication covers</h2>
+			<p class="page-description">
+				The publication focuses on production engineering: how systems are put together, why they fail,
+				and how to reason about the trade-offs. The six topic pages collect the relevant guides and
+				explain what each area covers.
+			</p>
+			<ul class="topic-link-list">
+				{topics.map((topic) => (
+					<li><a href={`/topics/${topic.slug}`}>{topic.name}</a></li>
+				))}
+			</ul>
+
+			<h2 class="section-title">How the work is produced</h2>
+			<p class="page-description">
+				Articles are written in MDX, validated at build time, and published from GitHub. Read the
+				<a href="/editorial-standards">editorial standards</a> for how sources, code examples,
+				corrections, and updates are handled.
+			</p>
+		</div>
+	</section>
+</BaseLayout>

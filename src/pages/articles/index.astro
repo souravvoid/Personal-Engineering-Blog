@@ -1,0 +1,227 @@
+---
+import ArticleCard from '../../components/ArticleCard.astro';
+import { categories } from '../../data/categories';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+	getAllArticles,
+	getAllTags,
+	getArticleTags,
+	getPopularitySlice,
+} from '../../lib/articles';
+import {
+	breadcrumbJsonLd,
+	collectionPageJsonLd,
+} from '../../lib/seo';
+
+const [articles, tags] = await Promise.all([getAllArticles(), getAllTags()]);
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: 'Articles', path: '/articles' },
+];
+const featuredCount = articles.length;
+---
+
+<BaseLayout
+	title="Articles"
+	description="Every published engineering guide on system design, operating systems, and AI engineering."
+	jsonLd={[
+		collectionPageJsonLd({
+			name: 'Articles',
+			description: 'Every published engineering guide on system design, operating systems, and AI engineering.',
+			path: '/articles',
+			articles,
+		}),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
+	<section class="page-header">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					{breadcrumbs.map((item, index) => (
+						<li aria-current={index === breadcrumbs.length - 1 ? 'page' : undefined}>
+							{index === breadcrumbs.length - 1 ? item.name : <a href={item.path}>{item.name}</a>}
+						</li>
+					))}
+				</ol>
+			</nav>
+			<p class="eyebrow">Archive</p>
+			<h1 class="page-title">Articles</h1>
+			<p class="page-description">
+				Every published guide, sorted and filtered locally. There are {featuredCount} {featuredCount === 1 ? 'article' : 'articles'} in the archive.
+			</p>
+		</div>
+	</section>
+
+	<section class="section section-soft" aria-labelledby="archive-heading">
+		<div class="container">
+			<h2 id="archive-heading" class="sr-only">Article archive</h2>
+			{
+				articles.length > 0 ? (
+					<form class="archive-controls" data-archive-controls aria-label="Filter and sort articles">
+						<div class="control-field">
+							<label for="archive-category">Category</label>
+							<select id="archive-category" name="category" data-filter-category>
+								<option value="all">All categories</option>
+								{categories.map((category) => (
+									<option value={category.slug}>{category.name}</option>
+								))}
+							</select>
+						</div>
+						<div class="control-field">
+							<label for="archive-tag">Tag</label>
+							<select id="archive-tag" name="tag" data-filter-tag>
+								<option value="all">All tags</option>
+								{tags.map((tag) => (
+									<option value={tag.slug}>{tag.name} ({tag.count})</option>
+								))}
+							</select>
+						</div>
+						<div class="control-field">
+							<label for="archive-sort">Sort</label>
+							<select id="archive-sort" name="sort" data-sort>
+								<option value="latest">Latest</option>
+								<option value="oldest">Oldest</option>
+								<option value="popular">Most read</option>
+							</select>
+						</div>
+					</form>
+					<p id="archive-count" class="archive-count" role="status" aria-live="polite">
+						Showing {articles.length} of {articles.length} articles.
+					</p>
+					<ol class="article-list" data-archive-list>
+						{articles.map((article) => {
+							const tagSlugs = getArticleTags(article).map((tag) => tag.slug).join(' ');
+							return (
+								<li
+									class="archive-item"
+									data-category={article.data.category}
+									data-tags={tagSlugs}
+									data-published={article.data.publishedAt.toISOString()}
+									data-popularity={getPopularitySlice(article).allTime}
+								>
+									<ArticleCard article={article} />
+								</li>
+							);
+						})}
+					</ol>
+					<div class="empty-state archive-empty" data-archive-empty hidden>
+						<span class="empty-state-icon" aria-hidden="true">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<circle cx="11" cy="11" r="8" />
+								<path d="m21 21-4.3-4.3" />
+							</svg>
+						</span>
+						<div class="empty-state-body">
+							<p class="empty-state-title">No articles match these filters.</p>
+							<p>Try a different category or tag, or clear the filters to see every guide.</p>
+							<button class="empty-state-action" type="button" data-clear-filters>Clear filters</button>
+						</div>
+					</div>
+				) : (
+					<div class="empty-state">
+						<span class="empty-state-icon" aria-hidden="true">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+							</svg>
+						</span>
+						<div class="empty-state-body">
+							<p class="empty-state-title">No articles published yet.</p>
+							<p>The first guides are being written. Explore a topic or search the site in the meantime.</p>
+							<a class="empty-state-action" href="/topics">Explore topics</a>
+						</div>
+					</div>
+				)
+			}
+		</div>
+	</section>
+</BaseLayout>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-archive-controls]');
+
+	if (form) {
+		const categorySelect = form.querySelector<HTMLSelectElement>('[data-filter-category]');
+		const tagSelect = form.querySelector<HTMLSelectElement>('[data-filter-tag]');
+		const sortSelect = form.querySelector<HTMLSelectElement>('[data-sort]');
+		const list = document.querySelector<HTMLOListElement>('[data-archive-list]');
+		const count = document.querySelector<HTMLParagraphElement>('#archive-count');
+		const empty = document.querySelector<HTMLElement>('[data-archive-empty]');
+		const clear = document.querySelector<HTMLButtonElement>('[data-clear-filters]');
+
+		if (categorySelect && tagSelect && sortSelect && list && count && empty) {
+			const items = [...list.querySelectorAll<HTMLLIElement>('.archive-item')];
+			const total = items.length;
+
+			const readUrl = () => {
+				const params = new URLSearchParams(window.location.search);
+				const category = params.get('category') ?? 'all';
+				const tag = params.get('tag') ?? 'all';
+				const sort = params.get('sort') ?? 'latest';
+				if (categorySelect.querySelector(`option[value="${CSS.escape(category)}"]`)) {
+					categorySelect.value = category;
+				}
+				if (tagSelect.querySelector(`option[value="${CSS.escape(tag)}"]`)) {
+					tagSelect.value = tag;
+				}
+				if (sortSelect.querySelector(`option[value="${CSS.escape(sort)}"]`)) {
+					sortSelect.value = sort;
+				}
+			};
+
+			const writeUrl = () => {
+				const params = new URLSearchParams();
+				if (categorySelect.value !== 'all') params.set('category', categorySelect.value);
+				if (tagSelect.value !== 'all') params.set('tag', tagSelect.value);
+				if (sortSelect.value !== 'latest') params.set('sort', sortSelect.value);
+				const query = params.toString();
+				window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
+			};
+
+			const apply = () => {
+				const category = categorySelect.value;
+				const tag = tagSelect.value;
+				const sort = sortSelect.value;
+				let visible = 0;
+
+				for (const item of items) {
+					const matchesCategory = category === 'all' || item.dataset.category === category;
+					const tags = (item.dataset.tags ?? '').split(' ').filter(Boolean);
+					const matchesTag = tag === 'all' || tags.includes(tag);
+					const show = matchesCategory && matchesTag;
+					item.hidden = !show;
+					if (show) visible += 1;
+				}
+
+				const sorted = [...items].sort((a, b) => {
+					if (sort === 'popular') {
+						return Number(b.dataset.popularity ?? 0) - Number(a.dataset.popularity ?? 0);
+					}
+					const aDate = a.dataset.published ?? '';
+					const bDate = b.dataset.published ?? '';
+					return sort === 'oldest' ? aDate.localeCompare(bDate) : bDate.localeCompare(aDate);
+				});
+				for (const item of sorted) list.append(item);
+
+				count.textContent = `Showing ${visible} of ${total} ${total === 1 ? 'article' : 'articles'}.`;
+				empty.hidden = visible > 0;
+				list.hidden = visible === 0;
+				writeUrl();
+			};
+
+			readUrl();
+			apply();
+
+			categorySelect.addEventListener('change', apply);
+			tagSelect.addEventListener('change', apply);
+			sortSelect.addEventListener('change', apply);
+			clear?.addEventListener('click', () => {
+				categorySelect.value = 'all';
+				tagSelect.value = 'all';
+				sortSelect.value = 'latest';
+				apply();
+				categorySelect.focus();
+			});
+		}
+	}
+</script>

@@ -1,0 +1,42 @@
+---
+import { getArticleTags, type Article } from '../lib/articles';
+
+interface Props {
+	article: Article;
+	class?: string;
+}
+
+const { article, class: className } = Astro.props;
+const tags = getArticleTags(article).slice(0, 4);
+const shapes = ['a', 'b', 'c', 'd'] as const;
+---
+
+<div class:list={['article-cover', className]} data-category={article.data.category}>
+	{
+		article.data.coverImage ? (
+			<img
+				class="article-cover-image"
+				src={article.data.coverImage}
+				alt={article.data.coverImageAlt ?? ''}
+				width="1200"
+				height="630"
+				loading="lazy"
+				decoding="async"
+			/>
+		) : (
+			<svg class="article-cover-art" viewBox="0 0 480 300" role="img" aria-label={`Geometric illustration for ${article.data.title}`}>
+				<rect class="cover-bg" x="0" y="0" width="480" height="300" />
+				<rect class="cover-grid-line" x="120" y="0" width="2" height="300" />
+				<rect class="cover-grid-line" x="240" y="0" width="2" height="300" />
+				<rect class="cover-grid-line" x="360" y="0" width="2" height="300" />
+				<rect class="cover-grid-line" x="0" y="100" width="480" height="2" />
+				<rect class="cover-grid-line" x="0" y="200" width="480" height="2" />
+				<rect class:list={['cover-shape', `cover-shape-${shapes[0]}`]} x="48" y="46" width="150" height="150" rx="8" />
+				<circle class:list={['cover-shape', `cover-shape-${shapes[1]}`]} cx="322" cy="120" r="78" />
+				<rect class:list={['cover-shape', `cover-shape-${shapes[2]}`]} x="236" y="176" width="168" height="84" rx="8" />
+				<path class="cover-stroke" d="M96 180h78M135 141v78M286 146h84M328 104v84" />
+			</svg>
+		)
+	}
+	{tags.length > 0 && <span class="article-cover-label">{tags[0]?.name}</span>}
+</div>

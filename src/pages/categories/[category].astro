@@ -5,6 +5,7 @@ import HeroArt from '../../components/HeroArt.astro';
 import { categories, getCategory, type CategorySlug } from '../../data/categories';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getArticlesByCategory } from '../../lib/articles';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../../lib/seo';
 
 export const getStaticPaths = (() =>
 	categories.map((category) => ({
@@ -20,9 +21,25 @@ if (!categorySlug) {
 const category = getCategory(categorySlug as CategorySlug);
 const articles = await getArticlesByCategory(category.slug);
 const count = articles.length;
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: category.name, path: `/categories/${category.slug}` },
+];
 ---
 
-<BaseLayout title={category.name} description={category.description}>
+<BaseLayout
+	title={`${category.name} articles`}
+	description={`Articles in ${category.name}: ${category.description}`}
+	jsonLd={[
+		collectionPageJsonLd({
+			name: category.name,
+			description: category.description,
+			path: `/categories/${category.slug}`,
+			articles,
+		}),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
 	<section class="page-header">
 		<div class="container page-header-layout">
 			<div class="page-header-copy">
@@ -41,9 +58,13 @@ const count = articles.length;
 		</div>
 	</section>
 
-	<section class="section section-soft" aria-labelledby="category-guides-heading">
+	<section class="section section-soft" aria-labelledby="category-intro-heading">
 		<div class="container">
-			<h2 id="category-guides-heading" class="sr-only">Guides in {category.name}</h2>
+			<div class="topic-intro">
+				<h2 id="category-intro-heading" class="section-title">About {category.name}</h2>
+				{category.intro.map((paragraph) => <p class="page-description">{paragraph}</p>)}
+			</div>
+			<h2 class="sr-only">Guides in {category.name}</h2>
 			{
 				articles.length > 0 ? (
 					<ul class="article-list">

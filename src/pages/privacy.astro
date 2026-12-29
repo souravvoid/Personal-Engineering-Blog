@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, webPageJsonLd } from '../lib/seo';
+
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: 'Privacy', path: '/privacy' },
+];
+const description = 'What this publication stores in your browser and how article views are counted.';
+---
+
+<BaseLayout
+	title="Privacy"
+	description={description}
+	jsonLd={[
+		webPageJsonLd({ name: 'Privacy', description, path: '/privacy' }),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
+	<section class="page-header">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li aria-current="page">Privacy</li>
+				</ol>
+			</nav>
+			<p class="eyebrow">Privacy</p>
+			<h1 class="page-title">Privacy</h1>
+			<p class="page-description">{description}</p>
+		</div>
+	</section>
+
+	<section class="section section-soft">
+		<div class="container prose-container editorial-prose">
+			<h2>No third-party trackers</h2>
+			<p>
+				This site does not include third-party advertising, analytics scripts, social widgets, or
+				comment systems. Fonts are self-hosted, and pages are static HTML.
+			</p>
+
+			<h2>Browser storage</h2>
+			<p>
+				Your theme preference is stored in your browser's <code>localStorage</code> so the site can
+				respect your choice on the next visit. A per-article, per-day flag is also stored locally so a
+				refresh does not count as a second read. Neither value identifies you personally.
+			</p>
+
+			<h2>Article views</h2>
+			<p>
+				When view counting is enabled, an article page sends the article slug to this site's own
+				server-side endpoint. The endpoint records aggregate, deduplicated daily counts. It does not
+				create user profiles, set advertising cookies, or sell data. Automated traffic is filtered
+				where practical.
+			</p>
+
+			<h2>Search Console</h2>
+			<p>
+				Organic search performance is measured inside Google Search Console, not through browser
+				tracking on this site. See the search monitoring notes in the repository for how that
+				property is configured.
+			</p>
+		</div>
+	</section>
+</BaseLayout>

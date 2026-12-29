@@ -6,14 +6,39 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-	<div class="container footer-inner">
-		<p class="footer-copy">© {year} {site.name}</p>
-		<nav class="footer-nav" aria-label="Footer">
+	<div class="container footer-grid">
+		<div class="footer-brand">
+			<a class="footer-wordmark" href="/" aria-label={`${site.name} home`} translate="no">{site.name}</a>
+			<p>{site.description}</p>
+		</div>
+
+		<nav class="footer-nav" aria-label="Explore">
+			<p class="footer-heading">Explore</p>
+			<a href="/articles">All articles</a>
 			{categories.map((category) => <a href={`/categories/${category.slug}`}>{category.name}</a>)}
-			<span class="footer-external">
-				<a href={site.github.url} rel="me">{site.github.label}</a>
-				<a href={site.linkedin.url} rel="me">{site.linkedin.label}</a>
-			</span>
+			<a href="/topics">Topics</a>
 		</nav>
+
+		<nav class="footer-nav" aria-label="Publication">
+			<p class="footer-heading">Publication</p>
+			<a href="/about">About</a>
+			<a href="/about#author">Author</a>
+			<a href="/editorial-standards">Editorial standards</a>
+			<a href="/contact">Contact</a>
+			<a href="/privacy">Privacy</a>
+		</nav>
+
+		<nav class="footer-nav" aria-label="Feeds and profiles">
+			<p class="footer-heading">Follow</p>
+			<a href="/rss.xml">RSS feed</a>
+			<a href="/sitemap.xml">Sitemap</a>
+			<a href={site.github.url} rel="me">{site.github.label}</a>
+			<a href={site.linkedin.url} rel="me">{site.linkedin.label}</a>
+		</nav>
+	</div>
+
+	<div class="container footer-bottom">
+		<p>© {year} {site.name}. All rights reserved.</p>
+		<p>Static Astro publication. No third-party trackers by default.</p>
 	</div>
 </footer>

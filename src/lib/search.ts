@@ -1,3 +1,8 @@
+export interface SearchTag {
+	slug: string;
+	name: string;
+}
+
 export interface SearchDocument {
 	slug: string;
 	title: string;
@@ -6,12 +11,13 @@ export interface SearchDocument {
 		slug: string;
 		name: string;
 	};
+	tags: SearchTag[];
 	publishedAt: string;
 	headings: string[];
 	text: string;
 }
 
-function normalize(value: string): string {
+export function normalizeSearchText(value: string): string {
 	return value
 		.toLowerCase()
 		.normalize('NFKD')
@@ -19,7 +25,7 @@ function normalize(value: string): string {
 }
 
 function asSearchPhrase(value: string): string {
-	return normalize(value).replace(/[^a-z0-9]+/g, ' ').trim();
+	return normalizeSearchText(value).replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 export function searchArticles(documents: SearchDocument[], query: string): SearchDocument[] {
@@ -32,12 +38,15 @@ export function searchArticles(documents: SearchDocument[], query: string): Sear
 
 	return documents
 		.map((document) => {
-			const title = normalize(document.title);
-			const description = normalize(document.description);
-			const headings = normalize(document.headings.join(' '));
-			const category = normalize(document.category.name);
-			const text = normalize(document.text);
-			const haystack = `${title} ${description} ${headings} ${category} ${text}`;
+			const title = normalizeSearchText(document.title);
+			const description = normalizeSearchText(document.description);
+			const headings = normalizeSearchText(document.headings.join(' '));
+			const category = normalizeSearchText(document.category.name);
+			const tags = normalizeSearchText(
+				document.tags.flatMap((tag) => [tag.name, tag.slug]).join(' '),
+			);
+			const text = normalizeSearchText(document.text);
+			const haystack = `${title} ${description} ${headings} ${category} ${tags} ${text}`;
 
 			let score = 0;
 
@@ -50,6 +59,7 @@ export function searchArticles(documents: SearchDocument[], query: string): Sear
 				if (description.includes(term)) score += 4;
 				if (headings.includes(term)) score += 3;
 				if (category.includes(term)) score += 3;
+				if (tags.includes(term)) score += 3;
 				if (text.includes(term)) score += 1;
 			}
 

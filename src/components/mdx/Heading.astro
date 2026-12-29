@@ -14,7 +14,13 @@ const Tag = `h${level}` as 'h2' | 'h3' | 'h4';
 	<slot />
 	{
 		id && (
-			<a class="heading-anchor" href={`#${id}`} aria-label="Link to this section">
+			<a
+				class="heading-anchor"
+				href={`#${id}`}
+				aria-label="Copy link to this section"
+				title="Copy link to this section"
+				data-heading-anchor
+			>
 				<span aria-hidden="true">#</span>
 			</a>
 		)

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { topics } from '../../data/topics';
+import { getArticlesByTopic } from '../../lib/articles';
+import { breadcrumbJsonLd, webPageJsonLd } from '../../lib/seo';
+
+const topicCounts = new Map(
+	await Promise.all(
+		topics.map(
+			async (topic) =>
+				[topic.slug, (await getArticlesByTopic(topic.slug)).length] as const,
+		),
+	),
+);
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: 'Topics', path: '/topics' },
+];
+---
+
+<BaseLayout
+	title="Topics"
+	description="Explore engineering topics: backend engineering, Python, AI engineering, distributed systems, system design, and databases."
+	jsonLd={[
+		webPageJsonLd({
+			name: 'Topics',
+			description: 'Explore engineering topics on Sourav’s engineering notes.',
+			path: '/topics',
+		}),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
+	<section class="page-header">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li aria-current="page">Topics</li>
+				</ol>
+			</nav>
+			<p class="eyebrow">Explore</p>
+			<h1 class="page-title">Topics</h1>
+			<p class="page-description">
+				Six areas of engineering practice. Each topic page explains what the area covers and collects the relevant guides.
+			</p>
+		</div>
+	</section>
+
+	<section class="section section-soft" aria-labelledby="all-topics-heading">
+		<div class="container">
+			<h2 id="all-topics-heading" class="sr-only">All topics</h2>
+			<div class="topic-grid">
+				{
+					topics.map((topic, index) => (
+						<a class="topic-card" href={`/topics/${topic.slug}`}>
+							<span class="topic-card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+							<span class="topic-card-body">
+								<span class="topic-card-title">{topic.name}</span>
+								<span class="topic-card-description">{topic.description}</span>
+							</span>
+							<span class="topic-card-count">{topicCounts.get(topic.slug) ?? 0} {topicCounts.get(topic.slug) === 1 ? 'guide' : 'guides'}</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+interface Props {
+	title?: string;
+}
+
+const { title = 'References' } = Astro.props;
+---
+
+<section class="references" aria-label={title}>
+	<h2 class="references-title">{title}</h2>
+	<div class="references-content">
+		<slot />
+	</div>
+</section>

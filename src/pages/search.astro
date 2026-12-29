@@ -2,11 +2,18 @@
 import HeroArt from '../components/HeroArt.astro';
 import SearchPrompt from '../components/SearchPrompt.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { webPageJsonLd } from '../lib/seo';
 ---
 
 <BaseLayout
 	title="Search"
 	description="Search Sourav's engineering guides on system design, operating systems, and AI engineering."
+	noindex
+	jsonLd={webPageJsonLd({
+		name: 'Search',
+		description: "Search Sourav's engineering guides on system design, operating systems, and AI engineering.",
+		path: '/search',
+	})}
 >
 	<section class="page-header page-header-search">
 		<div class="container page-header-layout">
@@ -37,6 +44,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				<p id="search-status" class="search-status" role="status" aria-live="polite">Loading guides…</p>
 				<a id="search-status-action" class="search-status-action" href="/#categories" hidden>Browse categories</a>
 			</div>
+			<p id="search-keyboard-hint" class="search-keyboard-hint" hidden>
+				Use <kbd>ArrowDown</kbd>/<kbd>ArrowUp</kbd> to move through results and <kbd>Enter</kbd> to open a guide.
+			</p>
 			<ol id="search-results" class="search-results"></ol>
 		</div>
 	</section>
@@ -52,6 +62,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	const statusElement = document.querySelector<HTMLParagraphElement>('#search-status');
 	const actionElement = document.querySelector<HTMLAnchorElement>('#search-status-action');
 	const resultsElement = document.querySelector<HTMLOListElement>('#search-results');
+	const hintElement = document.querySelector<HTMLParagraphElement>('#search-keyboard-hint');
 
 	if (form && input && panel && statusElement && actionElement && resultsElement) {
 		let documents: SearchDocument[] | null = null;
@@ -91,7 +102,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
 		};
 
-		const createResult = (entry: SearchDocument): HTMLLIElement => {
+		const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+		const appendHighlighted = (target: HTMLElement, text: string, terms: string[]) => {
+			if (terms.length === 0) {
+				target.textContent = text;
+				return;
+			}
+			const pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'gi');
+			let lastIndex = 0;
+			for (const match of text.matchAll(pattern)) {
+				const index = match.index ?? 0;
+				if (index > lastIndex) {
+					target.append(document.createTextNode(text.slice(lastIndex, index)));
+				}
+				const mark = document.createElement('mark');
+				mark.className = 'search-highlight';
+				mark.textContent = match[0];
+				target.append(mark);
+				lastIndex = index + match[0].length;
+			}
+			if (lastIndex < text.length) {
+				target.append(document.createTextNode(text.slice(lastIndex)));
+			}
+		};
+
+		const makeSnippet = (text: string, terms: string[]): string => {
+			const lower = text.toLowerCase();
+			const positions = terms
+				.map((term) => lower.indexOf(term.toLowerCase()))
+				.filter((position) => position >= 0);
+			const start = positions.length > 0 ? Math.max(0, Math.min(...positions) - 60) : 0;
+			const excerpt = text.slice(start, start + 220).trim();
+			return `${start > 0 ? '…' : ''}${excerpt}${start + 220 < text.length ? '…' : ''}`;
+		};
+
+		const createResult = (entry: SearchDocument, terms: string[]): HTMLLIElement => {
 			const item = document.createElement('li');
 			item.className = 'search-result';
 
@@ -101,11 +147,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 			const title = document.createElement('h2');
 			title.className = 'search-result-title';
-			title.textContent = entry.title;
+			appendHighlighted(title, entry.title, terms);
 
 			const description = document.createElement('p');
 			description.className = 'search-result-description';
-			description.textContent = entry.description;
+			appendHighlighted(description, entry.description, terms);
+
+			const snippet = document.createElement('p');
+			snippet.className = 'search-result-snippet';
+			appendHighlighted(snippet, makeSnippet(entry.text, terms), terms);
 
 			const meta = document.createElement('p');
 			meta.className = 'search-result-meta';
@@ -118,8 +168,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			date.dateTime = entry.publishedAt;
 			date.textContent = formatDate(entry.publishedAt);
 
+			const tags = document.createElement('span');
+			tags.textContent = entry.tags.slice(0, 3).map((tag) => `#${tag.name}`).join(' ');
+
 			meta.append(category, date);
-			link.append(title, description, meta);
+			if (entry.tags.length > 0) meta.append(tags);
+			link.append(title, description, snippet, meta);
 			item.append(link);
 
 			return item;
@@ -133,6 +187,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			}
 
 			resultsElement.replaceChildren();
+			if (hintElement) hintElement.hidden = true;
 
 			if (loadError) {
 				setPanelState('error', { label: 'Go home', href: '/' });
@@ -147,13 +202,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			}
 
 			if (documents.length === 0) {
-				setPanelState('empty', { label: 'Browse categories', href: '/#categories' });
+				setPanelState('empty', { label: 'Browse topics', href: '/topics' });
 				setStatus('No guides published yet. The first guides are being written.');
 				return;
 			}
 
 			if (!query) {
-				setPanelState('empty', { label: 'Browse categories', href: '/#categories' });
+				setPanelState('empty', { label: 'Browse articles', href: '/articles' });
 				setStatus('Ask a question or search by topic to find a guide.');
 				return;
 			}
@@ -166,9 +221,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				return;
 			}
 
+			const terms = query
+				.toLowerCase()
+				.normalize('NFKD')
+				.replace(/[^a-z0-9\s-]/g, ' ')
+				.split(/\s+/)
+				.filter((term) => term.length > 1);
+
 			setPanelState('results');
 			setStatus(`${results.length} ${results.length === 1 ? 'guide' : 'guides'} found for “${query}”.`);
-			resultsElement.append(...results.map(createResult));
+			if (hintElement) hintElement.hidden = false;
+			resultsElement.append(...results.map((entry) => createResult(entry, terms)));
 		};
 
 		const load = async () => {
@@ -203,6 +266,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			debounceTimer = window.setTimeout(() => {
 				runSearch(input.value, true);
 			}, 120);
+		});
+
+		input.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowDown') {
+				const first = resultsElement.querySelector<HTMLAnchorElement>('.search-result-link');
+				if (first) {
+					event.preventDefault();
+					first.focus();
+				}
+			}
+		});
+
+		resultsElement.addEventListener('keydown', (event) => {
+			const links = [...resultsElement.querySelectorAll<HTMLAnchorElement>('.search-result-link')];
+			const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+			if (index < 0) return;
+
+			if (event.key === 'ArrowDown') {
+				event.preventDefault();
+				links[(index + 1) % links.length]?.focus();
+			} else if (event.key === 'ArrowUp') {
+				event.preventDefault();
+				if (index === 0) input.focus();
+				else links[index - 1]?.focus();
+			} else if (event.key === 'Home') {
+				event.preventDefault();
+				links[0]?.focus();
+			} else if (event.key === 'End') {
+				event.preventDefault();
+				links[links.length - 1]?.focus();
+			} else if (event.key === 'Escape') {
+				input.focus();
+			}
 		});
 
 		form.addEventListener('submit', (event) => {

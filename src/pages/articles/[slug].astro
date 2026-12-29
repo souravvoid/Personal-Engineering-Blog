@@ -1,16 +1,30 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ArticleCover from '../../components/ArticleCover.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
 import Heading2 from '../../components/mdx/Heading2.astro';
 import Heading3 from '../../components/mdx/Heading3.astro';
 import Heading4 from '../../components/mdx/Heading4.astro';
 import Note from '../../components/mdx/Note.astro';
+import References from '../../components/mdx/References.astro';
 import Warning from '../../components/mdx/Warning.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllArticles, getArticleCategory, type Article } from '../../lib/articles';
+import {
+	articlePath,
+	getAdjacentArticles,
+	getAllArticles,
+	getArticleCategory,
+	getArticleTags,
+	getReadingTime,
+	getRelatedArticles,
+	type Article,
+} from '../../lib/articles';
 import { formatDate } from '../../lib/format';
+import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd } from '../../lib/seo';
 
 export const getStaticPaths = (async () => {
 	const articles = await getAllArticles();
@@ -31,6 +45,20 @@ const { Content, headings } = await render(article);
 const hasToc = headings.some((heading) => heading.depth === 2 || heading.depth === 3);
 const publishedAt = article.data.publishedAt;
 const updatedAt = article.data.updatedAt;
+const modifiedAt = updatedAt ?? publishedAt;
+const readingTime = getReadingTime(article);
+const tags = getArticleTags(article);
+const related = await getRelatedArticles(article, 3);
+const { newer, older } = await getAdjacentArticles(article);
+const path = articlePath(article);
+const canonical = article.data.canonicalUrl ?? absoluteUrl(path);
+const coverImage = article.data.coverImage;
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: category.name, path: `/categories/${category.slug}` },
+	{ name: article.data.title, path },
+];
+const analyticsEndpoint = import.meta.env.PUBLIC_ANALYTICS_ENDPOINT ?? '/api/track';
 const components = {
 	pre: CodeBlock,
 	h2: Heading2,
@@ -38,11 +66,31 @@ const components = {
 	h4: Heading4,
 	Note,
 	Warning,
+	References,
 };
 ---
 
-<BaseLayout title={article.data.title} description={article.data.description}>
-	<article class="article">
+<BaseLayout
+	title={article.data.title}
+	description={article.data.description}
+	canonicalUrl={canonical}
+	image={coverImage}
+	imageAlt={article.data.coverImageAlt ?? `Illustration for ${article.data.title}`}
+	type="article"
+	publishedTime={publishedAt.toISOString()}
+	modifiedTime={modifiedAt.toISOString()}
+	section={category.name}
+	tags={article.data.tags}
+	jsonLd={[blogPostingJsonLd(article, category), breadcrumbJsonLd(breadcrumbs)]}
+>
+	<div class="reading-progress" aria-hidden="true">
+		<span class="reading-progress-bar" data-reading-progress></span>
+	</div>
+	<article
+		class="article"
+		data-article-slug={article.id}
+		data-track-endpoint={analyticsEndpoint}
+	>
 		<div class="container">
 			<div class:list={['article-layout', { 'article-layout-with-toc': hasToc }]}>
 				<header class="article-header">
@@ -53,18 +101,44 @@ const components = {
 							<li aria-current="page">{article.data.title}</li>
 						</ol>
 					</nav>
+					<p class="eyebrow">{category.name}</p>
 					<h1 class="article-title">{article.data.title}</h1>
 					<p class="article-description">{article.data.description}</p>
 					<div class="article-meta">
-						<a href={`/categories/${category.slug}`}>{category.name}</a>
+						<span>By <a href="/about#author">{article.data.author}</a></span>
 						<span>Published <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time></span>
 						{
 							updatedAt && (
 								<span>Updated <time datetime={updatedAt.toISOString()}>{formatDate(updatedAt)}</time></span>
 							)
 						}
+						<span>{readingTime} min read</span>
+					</div>
+					<div class="article-actions">
+						{
+							tags.length > 0 && (
+								<ul class="tag-list" aria-label="Tags">
+									{tags.map((tag) => (
+										<li><a class="tag-chip" href={`/tags/${tag.slug}`}>#{tag.name}</a></li>
+									))}
+								</ul>
+							)
+						}
+						<button
+							class="copy-link-button"
+							type="button"
+							data-copy-link
+							data-copy-url={canonical}
+							aria-live="polite"
+						>
+							Copy link
+						</button>
 					</div>
 				</header>
+
+				<figure class="article-figure">
+					<ArticleCover article={article} />
+				</figure>
 
 				{hasToc && <div class="article-toc-inline"><ArticleToc headings={headings} variant="details" /></div>}
 
@@ -72,19 +146,137 @@ const components = {
 					<Content components={components} />
 				</div>
 
-				<footer class="article-footer">
-					<a class="back-link" href={`/categories/${category.slug}`}>
-						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<path d="M19 12H5" />
-							<path d="m12 19-7-7 7-7" />
-						</svg>
-						Back to {category.name}
-					</a>
-					<a class="back-link" href="/">Back home</a>
-				</footer>
+				<div class="article-end">
+					<AuthorCard />
+					<div class="article-footer">
+						<a class="back-link" href={`/categories/${category.slug}`}>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M19 12H5" />
+								<path d="m12 19-7-7 7-7" />
+							</svg>
+							Back to {category.name}
+						</a>
+						<a class="back-link" href="/articles">All articles</a>
+					</div>
+					{
+						(newer || older) && (
+							<nav class="article-adjacent" aria-label="Previous and next articles">
+								{newer && (
+									<a class="adjacent-link" href={articlePath(newer)}>
+										<span class="adjacent-label">Newer</span>
+										<span class="adjacent-title">{newer.data.title}</span>
+									</a>
+								)}
+								{older && (
+									<a class="adjacent-link adjacent-link-next" href={articlePath(older)}>
+										<span class="adjacent-label">Older</span>
+										<span class="adjacent-title">{older.data.title}</span>
+									</a>
+								)}
+							</nav>
+						)
+					}
+				</div>
 
 				{hasToc && <ArticleToc headings={headings} variant="aside" />}
 			</div>
 		</div>
 	</article>
+
+	{
+		related.length > 0 && (
+			<section class="section section-muted related-section" aria-labelledby="related-heading">
+				<div class="container">
+					<div class="section-header">
+						<p class="eyebrow eyebrow-plain">Continue reading</p>
+						<h2 id="related-heading" class="section-title">Related articles</h2>
+					</div>
+					<ul class="article-list">
+						{related.map((entry) => (
+							<li><ArticleCard article={entry} /></li>
+						))}
+					</ul>
+				</div>
+			</section>
+		)
+	}
 </BaseLayout>
+
+<script>
+	const article = document.querySelector<HTMLElement>('[data-article-slug]');
+	const progress = document.querySelector<HTMLElement>('[data-reading-progress]');
+
+	if (article && progress) {
+		const updateProgress = () => {
+			const rect = article.getBoundingClientRect();
+			const total = article.offsetHeight - window.innerHeight;
+			const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
+			const ratio = total > 0 ? scrolled / total : 0;
+			progress.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+		};
+
+		updateProgress();
+		window.addEventListener('scroll', updateProgress, { passive: true });
+		window.addEventListener('resize', updateProgress);
+	}
+
+	// Copy a full section URL when a heading anchor is clicked.
+	document.addEventListener('click', (event) => {
+		const anchor = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('[data-heading-anchor]');
+		if (!anchor) return;
+		const url = new URL(anchor.href, window.location.href).href;
+		if (navigator.clipboard?.writeText) {
+			void navigator.clipboard.writeText(url).catch(() => {});
+		}
+	});
+
+	// Copy the article's canonical URL with a short confirmation.
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-link]')) {
+		let resetTimer: number | undefined;
+		button.addEventListener('click', async () => {
+			const url = button.dataset.copyUrl ?? window.location.href;
+			try {
+				await navigator.clipboard.writeText(url);
+				button.textContent = 'Link copied';
+			} catch {
+				button.textContent = 'Copy failed';
+			}
+			window.clearTimeout(resetTimer);
+			resetTimer = window.setTimeout(() => {
+				button.textContent = 'Copy link';
+			}, 1800);
+		});
+	}
+
+	// Privacy-conscious, deduplicated article view beacon.
+	if (article) {
+		const slug = article.dataset.articleSlug;
+		const endpoint = article.dataset.trackEndpoint;
+		const today = new Date().toISOString().slice(0, 10);
+		const storageKey = `read:${slug}:${today}`;
+		let alreadyCounted = false;
+		try {
+			alreadyCounted = localStorage.getItem(storageKey) === '1';
+		} catch {
+			alreadyCounted = false;
+		}
+
+		if (slug && endpoint && !alreadyCounted) {
+			const payload = JSON.stringify({ slug });
+			try {
+				localStorage.setItem(storageKey, '1');
+			} catch {
+				// Storage may be unavailable; the server still deduplicates per day.
+			}
+			fetch(endpoint, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: payload,
+				keepalive: true,
+				credentials: 'omit',
+			}).catch(() => {
+				// Analytics is optional and must never affect reading.
+			});
+		}
+	}
+</script>

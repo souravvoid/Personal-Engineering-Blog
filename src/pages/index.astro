@@ -1,22 +1,49 @@
 ---
 import ArticleCard from '../components/ArticleCard.astro';
 import CategoryCard from '../components/CategoryCard.astro';
+import FeaturedArticleCard from '../components/FeaturedArticleCard.astro';
 import HeroArt from '../components/HeroArt.astro';
+import MostRead from '../components/MostRead.astro';
 import SearchPrompt from '../components/SearchPrompt.astro';
 import { categories } from '../data/categories';
+import { topics } from '../data/topics';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getAllArticles, getFeaturedArticles } from '../lib/articles';
+import {
+	getAllArticles,
+	getArticlesByTopic,
+	getFeaturedArticles,
+	getMostReadArticles,
+	getPopularityMetadata,
+} from '../lib/articles';
+import { personJsonLd, webSiteJsonLd } from '../lib/seo';
 
-const [articles, featured] = await Promise.all([getAllArticles(), getFeaturedArticles()]);
+const [articles, featured, weekly, monthly, allTime] = await Promise.all([
+	getAllArticles(),
+	getFeaturedArticles(),
+	getMostReadArticles('weekly'),
+	getMostReadArticles('monthly'),
+	getMostReadArticles('allTime'),
+]);
+const popularityMeta = getPopularityMetadata();
+const latest = articles.slice(0, 6);
+const featuredArticle = featured[0];
 const categoryCounts = new Map(
 	categories.map((category) => [
 		category.slug,
 		articles.filter((article) => article.data.category === category.slug).length,
 	]),
 );
+const topicCounts = new Map(
+	await Promise.all(
+		topics.map(
+			async (topic) =>
+				[topic.slug, (await getArticlesByTopic(topic.slug)).length] as const,
+		),
+	),
+);
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={[webSiteJsonLd(), personJsonLd()]}>
 	<section class="hero">
 		<div class="container hero-layout">
 			<div class="hero-copy">
@@ -35,32 +62,27 @@ const categoryCounts = new Map(
 	<section class="section" aria-labelledby="featured-heading">
 		<div class="container">
 			<div class="section-header">
+				<p class="eyebrow eyebrow-plain">Featured guide</p>
 				<h2 id="featured-heading" class="section-title">Best engineering, selected by me</h2>
 				<p class="section-description">
 					A short, deliberate list of the guides worth reading first.
 				</p>
 			</div>
 			{
-				featured.length > 0 ? (
-					<ol class="article-list">
-						{featured.map((article, index) => (
-							<li>
-								<ArticleCard article={article} rank={index + 1} />
-							</li>
-						))}
-					</ol>
+				featuredArticle ? (
+					<FeaturedArticleCard article={featuredArticle} />
 				) : (
 					<div class="empty-state">
 						<span class="empty-state-icon" aria-hidden="true">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
-								<path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+								<path d="M12 20h9" />
+								<path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
 							</svg>
 						</span>
 						<div class="empty-state-body">
-							<p class="empty-state-title">No guides published yet.</p>
-							<p>The first guides are being written. Check back soon.</p>
-							<a class="empty-state-action" href="/search">Search the guides</a>
+							<p class="empty-state-title">No featured guide yet.</p>
+							<p>The first featured guide is being written. Browse the archive or explore a topic in the meantime.</p>
+							<a class="empty-state-action" href="/articles">Browse articles</a>
 						</div>
 					</div>
 				)
@@ -68,9 +90,74 @@ const categoryCounts = new Map(
 		</div>
 	</section>
 
-	<section id="categories" class="section section-soft" aria-labelledby="categories-heading">
+	<section class="section section-muted" aria-labelledby="latest-heading">
 		<div class="container">
 			<div class="section-header">
+				<p class="eyebrow eyebrow-plain">Latest</p>
+				<h2 id="latest-heading" class="section-title">Latest articles</h2>
+				<p class="section-description">
+					Recent guides, ordered by publication date.
+				</p>
+			</div>
+			{
+				latest.length > 0 ? (
+					<ul class="article-list">
+						{latest.map((article) => (
+							<li>
+								<ArticleCard article={article} />
+							</li>
+						))}
+					</ul>
+				) : (
+					<div class="empty-state">
+						<span class="empty-state-icon" aria-hidden="true">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+							</svg>
+						</span>
+						<div class="empty-state-body">
+							<p class="empty-state-title">No articles published yet.</p>
+							<p>The first guides are being written. Explore a topic to see what this publication covers.</p>
+							<a class="empty-state-action" href="/topics">Explore topics</a>
+						</div>
+					</div>
+				)
+			}
+		</div>
+	</section>
+
+	<MostRead weekly={weekly} monthly={monthly} allTime={allTime} generatedAt={popularityMeta.generatedAt} />
+
+	<section id="topics" class="section" aria-labelledby="topics-heading">
+		<div class="container">
+			<div class="section-header">
+				<p class="eyebrow eyebrow-plain">Explore topics</p>
+				<h2 id="topics-heading" class="section-title">Topics</h2>
+				<p class="section-description">
+					Six areas of engineering practice, each with an introduction and every related guide.
+				</p>
+			</div>
+			<div class="topic-grid">
+				{
+					topics.map((topic, index) => (
+						<a class="topic-card" href={`/topics/${topic.slug}`}>
+							<span class="topic-card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+							<span class="topic-card-body">
+								<span class="topic-card-title">{topic.name}</span>
+								<span class="topic-card-description">{topic.description}</span>
+							</span>
+							<span class="topic-card-count">{topicCounts.get(topic.slug) ?? 0} {topicCounts.get(topic.slug) === 1 ? 'guide' : 'guides'}</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section id="categories" class="section section-muted" aria-labelledby="categories-heading">
+		<div class="container">
+			<div class="section-header">
+				<p class="eyebrow eyebrow-plain">Categories</p>
 				<h2 id="categories-heading" class="section-title">Categories</h2>
 				<p class="section-description">
 					Three subjects, explained from first principles to production trade-offs.

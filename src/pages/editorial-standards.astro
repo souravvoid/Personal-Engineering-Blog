@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, webPageJsonLd } from '../lib/seo';
+
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: 'Editorial standards', path: '/editorial-standards' },
+];
+const description =
+	'How technical articles on this publication are researched, written, tested, corrected, and updated.';
+---
+
+<BaseLayout
+	title="Editorial standards"
+	description={description}
+	jsonLd={[
+		webPageJsonLd({ name: 'Editorial standards', description, path: '/editorial-standards' }),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
+	<section class="page-header">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li aria-current="page">Editorial standards</li>
+				</ol>
+			</nav>
+			<p class="eyebrow">Standards</p>
+			<h1 class="page-title">Editorial standards</h1>
+			<p class="page-description">{description}</p>
+		</div>
+	</section>
+
+	<section class="section section-soft">
+		<div class="container prose-container editorial-prose">
+			<h2>Research and sources</h2>
+			<p>
+				Articles are written to answer one clear engineering question. Explanations are grounded in
+				official documentation, specifications, source code, engineering write-ups, or research papers.
+				Where a claim depends on an external source, the article links to it directly rather than
+				relying on vague attribution.
+			</p>
+
+			<h2>Code examples</h2>
+			<p>
+				Code examples are written in Python or TypeScript only. A build-time validator rejects other
+				code fences. Examples are kept small enough to read and are checked against the language and
+				libraries they use before publication; any illustrative or incomplete snippet is labelled as
+				such in the surrounding text.
+			</p>
+
+			<h2>Accuracy and uncertainty</h2>
+			<p>
+				No benchmark numbers, production measurements, credentials, or citations are invented. When a
+				detail is uncertain, depends on a specific version, or is a trade-off rather than a rule, the
+				article says so explicitly.
+			</p>
+
+			<h2>Corrections</h2>
+			<p>
+				If an error is found, the article is corrected directly and the <code>updatedAt</code> date is
+				changed when the change is meaningful. Small typo fixes do not need a date change. Corrections
+				can be raised through the <a href="/contact">contact page</a> or the
+				<a href="https://github.com/souravvoid/Personal-Engineering-Blog" rel="noopener">GitHub repository</a>.
+			</p>
+
+			<h2>Updates</h2>
+			<p>
+				Articles show the original publication date and, when applicable, the last updated date. The
+				updated date is only moved when content changes in a way that matters to the reader — not for
+				formatting or metadata-only edits.
+			</p>
+
+			<h2>References</h2>
+			<p>
+				Articles can end with a references section and can link to reproducible repositories,
+				benchmarks, and source code. References are chosen because they are useful to the reader, not
+				for search-engine volume.
+			</p>
+		</div>
+	</section>
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTags, getArticlesByTag } from '../../lib/articles';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../../lib/seo';
+
+export const getStaticPaths = (async () => {
+	const tags = await getAllTags();
+	return tags.map((tag) => ({
+		params: { tag: tag.slug },
+		props: { name: tag.name },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	name: string;
+}
+
+const { name } = Astro.props;
+const tagSlug = Astro.params.tag;
+if (!tagSlug) {
+	throw new Error('Tag route is missing its tag parameter.');
+}
+const articles = await getArticlesByTag(tagSlug);
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: 'Articles', path: '/articles' },
+	{ name, path: `/tags/${tagSlug}` },
+];
+---
+
+<BaseLayout
+	title={`#${name}`}
+	description={`Engineering guides tagged ${name}.`}
+	jsonLd={[
+		collectionPageJsonLd({
+			name: `#${name}`,
+			description: `Engineering guides tagged ${name}.`,
+			path: `/tags/${tagSlug}`,
+			articles,
+		}),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
+	<section class="page-header">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li><a href="/articles">Articles</a></li>
+					<li aria-current="page">#{name}</li>
+				</ol>
+			</nav>
+			<p class="eyebrow">Tag</p>
+			<h1 class="page-title">#{name}</h1>
+			<p class="page-meta">{articles.length} {articles.length === 1 ? 'guide' : 'guides'}</p>
+		</div>
+	</section>
+	<section class="section section-soft">
+		<div class="container">
+			<ul class="article-list">
+				{articles.map((article) => (
+					<li><ArticleCard article={article} /></li>
+				))}
+			</ul>
+		</div>
+	</section>
+</BaseLayout>

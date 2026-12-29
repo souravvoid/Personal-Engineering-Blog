@@ -1,27 +1,73 @@
 ---
 import { getCategory } from '../data/categories';
-import { articlePath, type Article } from '../lib/articles';
+import {
+	articlePath,
+	getArticleTags,
+	getPopularitySlice,
+	getReadingTime,
+	type Article,
+} from '../lib/articles';
 import { formatDate } from '../lib/format';
 
 interface Props {
 	article: Article;
 	rank?: number;
+	views?: number;
+	showTags?: boolean;
 }
 
-const { article, rank } = Astro.props;
+const { article, rank, views, showTags = true } = Astro.props;
 const category = getCategory(article.data.category);
+const tags = getArticleTags(article).slice(0, 3);
+const readingTime = getReadingTime(article);
+const popularity = getPopularitySlice(article);
 ---
 
-<a class:list={['article-row', { 'article-row-ranked': rank !== undefined }]} href={articlePath(article)}>
-	{rank !== undefined && (
-		<span class="article-rank" aria-hidden="true">{String(rank).padStart(2, '0')}</span>
-	)}
+<a
+	class:list={[
+		'article-row',
+		{
+			'article-row-ranked': rank !== undefined,
+			'article-row-has-thumb': Boolean(article.data.coverImage),
+		},
+	]}
+	href={articlePath(article)}
+	data-article-slug={article.id}
+	data-category={category.slug}
+	data-tags={tags.map((tag) => tag.slug).join(' ')}
+	data-published={article.data.publishedAt.toISOString()}
+	data-popularity={popularity.allTime}
+>
+	{rank !== undefined && <span class="article-rank" aria-hidden="true">{String(rank).padStart(2, '0')}</span>}
 	<div class="article-row-main">
 		<h3 class="article-row-title">{article.data.title}</h3>
 		<p class="article-row-description">{article.data.description}</p>
 		<div class="article-row-meta">
 			<span class="article-row-category">{category.name}</span>
 			<time datetime={article.data.publishedAt.toISOString()}>{formatDate(article.data.publishedAt)}</time>
+			<span>{readingTime} min read</span>
+			<span>By {article.data.author}</span>
+			{views !== undefined && views > 0 && <span>{views.toLocaleString('en')} reads</span>}
 		</div>
+		{
+			showTags && tags.length > 0 && (
+				<div class="article-row-tags" aria-label="Tags">
+					{tags.map((tag) => <span class="tag-chip">#{tag.name}</span>)}
+				</div>
+			)
+		}
 	</div>
+	{
+		article.data.coverImage && (
+			<img
+				class="article-row-thumb"
+				src={article.data.coverImage}
+				alt={article.data.coverImageAlt ?? ''}
+				width="480"
+				height="300"
+				loading="lazy"
+				decoding="async"
+			/>
+		)
+	}
 </a>

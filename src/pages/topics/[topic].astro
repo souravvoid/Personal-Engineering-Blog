@@ -1,0 +1,89 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { topics, getTopic } from '../../data/topics';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticlesByTopic } from '../../lib/articles';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../../lib/seo';
+
+export const getStaticPaths = (() =>
+	topics.map((topic) => ({ params: { topic: topic.slug } }))) satisfies GetStaticPaths;
+
+const topicSlug = Astro.params.topic;
+if (!topicSlug) {
+	throw new Error('Topic route is missing its topic parameter.');
+}
+
+const topic = getTopic(topicSlug);
+const articles = await getArticlesByTopic(topic.slug);
+const count = articles.length;
+const breadcrumbs = [
+	{ name: 'Home', path: '/' },
+	{ name: 'Topics', path: '/topics' },
+	{ name: topic.name, path: `/topics/${topic.slug}` },
+];
+---
+
+<BaseLayout
+	title={`${topic.name} guides`}
+	description={topic.description}
+	jsonLd={[
+		collectionPageJsonLd({
+			name: topic.name,
+			description: topic.description,
+			path: `/topics/${topic.slug}`,
+			articles,
+		}),
+		breadcrumbJsonLd(breadcrumbs),
+	]}
+>
+	<section class="page-header">
+		<div class="container">
+			<nav class="breadcrumbs" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="/">Home</a></li>
+					<li><a href="/topics">Topics</a></li>
+					<li aria-current="page">{topic.name}</li>
+				</ol>
+			</nav>
+			<p class="eyebrow">Topic</p>
+			<h1 class="page-title">{topic.name}</h1>
+			<p class="page-description">{topic.description}</p>
+			<p class="page-meta">{count} {count === 1 ? 'guide' : 'guides'}</p>
+		</div>
+	</section>
+
+	<section class="section section-soft" aria-labelledby="topic-intro-heading">
+		<div class="container">
+			<div class="topic-intro">
+				<h2 id="topic-intro-heading" class="section-title">About {topic.name}</h2>
+				{topic.intro.map((paragraph) => <p class="page-description">{paragraph}</p>)}
+			</div>
+			<h2 class="sr-only">Guides in {topic.name}</h2>
+			{
+				articles.length > 0 ? (
+					<ul class="article-list">
+						{articles.map((article) => (
+							<li>
+								<ArticleCard article={article} />
+							</li>
+						))}
+					</ul>
+				) : (
+					<div class="empty-state">
+						<span class="empty-state-icon" aria-hidden="true">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+							</svg>
+						</span>
+						<div class="empty-state-body">
+							<p class="empty-state-title">No {topic.name} guides yet.</p>
+							<p>When a guide is published and tagged for this topic, it will appear here.</p>
+							<a class="empty-state-action" href="/topics">Browse other topics</a>
+						</div>
+					</div>
+				)
+			}
+		</div>
+	</section>
+</BaseLayout>

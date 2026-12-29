@@ -1,4 +1,4 @@
-import { getAllArticles, getArticleCategory } from './articles';
+import { getAllArticles, getArticleCategory, getArticleTags } from './articles';
 import type { SearchDocument } from './search';
 
 function stripInlineMarkdown(value: string): string {
@@ -64,6 +64,7 @@ export async function buildSearchIndex(): Promise<SearchDocument[]> {
 				slug: category.slug,
 				name: category.name,
 			},
+			tags: getArticleTags(article),
 			publishedAt: article.data.publishedAt.toISOString(),
 			headings: extractHeadings(source),
 			text: toPlainText(source),
