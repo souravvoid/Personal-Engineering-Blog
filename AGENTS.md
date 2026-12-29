@@ -30,7 +30,7 @@ Static Astro 7 + MDX + TypeScript engineering blog. No backend, CMS, or analytic
 - Search is fully static: `src/pages/search-index.json.ts` builds the index from `src/lib/search-index.ts`; `src/pages/search.astro` fetches it and calls `searchArticles` in `src/lib/search.ts`. Keep the index shape and client search fields in sync. Matching is AND across query terms, and `?q=` is updated with `history.replaceState`.
 - `build.format: 'file'` produces `.html` files in `dist/`; extensionless URLs rely on `cleanUrls: true` in `vercel.json`.
 - Vercel project is `sourav-dev-blog` under scope `sourav-dev1`; the CLI is not installed globally, so use `npx vercel@latest`. `.vercel/` is local-only and ignored.
-- `main` is the production branch connected to GitHub. Do not push to `main` or deploy production without approval; deploy a preview first. No environment variables are required.
+- `main` is the production branch connected to GitHub. Do not push to `main` or deploy production without approval; deploy a preview first. Vercel forces a project's first deployment to production, so use a separate preview project or branch when the production project has no deployments yet. No environment variables are required.
 
 ## Project skills
 
