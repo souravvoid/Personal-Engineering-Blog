@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- CP vs AP Behavior During Network Failure -->
+<!-- Rendered from Mermaid source during build -->
+<!-- ViewBox: 0 0 600 400 -->
+<svg viewBox="0 0 600 400" width="100%" height="auto" role="img" aria-label="CP vs AP behavior during network failure">
+  <style>
+    .node { fill: #fffaf0; stroke: #191714; stroke-width: 2; r: 6; }
+    .node-dark { fill: #23201c; stroke: #efe6d6; stroke-width: 2; }
+    .label { fill: #191714; font-family: system-ui, sans-serif; font-size: 13px; }
+    .label-dark { fill: #c4b9a6; font-family: system-ui, sans-serif; font-size: 13px; }
+    .cp { fill: #ffeb3b; stroke: #191714; stroke-width: 2; }
+    .cp-dark { fill: #f5df3a; stroke: #11100e; stroke-width: 2; }
+    .ap { fill: #ff5252; stroke: #191714; stroke-width: 2; }
+    .ap-dark { fill: #ff6b6b; stroke: #11100e; stroke-width: 2; }
+    .arrow { fill: none; stroke: #191714; stroke-width: 3; stroke-linecap: round; }
+    .arrow-dark { fill: none; stroke: #efe6d6; stroke-width: 3; stroke-linecap: round; }
+    .title { fill: #191714; font-family: Georgia, serif; font-size: 24px; font-weight: 700; }
+    .title-dark { fill: #f4ecdc; font-family: Georgia, serif; font-size: 24px; font-weight: 700; }
+    .subtitle { fill: #4f473b; font-family: system-ui, sans-serif; font-size: 14px; }
+    .subtitle-dark { fill: #c4b9a6; font-family: system-ui, sans-serif; font-size: 14px; }
+  </style>
+  <rect width="600" height="400" fill="#f7f1e3"/>
+  
+  <text class="title" x="300" y="40" text-anchor="middle">CP vs. AP During Network Partition</text>
+  <text class="subtitle" x="300" y="80" text-anchor="middle">When a partition occurs, the system must choose</text>
+  
+  %% CP System
+  <g class="cp">
+    <circle cx="180" cy="200" r="70"/>
+    <text class="label" x="180" y="210">CP System</text>
+    <text class="subtitle" x="180" y="235">Reject unconfirmed writes</text>
+    <text class="subtitle" x="180" y="255">Return errors to clients</text>
+    <text class="subtitle" x="180" y="275">Maintain strong consistency</text>
+    <arrow x1="180" y1="290" x2="180" y2="340"/>
+  </g>
+  
+  %% AP System
+  <g class="ap">
+    <circle cx="420" cy="200" r="70"/>
+    <text class="label" x="420" y="210">AP System</text>
+    <text class="subtitle" x="420" y="235">Accept writes on any replica</text>
+    <text class="subtitle" x="420" y="255">Return potentially stale data</text>
+    <text class="subtitle" x="420" y="275">Resolve conflicts later</text>
+    <arrow x1="420" y1="290" x2="420" y2="340"/>
+  </g>
+  
+  %% Partition indicator
+  <line x1="300" y1="50" x2="300" y2="380" stroke="#191714" stroke-width="4"/>
+  <text class="subtitle" x="300" y="395" text-anchor="middle">Network Partition</text>
+  
+  <script type="application/json" data-theme-config>
+    {"dark": {"node": "#23201c", "label": "#c4b9a6", "cp": "#f5df3a", "ap": "#ff6b6b", "arrow": "#efe6d6"}}
+  </script>
+</svg>

@@ -241,12 +241,12 @@ Illustrates the CP vs. AP choice point when a network partition isolates replica
 Shows a 5-node ring architecture with replication factor 3, consistent hashing, and quorum-based read/write paths.
 
 ### 3. Amazon Dynamo Conceptual Architecture
-`src/data/diagrams/dynamo-architecture.svg`
+<img src="/diagrams/dynamo-architecture.svg" alt="Amazon Dynamo conceptual architecture" class="svg-diagram" loading="lazy" />
 
 Depicts the consistent hashing ring, node responsibilities, vector clocks for causality tracking, and hinted handover for unavailable nodes.
 
 ### 4. Cassandra Replication and Consistency Workflow
-`src/data/diagrams/cassandra-replication.svg`
+<img src="/diagrams/cassandra-replication.svg" alt="Cassandra replication and consistency workflow" class="svg-diagram" loading="lazy" />
 
 Compares THREE consistency levels: `ONE` (write to 1 replica), `QUORUM` (write to majority), and `ALL` (write to all replicas), with read paths for each.
 
