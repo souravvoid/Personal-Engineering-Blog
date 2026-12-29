@@ -31,6 +31,7 @@ Static Astro 7 + MDX + TypeScript engineering blog. No backend, CMS, or analytic
 - `build.format: 'file'` produces `.html` files in `dist/`; extensionless URLs rely on `cleanUrls: true` in `vercel.json`.
 - Vercel project is `sourav-dev-blog` under scope `sourav-dev1`; the CLI is not installed globally, so use `npx vercel@latest`. `.vercel/` is local-only and ignored.
 - `main` is the production branch connected to GitHub. Do not push to `main` or deploy production without approval; deploy a preview first. Vercel forces a project's first deployment to production, so use a separate preview project or branch when the production project has no deployments yet. No environment variables are required.
+- CI is `.github/workflows/ci.yml` (GitHub Actions: `npm ci` + `npm run build` on pushes to `main` and PRs). CD is Vercel's Git integration; do not add a Vercel deploy step or token to GitHub Actions.
 
 ## Project skills
 

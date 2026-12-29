@@ -146,4 +146,9 @@ The site is a static Astro build and deploys to Vercel with no adapter.
 - Output directory: `dist`
 - `vercel.json` enables clean URLs, so pages are served as `/search`, `/articles/<slug>`, and `/categories/<category>`.
 
+### CI/CD
+
+- **CI:** `.github/workflows/ci.yml` runs `npm ci` and `npm run build` on every push to `main` and pull request targeting `main`.
+- **CD:** Vercel's GitHub integration deploys pull requests as previews and `main` as production. No Vercel token or duplicate deploy workflow is needed in GitHub Actions.
+
 No environment variables are required.
