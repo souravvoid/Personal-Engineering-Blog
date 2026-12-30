@@ -13,9 +13,14 @@ features, tokens, or UI.
 - Requires Node 22.x and npm.
 - `npm run dev` — local server at `http://localhost:4321`.
 - `npm run validate:content` — checks article code fences only.
+- `npm run diagrams:build` — renders Excalidraw sources and copies SVG/raster sources
+  into `public/diagrams/`.
+- `npm run validate:diagrams` — checks the diagram manifest, SVG XML/accessibility,
+  and article references.
 - `npm run check` — Astro and TypeScript diagnostics.
-- `npm run build` — the main verification gate; runs `validate:content` → `astro check`
-  → `astro build` into `dist/`. There is no separate test suite.
+- `npm run build` — the main verification gate; runs `validate:content` →
+  `diagrams:build` → `validate:diagrams` → `astro check` → `astro build` into
+  `dist/`. There is no separate test suite.
 - `npm run preview` — serve the production build locally.
 - `npm run analytics:sync` — optional; requires Upstash env vars and rewrites
   `src/data/popularity.json`.
@@ -37,9 +42,13 @@ features, tokens, or UI.
   `scripts/validate-content.mjs` before `astro check`, and
   `src/lib/remark-code-languages.mjs` during the Astro build. Keep both allowlists in
   sync.
-- `<Note>`, `<Warning>`, and `<References>` are the available article MDX components.
-  MDX component overrides (`pre`, headings, callouts, references) are mapped in
-  `src/pages/articles/[slug].astro`.
+- `<Note>`, `<Warning>`, `<References>`, and `<Diagram>` are the available article
+  MDX components. MDX component overrides (`pre`, headings, callouts, references,
+  diagrams) are mapped in `src/pages/articles/[slug].astro`.
+- Diagrams are static SVG/raster assets built from `src/data/diagrams/` via
+  `scripts/build-diagrams.mjs` and validated against the manifest, article references,
+  and XML/accessibility rules. Only add diagrams for existing articles; never hand-edit
+  `public/diagrams/`. Workflow: `docs/DIAGRAMS.md`.
 - Homepage curation order is the manual list in `src/data/featured.ts`. A missing or
   duplicate slug fails the build; an empty list is valid and falls back to articles with
   `featured: true`, otherwise shows an empty state.

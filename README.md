@@ -13,8 +13,8 @@ experience, light/dark themes, SEO infrastructure, and honest (optional) read co
   body text, with ranking, highlighting, and keyboard navigation
 - Archive with category/tag filters and latest / oldest / most-read sorting
 - Article pages with sticky desktop TOC, collapsible mobile TOC, heading anchors,
-  reading progress, copy-link, copy-code, callouts, references, author card, related
-  articles, and previous/next navigation
+  reading progress, copy-link, copy-code, callouts, references, static diagrams,
+  author card, related articles, and previous/next navigation
 - Six topic landing pages, three fixed categories, tag pages
 - Light/dark themes with saved preference, system preference fallback, and no flash
 - RSS, dynamic sitemap, robots.txt, JSON-LD, canonical/Open Graph/Twitter metadata
@@ -46,6 +46,8 @@ Open `http://localhost:4321`.
 
 ```bash
 npm run validate:content   # check article code fences
+npm run diagrams:build     # render/copy diagrams into public/diagrams/
+npm run validate:diagrams  # validate diagram manifest, SVG XML, and article references
 npm run check              # Astro + TypeScript diagnostics
 npm run build              # validate, check, and build to dist/
 npm run preview            # serve the production build
@@ -65,6 +67,10 @@ components, code-fence policy, and slug redirects.
 Only `python`, `py`, `typescript`, and `ts` code fences are allowed. Both
 `scripts/validate-content.mjs` and `src/lib/remark-code-languages.mjs` enforce this;
 keep their allowlists in sync.
+
+Diagrams are authored in `src/data/diagrams/` (editable Excalidraw JSON, hand-authored
+SVG, or raster artwork), registered in `manifest.json`, and built into
+`public/diagrams/`. See `docs/DIAGRAMS.md`.
 
 ## Configuration and optional services
 
@@ -89,11 +95,14 @@ docs/                        PRD, article workflow, analytics, Search Console no
 public/                      Favicon, OG image, robots.txt
 scripts/
   validate-content.mjs       Code-fence validation before build
+  build-diagrams.mjs         Render Excalidraw + copy diagram sources
+  validate-diagrams.mjs      Diagram manifest, XML, accessibility, reference checks
   sync-popularity.mjs        Upstash aggregates → src/data/popularity.json
 src/
   components/                Header/footer, cards, covers, search, TOC, theme, MDX
   content/articles/          MDX articles (drafts excluded via frontmatter)
-  data/                      Site, categories, topics, featured order, popularity
+  data/                      Site, categories, topics, featured order, popularity,
+                             diagram sources + manifest
   layouts/BaseLayout.astro   Metadata, JSON-LD, theme bootstrap, skip link
   lib/                       Article queries, search, SEO, format, Shiki theme
   pages/                     Home, archive, search, topics, tags, categories,

@@ -92,8 +92,8 @@ Scale:
 | `≤ 768px` | Hero/page headers stack; grids become one column; article adjacent links stack; search prompt stacks |
 | `≤ 420px` | Tighter gutter (`1rem`), reduced display sizes |
 
-No page may overflow horizontally from `360px` upward. Only code blocks and prose
-tables scroll horizontally within their own container.
+No page may overflow horizontally from `360px` upward. Only code blocks, prose
+tables, and diagram frames scroll horizontally within their own container.
 
 ## Themes
 
@@ -198,6 +198,11 @@ EOF
   so columns remain readable.
 - **Callouts**: `<Note>` and `<Warning>` only. Note is elevated paper; Warning uses the
   red accent with dark text. Both have a mono uppercase label.
+- **Diagrams**: `<Diagram>` renders a light editorial SVG/raster plate inside a hard
+  `3px` bordered frame with a hard shadow, optional caption (`Fig.` label in mono), and
+  optional no-JS full-size link. Diagrams keep their intrinsic aspect ratio; below
+  `768px` the frame scrolls horizontally inside itself so labels stay legible. Follow
+  `docs/DIAGRAMS.md` for palette, accessibility, and source conventions.
 - **Footer**: inverse surface with brand, Explore, Publication, and Follow columns;
   links underlined; RSS, Sitemap, GitHub, LinkedIn, Contact, Privacy present.
 

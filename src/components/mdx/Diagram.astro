@@ -1,0 +1,47 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+	caption?: string;
+	zoom?: boolean;
+	eager?: boolean;
+}
+
+const { src, alt, caption, zoom = false, eager = false } = Astro.props;
+
+if (!src?.startsWith('/diagrams/')) {
+	throw new Error(`Diagram src must start with "/diagrams/": ${src}`);
+}
+
+if (!alt?.trim()) {
+	throw new Error(`Diagram ${src} requires non-empty alt text`);
+}
+---
+
+<figure class:list={['diagram', { 'diagram-expandable': zoom }]}>
+	<div class="diagram-frame" role="group" aria-label={caption ? `Diagram: ${caption}` : 'Diagram'} tabindex="0">
+		<img
+			class="diagram-image"
+			src={src}
+			alt={alt}
+			loading={eager ? 'eager' : 'lazy'}
+			decoding="async"
+		/>
+	</div>
+	{(caption || zoom) && (
+		<div class="diagram-meta">
+			{caption && <figcaption class="diagram-caption">{caption}</figcaption>}
+			{zoom && (
+				<a
+					class="diagram-zoom"
+					href={src}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Open full-size diagram in a new tab: ${alt}`}
+				>
+					Open full size <span aria-hidden="true">↗</span>
+				</a>
+			)}
+		</div>
+	)}
+</figure>

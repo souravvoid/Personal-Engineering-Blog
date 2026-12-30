@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="replication-title replication-desc">
+  <title id="replication-title">Replication on a consistent-hash ring and quorum overlap</title>
+  <desc id="replication-desc">A five-node ring stores key K on three consecutive replicas B, C, and D, giving a replication factor of 3. A write quorum of 2 and a read quorum of 2 sum to 4, which is greater than 3, so every read set overlaps every write set.</desc>
+
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L9,4 L0,8 z" fill="#191714"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L9,4 L0,8 z" fill="#2196f3"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#f7f1e3"/>
+
+  <text x="40" y="48" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="30" font-weight="700" fill="#191714">Replication and Quorum Reads</text>
+  <text x="40" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15.5" fill="#4f473b">Consistent hashing places each key on a ring; quorums decide how many replicas must agree.</text>
+
+  <!-- Left panel: ring -->
+  <rect x="40" y="110" width="420" height="470" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+
+  <rect x="64" y="130" width="150" height="30" rx="8" fill="#ffeb3b" stroke="#191714" stroke-width="2"/>
+  <text x="139" y="150" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#191714">HASH RING</text>
+  <text x="232" y="151" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" fill="#4f473b">5 nodes (A–E)</text>
+
+  <polygon points="250,236 372,318 326,458 174,458 128,318" fill="none" stroke="#a99d89" stroke-width="2.5" stroke-dasharray="9 7"/>
+
+  <!-- Nodes -->
+  <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#191714">
+    <circle cx="250" cy="236" r="27" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+    <text x="250" y="243">A</text>
+
+    <circle cx="372" cy="318" r="27" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="372" y="325">B</text>
+
+    <circle cx="326" cy="458" r="27" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="326" y="465">C</text>
+
+    <circle cx="174" cy="458" r="27" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="174" y="465">D</text>
+
+    <circle cx="128" cy="318" r="27" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+    <text x="128" y="325">E</text>
+  </g>
+
+  <text x="250" y="334" text-anchor="middle" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="22" font-weight="700" fill="#191714">Key K</text>
+  <text x="250" y="357" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">replicated clockwise</text>
+
+  <rect x="64" y="506" width="372" height="50" rx="8" fill="#eee5d2" stroke="#191714" stroke-width="2"/>
+  <text x="250" y="528" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#191714">Key K → replicas B, C, D (RF = 3)</text>
+  <text x="250" y="546" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4f473b">The next two nodes clockwise store copies.</text>
+
+  <!-- Right panel: quorum -->
+  <rect x="484" y="110" width="436" height="470" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+
+  <rect x="508" y="130" width="178" height="30" rx="8" fill="#2196f3" stroke="#191714" stroke-width="2"/>
+  <text x="597" y="150" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#191714">QUORUM OVER RF = 3</text>
+
+  <!-- Write row -->
+  <text x="510" y="196" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">Write: W = 2 acknowledgements</text>
+
+  <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#191714">
+    <rect x="510" y="210" width="118" height="48" rx="8" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="569" y="240">B ✓</text>
+
+    <rect x="640" y="210" width="118" height="48" rx="8" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="699" y="240">C ✓</text>
+
+    <rect x="770" y="210" width="118" height="48" rx="8" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="829" y="240" fill="#4f473b">D</text>
+  </g>
+
+  <text x="510" y="285" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" fill="#4f473b">Coordinator waits for 2 replicas, then returns success.</text>
+
+  <!-- Read row -->
+  <text x="510" y="336" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">Read: R = 2 responses</text>
+
+  <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#191714">
+    <rect x="510" y="350" width="118" height="48" rx="8" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="569" y="380" fill="#4f473b">B</text>
+
+    <rect x="640" y="350" width="118" height="48" rx="8" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
+    <text x="699" y="380">C ✓</text>
+
+    <rect x="770" y="350" width="118" height="48" rx="8" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
+    <text x="829" y="380">D ✓</text>
+  </g>
+
+  <text x="510" y="425" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" fill="#4f473b">Both quorums include replica C, so reads see the latest write.</text>
+
+  <!-- Overlap callout -->
+  <rect x="508" y="452" width="388" height="102" rx="8" fill="#eee5d2" stroke="#191714" stroke-width="2"/>
+  <text x="526" y="482" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#191714">W + R &gt; RF  →  2 + 2 = 4 &gt; 3</text>
+  <text x="526" y="508" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" fill="#191714">At least one replica appears in both sets.</text>
+  <text x="526" y="530" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" fill="#4f473b">W = 2, R = 2: one replica may still be stale;</text>
+  <text x="526" y="548" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" fill="#4f473b">compare timestamps or versions to pick the newest.</text>
+</svg>

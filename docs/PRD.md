@@ -45,7 +45,8 @@ monitoring.
 - Database or CMS
 - Client-side UI framework (React/Vue/Svelte); plain CSS design system
 - Languages other than Python and TypeScript in article code blocks
-- Mermaid diagrams or arbitrary embedded HTML widgets
+- Mermaid runtime or arbitrary embedded HTML widgets; diagrams use static,
+  repository-authored SVG/raster assets (`docs/DIAGRAMS.md`)
 - Custom domain at launch; the site ships on its `.vercel.app` URL
 - Fabricated popularity, citations, benchmarks, or credentials
 - Search Console API integration by default (optional, documented, secret-gated)
@@ -78,7 +79,7 @@ writing clarity, and judgement.
 | Drafts | `draft: true` excludes from every surface and route |
 | Featured | Manual `src/data/featured.ts` order when non-empty; else `featured: true`; else empty state |
 | Code policy | Only `python`, `py`, `typescript`, `ts`; enforced by script + remark plugin |
-| MDX components | `<Note>`, `<Warning>`, `<References>` |
+| MDX components | `<Note>`, `<Warning>`, `<References>`, `<Diagram>` |
 | Search | Build-time JSON index, client filtering/ranking/highlighting/keyboard nav, `?q=` |
 | View counts | Optional Vercel `/api/track` + Upstash REST → `scripts/sync-popularity.mjs` → `src/data/popularity.json` |
 | SEO | Central metadata + JSON-LD, canonical, OG/Twitter, RSS, sitemap, robots |
@@ -162,7 +163,9 @@ credentials or policies. 404 offers home/search links.
 
 ## 10. Quality gates
 
-- `npm run validate:content`, `npm run check`, `npm run build` pass.
+- `npm run validate:content`, `npm run validate:diagrams`, `npm run check`, `npm run build` pass.
+- Diagram assets pass XML/accessibility validation, match the manifest, and are referenced
+  by existing articles (no orphan assets).
 - Smoke article exercise (route, TOC/anchors, code copy, callouts, references, search,
   tags/topics, related/adjacent, RSS, sitemap, metadata, JSON-LD, analytics beacon),
   then removed or kept only if real authored content.

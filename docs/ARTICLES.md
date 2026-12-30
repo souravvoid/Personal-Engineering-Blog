@@ -18,7 +18,8 @@ is `/articles/<slug>`. Always run `npm run build` before committing.
    (when `src/data/featured.ts` is empty) or add the slug to `featuredSlugs` in
    `src/data/featured.ts`. Order in that array is the order shown; missing/duplicate
    slugs fail the build.
-6. Run `npm run validate:content`, `npm run check`, and `npm run build`.
+6. Run `npm run validate:content`, `npm run validate:diagrams`, `npm run check`, and
+   `npm run build`.
 7. Preview locally with `npm run dev` or `npm run preview`.
 
 Every file in `src/content/articles/` with `draft: false` (the default) is published.
@@ -83,6 +84,11 @@ These are available without imports:
 - `<Warning>…</Warning>` — warning callout.
 - `<References title="References">…</References>` — end-of-article source section
   containing a Markdown list of links.
+- `<Diagram src="/diagrams/..." alt="..." caption="..." zoom />` — responsive
+  static diagram figure. `src` and non-empty `alt` are required; `caption`, `zoom`
+  (full-size link), and `eager` are optional. Register assets in
+  `src/data/diagrams/manifest.json` first; see `docs/DIAGRAMS.md`. Do not embed raw
+  `<img>` tags for diagrams or use Mermaid.
 
 Callouts are for genuinely useful asides; do not use them for decoration. References
 should link to real, checkable sources. Never invent citations, benchmarks, or

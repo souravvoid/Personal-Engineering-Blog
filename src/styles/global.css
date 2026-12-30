@@ -1983,6 +1983,77 @@ select:disabled {
 	min-width: 0;
 }
 
+/* Diagrams */
+
+.diagram {
+	margin: var(--space-4) 0;
+	padding: 0;
+}
+
+.diagram-frame {
+	overflow-x: auto;
+	background: var(--bg);
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	-webkit-overflow-scrolling: touch;
+}
+
+.diagram-frame:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: var(--focus-offset);
+}
+
+.diagram-image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.diagram-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-1) var(--space-2);
+	margin-top: var(--space-2);
+}
+
+.diagram-caption {
+	flex: 1 1 18rem;
+	margin: 0;
+	color: var(--ink-muted);
+	font-family: var(--font-sans);
+	font-size: var(--text-sm);
+	line-height: 1.5;
+}
+
+.diagram-caption::before {
+	margin-right: 0.4rem;
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	content: 'Fig.';
+}
+
+.diagram-zoom {
+	flex: none;
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+.diagram-zoom:hover {
+	color: var(--accent-blue-hover);
+}
+
 .article-end {
 	grid-column: 1;
 	margin-top: var(--space-5);
@@ -2996,6 +3067,18 @@ select:disabled {
 	.prose th,
 	.prose td {
 		min-width: 7rem;
+	}
+
+	.diagram {
+		margin: var(--space-3) 0;
+	}
+
+	.diagram-frame {
+		box-shadow: var(--shadow-sm);
+	}
+
+	.diagram-image {
+		min-width: 44rem;
 	}
 }
 

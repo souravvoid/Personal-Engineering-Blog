@@ -14,7 +14,7 @@ tags:
 
 # The CAP Theorem Explained
 
-Distributed systems fundamentally cannot simultaneously provide strong consistency, high availability, and tolerance to network partitions. The CAP theorem makes this impossible trinity explicit, but the simplified "pick any two" narrative is misleading and often misapplied in engineering decisions.
+During a network partition, a distributed system cannot simultaneously guarantee strong consistency, high availability, and partition tolerance. The CAP theorem makes this impossible trinity explicit, but the simplified "pick any two" narrative is misleading and often misapplied in engineering decisions.
 
 ## Why the CAP Theorem Matters
 
@@ -28,12 +28,12 @@ Distributed systems need the CAP theorem because real-world infrastructure faces
 
 The theorem does not say "pick two." It says: *in the presence of a partition, you must choose between consistency and availability*. When there is no partition, all three properties can be satisfied. The real engineering challenge is designing systems that make the right trade-off under partition, not avoiding the choice entirely.
 
-<figure>
-  <img src="/diagrams/cap-theorem-visual.png" alt="CAP theorem visual illustration: distributed system consistency, availability, and partition trade-offs" class="article-diagram" loading="eager" style="max-width: 100%; height: auto; margin: 2rem 0; border: 3px solid #191714; border-radius: 8px; background: #f7f1e3;" />
-  <figcaption style="padding: 1rem 0 0 0; color: #191714; font-size: 0.875rem; line-height: 1.5; text-align: center;">
-    Figure: CAP theorem illustration depicting the consistency-availability-partition trade-off in distributed systems.
-  </figcaption>
-</figure>
+<Diagram
+  src="/diagrams/cap-theorem-visual.png"
+  alt="Abstract editorial illustration for the CAP theorem: geometric shapes on a yellow grid"
+  caption="The CAP trade-off is a constraint on behavior during a partition, not a permanent choice of two properties."
+  eager
+/>
 
 ---
 
@@ -48,7 +48,7 @@ The theorem does not say "pick two." It says: *in the presence of a partition, y
 **Eventual consistency** guarantees that if no new writes are made to a given data item, eventually all accesses will return the last updated value. This is common in:
 
 - **Amazon Dynamo**: Vector clocks track causality; conflicts are resolved later, often application-side.
-- **Apache Cassandra**: Tunable consistency levels let operators choose per-request; read repair and hinted handover converge state.
+- **Apache Cassandra**: Tunable consistency levels let operators choose per-request; read repair and hinted handoff converge state.
 - **Content delivery networks**: Cache invalidation patterns that tolerate temporary staleness.
 
 Strong consistency incurs latency: every write must coordinate across replicas before responding. Eventual consistency moves coordination off the critical path, at the cost of requiring application-level conflict resolution or read repair.
@@ -88,20 +88,27 @@ Amazon's internal services required extreme availability: the system must contin
 - **Consistent hashing**: Keys are mapped to positions on a ring; each node is responsible for a range. When nodes join or leave, only the affected range needs rebalancing, minimizing disruption.
 - **Vector clocks**: Each replica maintains a vector clock—a map of node IDs to counters—that tracks causality between versions. When two replicas have concurrent writes, their vector clocks are incomparable, signalling a conflict that must be resolved.
 - **Sloppy quorum**: Writes and reads can be directed to the nearest available nodes, even if they are not the primary owners. The system keeps track of the "preferred" nodes and repairs data later. This improves availability at the cost of weaker consistency guarantees.
-- **Hinted handover**: When a write is directed to a node that is temporarily unavailable, the system writes to a temporary node and later hands the data off to the correct owner.
+- **Hinted handoff**: When a write is directed to a node that is temporarily unavailable, the system writes to a temporary node and later hands the data off to the correct owner.
 - **Anti-entropy repair**: Periodically, replicas compare their state and reconcile differences. Dynamo uses Merkle trees to efficiently determine which keys differ.
 - **Graceful degradation**: The system remains operational during partitions, accepting that some data may be stale or conflicting, with resolution deferred until the partition heals.
 
+<Diagram
+  src="/diagrams/dynamo-architecture.svg"
+  alt="Five-node consistent-hash ring with key K replicated to B, C, and D. Replica D is unavailable, so fallback node E stores a hinted write that is replayed to D when it recovers; a vector clock tracks causality."
+  caption="In the original Dynamo design, a fallback node accepts a write for an unavailable owner and replays it later with hinted handoff."
+  zoom
+/>
+
 ### Dynamo vs. DynamoDB
 
-It is critical to distinguish the original Dynamo research system from **Amazon DynamoDB**, the hosted service. DynamoDB does not expose vector clocks, sloppy quorums, or hinted handover. It offers:
+It is critical to distinguish the original Dynamo research system from **Amazon DynamoDB**, the hosted service. DynamoDB does not expose vector clocks, sloppy quorums, or hinted handoff. It offers:
 
 - **Strong consistency** reads: a single consistent read that reflects all writes that received a successful response from the prior write quorum.
 - **Eventual consistency** reads: the default read type; may return stale data but with lower latency.
 - **Tunable consistency**: Per-request choice between strong and eventual.
-- **Linearizable writes**: Writes are sequenced through a consensus layer (implmenting Raft-like protocols in each region).
+- **Linearizable writes**: Writes are ordered through a consensus layer (implementing consensus protocols in each region).
 
-The original Dynamo paper's implementation details—vector clocks, sloppy quorums, hinted handover—are not present in DynamoDB. DynamoDB's architecture is proprietary and has evolved significantly since the 2007 paper. Using Dynamo as a conceptual reference is appropriate; treating DynamoDB as a direct implementation of the paper is not.
+The original Dynamo paper's implementation details—vector clocks, sloppy quorums, hinted handoff—are not present in DynamoDB. DynamoDB's architecture is proprietary and has evolved significantly since the 2007 paper. Using Dynamo as a conceptual reference is appropriate; treating DynamoDB as a direct implementation of the paper is not.
 
 ---
 
@@ -111,7 +118,14 @@ The original Dynamo paper's implementation details—vector clocks, sloppy quoru
 
 ### Replication
 
-Each Cassandra node is responsible for a token range in the ring. Data is replicated to the **N** nearest nodes (typically 3). A write to key K is sent to the first replica; if it fails, the next replica in the ring is tried, and so on. Reads follow the same pattern.
+Each Cassandra node is responsible for a token range in the ring. Each key is replicated to **N** nodes, where N is the keyspace's replication factor (commonly 3). A coordinator node identifies the replicas responsible for the key's token range, sends the write or read to them, and waits for enough responses to satisfy the requested consistency level. With RF = 3, the three replicas for a key form the quorum set used by that operation.
+
+<Diagram
+  src="/diagrams/database-replication.svg"
+  alt="Five-node consistent-hash ring where key K is stored on three consecutive replicas, B, C, and D. A write quorum of 2 and read quorum of 2 overlap on replica C because 2 plus 2 is greater than 3."
+  caption="A replication factor of 3 means three copies of a key; write and read quorums of 2 overlap on at least one replica."
+  zoom
+/>
 
 ### Availability
 
@@ -129,7 +143,14 @@ Cassandra lets every read or write specify a consistency level:
 | **LOCAL_QUORUM** | Majority within the local DC | Read from majority within local DC |
 | **EACH_QUORUM** | Quorum across each DC | Read quorum within each DC |
 
-Lower levels (ONE, ALL) favor availability; higher levels (QUORUM, ALL) favor consistency. The levels can be chosen per-operation, giving operators fine-grained control.
+Lower levels such as `ONE` favor availability and lower latency; higher levels such as `QUORUM` and `ALL` favor stronger consistency. With RF = 3, `QUORUM` requires 2 replicas and tolerates 1 unavailable replica, while `ALL` requires all 3 and fails if any replica is unavailable. The level is chosen per operation, giving operators fine-grained control.
+
+<Diagram
+  src="/diagrams/cassandra-replication.svg"
+  alt="A coordinator sends an operation to three replicas. With RF = 3, ONE needs 1 replica and tolerates 2 unavailable, QUORUM needs 2 replicas and tolerates 1 unavailable, and ALL needs 3 replicas and tolerates none unavailable."
+  caption="Consistency levels set how many replicas must respond. Higher levels buy stronger guarantees with coordination and availability costs."
+  zoom
+/>
 
 ### Read and Write Consistency Levels
 
@@ -141,9 +162,9 @@ Lower levels (ONE, ALL) favor availability; higher levels (QUORUM, ALL) favor co
 - **Higher consistency levels** increase write latency (more replicas must agree) and reduce availability during partitions (more replicas may be unresponsive).
 - **Lower consistency levels** reduce latency and improve availability, at the cost of potentially stale reads.
 - **Network partitions** force the operator's hand: if the quorum cannot be reached, the client receives an error or, at low levels, stale data.
-- **Hinted handover and repair** eventually reconcile diverged state, but the timing is independent of the consistency level chosen for individual operations.
+- **Hinted handoff and repair** eventually reconcile diverged state, but the timing is independent of the consistency level chosen for individual operations.
 
-Cassandra's design makes the CAP trade-off explicit and per-operational, which is rare and valuable for engineering teams that need different guarantees for different data.
+Cassandra's design makes the CAP trade-off explicit and tunable per operation, which is valuable for engineering teams that need different guarantees for different data.
 
 ---
 
@@ -152,6 +173,13 @@ Cassandra's design makes the CAP trade-off explicit and per-operational, which i
 The simplified explanation—that the CAP theorem says distributed systems can only provide any two of consistency, availability, and partition tolerance—is **misleading** for three reasons:
 
 1. **Partitions are not always present**. When the network is healthy, all three properties can be satisfied. The theorem only constrains behavior *during a partition*.
+
+<Diagram
+  src="/diagrams/cap-theorem-partition.svg"
+  alt="Two panels comparing normal operation with a network partition. Under normal operation, all replicas receive writes and C, A, and P can hold together. During a partition, a CP system rejects requests that cannot reach a quorum, while an AP system accepts requests on either side and reconciles later."
+  caption="Under normal operation all three properties can hold; the trade-off appears only while the network is partitioned."
+  zoom
+/>
 
 2. **The choice is not binary**. Many systems offer tunable consistency (Cassandra's consistency levels, DynamoDB's strong/eventual read modes) or hybrid approaches. The "pick two" narrative erases this nuance.
 
@@ -167,6 +195,13 @@ During a network partition, CP systems will **reject requests** that cannot be g
 
 - A CP database using Raft will stop accepting writes if the leader is in a minority partition; clients receive an error.
 - A CP system with quorum writes will return errors when a quorum cannot be formed.
+
+<Diagram
+  src="/diagrams/cp-ap-behavior.svg"
+  alt="Two panels comparing CP and AP request handling during a partition. A CP system commits on the majority side and returns errors for requests on the isolated side; an AP system accepts requests on either side and reconciles replicas after the partition heals."
+  caption="For the same partitioned network, CP favors consistency by rejecting isolated requests; AP favors availability and defers reconciliation."
+  zoom
+/>
 
 AP systems will **continue accepting requests**, potentially returning stale or conflicting data. For example:
 
@@ -190,7 +225,7 @@ There is no universally correct choice. The right answer depends on the domain: 
 | **Write latency** | Higher (must coordinate replicas) | Lower (accept locally, sync later) |
 | **Partition behavior** | May become unavailable | Continues operating, possibly stale |
 | **Conflict handling** | Generally none needed | Required (vector clocks, application logic, etc.) |
-| **Operational complexity** | Consensus protocols, leader election | Anti-entropy, hinted handover, read repair |
+| **Operational complexity** | Consensus protocols, leader election | Anti-entropy, hinted handoff, read repair |
 | **Use case examples** | Financial transactions, inventory, auth | Social feeds, content, sensor data, caching |
 
 The framework is not prescriptive; it is a decision aid. The right choice depends on the cost of stale data versus the cost of unavailability for the specific business context.
@@ -203,7 +238,7 @@ The framework is not prescriptive; it is a decision aid. The right choice depend
 2. **Make the trade-off explicit**. Document whether the system is CP or AP, and under what conditions. Don't leave the choice implicit.
 3. **Tunable consistency is a superpower**. The ability to choose per-operation lets you match the guarantee to the use case: strong for financial data, eventual for metadata.
 4. **Monitor partition events**. Track mean time between partitions, duration, and impact. Use this data to refine your consistency/availability targets.
-5. **Plan for reconciliation**. If you choose AP, design the repair process. Vector clocks, read repair, anti-entropy, and Mergetree-based reconciliation all have different cost profiles.
+5. **Plan for reconciliation**. If you choose AP, design the repair process. Vector clocks, read repair, anti-entropy, and Merkle-tree-based reconciliation all have different cost profiles.
 6. **Test partition scenarios**. Use partition injection tools (Chaos Monkey, Jepsen) to verify that the system behaves as expected under failure.
 7. **Document the choice**. Future engineers should understand why the system is CP or AP, what the trade-offs are, and what the expected behavior is during a partition.
 
@@ -225,44 +260,8 @@ The framework is not prescriptive; it is a decision aid. The right choice depend
 
 ## References
 
-- **[Dynamo Paper](https://assets.amazon.science/ac/1d/eb50c4064c538c8ac440ce6a1d91/dynamo-amazons-highly-available-key-value-store.pdf)** — Amazon's original description of the Dynamo key-value store, introducing consistent hashing, vector clocks, sloppy quorums, and hinted handover.
+- **[Dynamo Paper](https://assets.amazon.science/ac/1d/eb50c4064c538c8ac440ce6a1d91/dynamo-amazons-highly-available-key-value-store.pdf)** — Amazon's original description of the Dynamo key-value store, introducing consistent hashing, vector clocks, sloppy quorums, and hinted handoff.
 - **[Cassandra Architecture Guarantees](https://cassandra.apache.org/doc/stable/cassandra/architecture/guarantees.html)** — Primary documentation of Cassandra's consistency levels, replication, and trade-offs.
 - **[CALM Theorem](https://www.cs.ox.ac.uk/people/jeremy.warren/calm/)** — The Commutative-A-Lawless Monotonicity theorem, which shows when distributed programs can be written without coordination, providing a complementary framework to CAP.
 - **[Jepsen](https://jepsen.io/)** — Empirical consistency testing for distributed systems. Jepsen analyses reveal subtle consistency bugs in many well-known systems.
 - **[Spanner Paper](https://research.google/pubs/pub43410)** — Google's globally distributed database with TrueTime-aided strong consistency, providing a high-end CAP point of comparison.
-
----
-
-## Appendix: Diagram Assets
-
-The following SVG diagrams are rendered as part of the build process. They are original work, responsive, and use the editorial Neubrutalism design tokens. The Mermaid source that inspired each diagram is preserved in the article text and references for transparency.
-
-### 1. CAP Theorem Trade-off During Network Partition
-<img src="/diagrams/cap-theorem-partition.svg" alt="CAP theorem trade-off during network partition" class="svg-diagram"  />
-
-Illustrates the CP vs. AP choice point when a network partition isolates replicas. The CP system rejects writes to maintain consistency; the AP system accepts writes that may be stale.
-
-### 2. Distributed Database Replication Architecture
-<img src="/diagrams/database-replication.svg" alt="Distributed database replication architecture" class="svg-diagram"  />
-
-Shows a 5-node ring architecture with replication factor 3, consistent hashing, and quorum-based read/write paths.
-
-### 3. Amazon Dynamo Conceptual Architecture
-<img src="/diagrams/dynamo-architecture.svg" alt="Amazon Dynamo conceptual architecture" class="svg-diagram"  />
-
-Depicts the consistent hashing ring, node responsibilities, vector clocks for causality tracking, and hinted handover for unavailable nodes.
-
-### 4. Cassandra Replication and Consistency Workflow
-<img src="/diagrams/cassandra-replication.svg" alt="Cassandra replication and consistency workflow" class="svg-diagram"  />
-
-Compares THREE consistency levels: `ONE` (write to 1 replica), `QUORUM` (write to majority), and `ALL` (write to all replicas), with read paths for each.
-
-### 5. CP vs. AP Behavior During Network Failure
-<img src="/diagrams/cp-ap-behavior.svg" alt="CP vs AP behavior during network failure" class="svg-diagram"  />
-
-Abstract illustration of the two fundamental behaviors when a network partition isolates clients and replicas.
-
-Each SVG is responsive (viewBox-based sizing), uses the editorial color palette, and includes a dark-mode‑compatible stylesheet. The original Mermaid source that inspired each diagram is preserved in the article body and references; the SVGs are not hotlinked third‑party images but original illustrations.
-
-**Mermaid source (for build‑tooling reference, not rendered in browser):**
-

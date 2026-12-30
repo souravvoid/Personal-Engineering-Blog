@@ -10,8 +10,10 @@
   "scripts": {
     "dev": "astro dev",
     "validate:content": "node scripts/validate-content.mjs",
+    "diagrams:build": "node scripts/build-diagrams.mjs",
+    "validate:diagrams": "node scripts/validate-diagrams.mjs",
     "check": "astro check",
-    "build": "npm run validate:content && astro check && astro build",
+    "build": "npm run validate:content && npm run diagrams:build && npm run validate:diagrams && astro check && astro build",
     "preview": "astro preview",
     "analytics:sync": "node scripts/sync-popularity.mjs",
     "astro": "astro"

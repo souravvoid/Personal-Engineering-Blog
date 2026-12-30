@@ -1,0 +1,82 @@
+[
+	{
+		"slug": "cap-theorem-visual",
+		"src": "/diagrams/cap-theorem-visual.png",
+		"source": "images/cap-theorem-visual.png",
+		"sourceType": "raster",
+		"title": "CAP theorem editorial illustration",
+		"description": "Abstract editorial illustration using the publication palette: a yellow grid with a square, circle, and rounded rectangle.",
+		"article": "cap-theorem-explained",
+		"topics": [
+			"CAP Theorem"
+		]
+	},
+	{
+		"slug": "cap-theorem-partition",
+		"src": "/diagrams/cap-theorem-partition.svg",
+		"source": "excalidraw/cap-theorem-partition.excalidraw",
+		"sourceType": "excalidraw",
+		"title": "CAP under normal operation vs. network partition",
+		"description": "Two-panel comparison: during normal operation all three CAP properties can hold; during a network partition the system must choose between consistency (CP) and availability (AP).",
+		"article": "cap-theorem-explained",
+		"topics": [
+			"CAP Theorem",
+			"Partition Tolerance"
+		]
+	},
+	{
+		"slug": "cp-ap-behavior",
+		"src": "/diagrams/cp-ap-behavior.svg",
+		"source": "excalidraw/cp-ap-behavior.excalidraw",
+		"sourceType": "excalidraw",
+		"title": "CP vs. AP request behavior during a partition",
+		"description": "Side-by-side request outcomes during a partition: a CP system commits on the majority side and rejects requests without quorum; an AP system accepts requests on either side and reconciles after healing.",
+		"article": "cap-theorem-explained",
+		"topics": [
+			"CAP Theorem",
+			"Partition Behavior"
+		]
+	},
+	{
+		"slug": "database-replication",
+		"src": "/diagrams/database-replication.svg",
+		"source": "svg/database-replication.svg",
+		"sourceType": "svg",
+		"title": "Replication and quorum reads",
+		"description": "A five-node consistent-hash ring stores key K on three consecutive replicas (RF = 3). Quorum diagrams on those three replicas show W = 2, R = 2, and W + R > RF so the read and write sets overlap.",
+		"article": "cap-theorem-explained",
+		"topics": [
+			"Distributed Systems",
+			"Replication",
+			"Quorum"
+		]
+	},
+	{
+		"slug": "dynamo-architecture",
+		"src": "/diagrams/dynamo-architecture.svg",
+		"source": "svg/dynamo-architecture.svg",
+		"sourceType": "svg",
+		"title": "Amazon Dynamo replication and hinted handoff",
+		"description": "A conceptual diagram of the original Dynamo design: a consistent-hash ring selects N = 3 preferred replicas; when replica D is unreachable, fallback node E stores a hint and replays the write when D recovers. Vector clocks track causality.",
+		"article": "cap-theorem-explained",
+		"topics": [
+			"Dynamo",
+			"Hinted Handoff",
+			"Vector Clocks"
+		]
+	},
+	{
+		"slug": "cassandra-replication",
+		"src": "/diagrams/cassandra-replication.svg",
+		"source": "svg/cassandra-replication.svg",
+		"sourceType": "svg",
+		"title": "Apache Cassandra consistency levels with RF = 3",
+		"description": "A coordinator sends an operation to three replicas. With replication factor 3, consistency level ONE needs 1 replica and tolerates 2 unavailable, QUORUM needs 2 replicas and tolerates 1 unavailable, and ALL needs 3 replicas and tolerates none unavailable.",
+		"article": "cap-theorem-explained",
+		"topics": [
+			"Cassandra",
+			"Consistency Levels",
+			"Quorum"
+		]
+	}
+]
