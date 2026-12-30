@@ -37,14 +37,18 @@ Every diagram must be registered in `src/data/diagrams/manifest.json`:
   "title": "Replication and quorum reads",
   "description": "What the diagram shows, including the key relationships.",
   "article": "cap-theorem-explained",
-  "topics": ["Replication", "Quorum"]
+  "topics": ["Replication", "Quorum"],
+  "width": 960,
+  "height": 620
 }
 ```
 
 `src` must match the source file's stem plus the deployed extension (`.svg` for
-`excalidraw` and `svg` sources, the original extension for `raster`). `article` must be
-the slug of an existing `src/content/articles/<slug>.mdx` file, and the asset must be
-referenced in that article. Validation rejects orphaned assets and stale files in
+`excalidraw` and `svg` sources, the original extension for `raster`). `width` and
+`height` must equal the SVG `viewBox` or raster image dimensions; the component uses
+them for intrinsic sizing and native-width mobile scrolling. `article` must be the slug
+of an existing `src/content/articles/<slug>.mdx` file, and the asset must be referenced
+in that article. Validation rejects orphaned assets and stale files in
 `public/diagrams/`.
 
 ## Choosing a source type
@@ -85,9 +89,22 @@ Rules:
   An SVG loaded via `<img>` cannot read page CSS variables or the page's `data-theme`.
 - Use bold serif for diagram titles, system sans for labels, and mono for technical
   values (replica names, quorum formulas, bit fields).
-- Text should remain at least 11–12px at the diagram's native viewBox size and must not
-  overlap shapes or clip outside the viewBox.
-- Use consistent arrow markers and `2.5` stroke widths for primary geometry.
+- Structural geometry sits on a **4px grid**: panel origins, widths, heights, padding,
+  and gaps divide by 4. Use `40px` outer margins, `24px` panel padding, `16px` card
+  padding, and `16/24/36px` gaps.
+- Type ramp (adapted from `diagram-design` to this site): `28px` serif title,
+  `15px` sans subtitle, `14–16px` sans labels, `12px` mono eyebrows, `13–15px` mono
+  formulas. Keep text at least `12px` at native viewBox size; shorten or wrap labels
+  instead of shrinking fonts.
+- Budget every line with the text-width check (`0.60em` per sans character,
+  `0.62em` per mono character, `8px` inner padding). `validate:diagrams` fails when
+  text exceeds its enclosing box or canvas. Leave no clipping on wider fallback fonts.
+- Use 1–2 focal accents per diagram: yellow for the focal quorum/commit outcome,
+  blue for read/reconcile/info, coral only for unavailable or failing states. Neutral
+  ink/paper/muted boxes carry everything else.
+- Use consistent arrow markers and `2.5` stroke widths for primary geometry; keep
+  connectors orthogonal. A consistent-hash ring's dashed polygon is conceptual topology,
+  not a data-flow connector.
 - Include `<title>`, `<desc>`, `role="img"`, and `aria-labelledby` on every SVG.
 
 Keep diagrams technically precise: distinguish normal operation from partition
@@ -119,8 +136,10 @@ Props:
 - `eager` (optional): sets `loading="eager"` for a diagram near the top of an article.
 
 Diagram frames have a hard border and offset shadow, keep their intrinsic aspect ratio,
-and become horizontally scrollable inside their own frame below 768px so labels stay
-readable instead of shrinking to unreadable sizes. The frame is keyboard-focusable.
+and become horizontally scrollable inside their own frame below 768px at
+`min-width: var(--diagram-min-width)` (the source viewBox width from the manifest) so
+labels stay at native size instead of shrinking to unreadable sizes. The frame is
+keyboard-focusable; print releases `min-width` so the whole diagram fits the sheet.
 
 ## Everyday commands
 
@@ -130,11 +149,15 @@ npm run validate:diagrams  # validate manifest, SVG XML/accessibility, and refer
 npm run build              # runs content validation, diagram build/validation, check, build
 ```
 
-`validate:diagrams` checks manifest fields, duplicate/unregistered assets, XML
-well-formedness (including `xmllint` when installed), required SVG accessibility
-metadata, forbidden legacy artefacts (`%%` Mermaid comments, `<arrow>`,
-`data-theme-config`, `height="auto"`, scripts, event handlers, external hrefs), and
-that every article diagram reference exists and uses `<Diagram>` for diagrams.
+`validate:diagrams` checks manifest fields and dimensions, duplicate/unregistered
+assets, XML well-formedness (including `xmllint` when installed), required SVG
+accessibility metadata with `<slug>-title` / `<slug>-desc` IDs, 4px-grid viewBox
+dimensions, the text-width budget, forbidden legacy artefacts (`%%` Mermaid comments,
+`<arrow>`, `data-theme-config`, `height="auto"`, scripts, event handlers, external
+hrefs), and that every article diagram reference exists and uses `<Diagram>` for
+diagrams. For an additional `diagram-design` skill audit, wrap a standalone SVG in
+temporary `<html><body>…</body></html>` and run its `self_check.py --offline` and
+`verify_geometry.py`; the skill is not a build dependency.
 
 ## Adding a diagram
 

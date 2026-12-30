@@ -201,8 +201,9 @@ EOF
 - **Diagrams**: `<Diagram>` renders a light editorial SVG/raster plate inside a hard
   `3px` bordered frame with a hard shadow, optional caption (`Fig.` label in mono), and
   optional no-JS full-size link. Diagrams keep their intrinsic aspect ratio; below
-  `768px` the frame scrolls horizontally inside itself so labels stay legible. Follow
-  `docs/DIAGRAMS.md` for palette, accessibility, and source conventions.
+  `768px` the frame scrolls horizontally inside itself at the diagram's native viewBox
+  width so labels stay legible. Follow `docs/DIAGRAMS.md` for palette, typography,
+  accessibility, and source conventions.
 - **Footer**: inverse surface with brand, Explore, Publication, and Follow columns;
   links underlined; RSS, Sitemap, GitHub, LinkedIn, Contact, Privacy present.
 

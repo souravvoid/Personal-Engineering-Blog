@@ -139,12 +139,12 @@ function renderElement(element, context) {
  * Render a constrained subset of Excalidraw JSON to a static, palette-only SVG.
  * Supported scene types: rectangle, ellipse, line, arrow, text.
  */
-export function renderExcalidraw(scene, { title, description }) {
+export function renderExcalidraw(scene, { slug, title, description }) {
 	if (!scene || scene.type !== 'excalidraw' || !Array.isArray(scene.elements)) {
 		throw new Error('Not a valid Excalidraw scene');
 	}
-	if (!title || !description) {
-		throw new Error('Excalidraw diagram requires title and description metadata');
+	if (!slug || !title || !description) {
+		throw new Error('Excalidraw diagram requires slug, title, and description metadata');
 	}
 
 	const elements = scene.elements.filter((element) => !element.isDeleted);
@@ -158,11 +158,11 @@ export function renderExcalidraw(scene, { title, description }) {
 	}
 
 	const bounds = elements.map(elementBounds);
-	const padding = 32;
-	const minX = Math.floor(Math.min(...bounds.map((box) => box.minX)) - padding);
-	const minY = Math.floor(Math.min(...bounds.map((box) => box.minY)) - padding);
-	const maxX = Math.ceil(Math.max(...bounds.map((box) => box.maxX)) + padding);
-	const maxY = Math.ceil(Math.max(...bounds.map((box) => box.maxY)) + padding);
+	const padding = 40;
+	const minX = Math.floor((Math.min(...bounds.map((box) => box.minX)) - padding) / 4) * 4;
+	const minY = Math.floor((Math.min(...bounds.map((box) => box.minY)) - padding) / 4) * 4;
+	const maxX = Math.ceil((Math.max(...bounds.map((box) => box.maxX)) + padding) / 4) * 4;
+	const maxY = Math.ceil((Math.max(...bounds.map((box) => box.maxY)) + padding) / 4) * 4;
 	const width = maxX - minX;
 	const height = maxY - minY;
 
@@ -186,9 +186,9 @@ export function renderExcalidraw(scene, { title, description }) {
 
 	return `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated from an editable Excalidraw source by scripts/build-diagrams.mjs -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${minY} ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">${escapeXml(title)}</title>
-  <desc id="diagram-desc">${escapeXml(description)}</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${minY} ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="${slug}-title ${slug}-desc">
+  <title id="${slug}-title">${escapeXml(title)}</title>
+  <desc id="${slug}-desc">${escapeXml(description)}</desc>
   <defs>${markers}</defs>
   <rect x="${minX}" y="${minY}" width="${width}" height="${height}" fill="#f7f1e3"/>
   ${rendered}

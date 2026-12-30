@@ -9,7 +9,9 @@
 		"article": "cap-theorem-explained",
 		"topics": [
 			"CAP Theorem"
-		]
+		],
+		"width": 739,
+		"height": 472
 	},
 	{
 		"slug": "cap-theorem-partition",
@@ -22,7 +24,9 @@
 		"topics": [
 			"CAP Theorem",
 			"Partition Tolerance"
-		]
+		],
+		"width": 960,
+		"height": 620
 	},
 	{
 		"slug": "cp-ap-behavior",
@@ -35,7 +39,9 @@
 		"topics": [
 			"CAP Theorem",
 			"Partition Behavior"
-		]
+		],
+		"width": 960,
+		"height": 620
 	},
 	{
 		"slug": "database-replication",
@@ -49,7 +55,9 @@
 			"Distributed Systems",
 			"Replication",
 			"Quorum"
-		]
+		],
+		"width": 960,
+		"height": 620
 	},
 	{
 		"slug": "dynamo-architecture",
@@ -63,7 +71,9 @@
 			"Dynamo",
 			"Hinted Handoff",
 			"Vector Clocks"
-		]
+		],
+		"width": 960,
+		"height": 620
 	},
 	{
 		"slug": "cassandra-replication",
@@ -77,6 +87,8 @@
 			"Cassandra",
 			"Consistency Levels",
 			"Quorum"
-		]
+		],
+		"width": 960,
+		"height": 660
 	}
 ]

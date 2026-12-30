@@ -133,6 +133,118 @@ async function validateRaster(filePath, label) {
 	}
 }
 
+function decodeEntities(value) {
+	return value
+		.replaceAll('&amp;', '&')
+		.replaceAll('&lt;', '<')
+		.replaceAll('&gt;', '>')
+		.replaceAll('&quot;', '"')
+		.replaceAll('&apos;', "'");
+}
+
+function parseAttributes(tag) {
+	const attributes = {};
+	const pattern = /([A-Za-z_:][\w:.-]*)\s*=\s*"([^"]*)"/g;
+	let match;
+	while ((match = pattern.exec(tag)) !== null) {
+		attributes[match[1]] = match[2];
+	}
+	return attributes;
+}
+
+function estimateLineWidth(text, fontSize, fontFamily) {
+	const factor = /mono|JetBrains/i.test(fontFamily) ? 0.62 : 0.6;
+	return decodeEntities(text).length * fontSize * factor;
+}
+
+function validateSvgTextBudget(contents, label, viewBox) {
+	const rects = [...contents.matchAll(/<rect\s+([^>]+?)\/>/g)]
+		.map((match) => parseAttributes(match[1]))
+		.map((attrs) => ({
+			x: Number(attrs.x),
+			y: Number(attrs.y),
+			width: Number(attrs.width),
+			height: Number(attrs.height),
+		}))
+		.filter(
+			(rect) =>
+				Number.isFinite(rect.x) &&
+				Number.isFinite(rect.y) &&
+				rect.width > 40 &&
+				rect.height > 12 &&
+				!(rect.x === viewBox.x && rect.y === viewBox.y && rect.width === viewBox.width && rect.height === viewBox.height),
+		);
+
+	const tokenPattern = /<g\b([^>]*)>|\<\/g>|<text\b([^>]*)>([\s\S]*?)<\/text>/g;
+	const groupStack = [];
+	let tokenMatch;
+	while ((tokenMatch = tokenPattern.exec(contents)) !== null) {
+		if (tokenMatch[1] !== undefined) {
+			groupStack.push(parseAttributes(tokenMatch[1]));
+			continue;
+		}
+		if (tokenMatch[0] === '</g>') {
+			groupStack.pop();
+			continue;
+		}
+		const inherited = Object.assign({}, ...groupStack);
+		const attrs = { ...inherited, ...parseAttributes(tokenMatch[2]) };
+		const inner = tokenMatch[3];
+		const fontSize = Number(attrs['font-size'] ?? 16);
+		const fontFamily = attrs['font-family'] ?? '';
+		const anchor = attrs['text-anchor'] ?? 'start';
+		const tspans = [...inner.matchAll(/<tspan\b([^>]*)>([\s\S]*?)<\/tspan>/g)];
+		const lines = tspans.length > 0
+			? tspans.map((span) => ({ attrs: { ...attrs, ...parseAttributes(span[1]) }, text: decodeEntities(span[2]) }))
+			: [{ attrs, text: decodeEntities(inner.replace(/<[^>]+>/g, '')) }];
+
+		for (const line of lines) {
+			const x = Number(line.attrs.x ?? attrs.x);
+			const y = Number(line.attrs.y ?? attrs.y);
+			if (!Number.isFinite(x) || !Number.isFinite(y)) {
+				continue;
+			}
+			const width = estimateLineWidth(line.text, fontSize, fontFamily);
+			const left = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x;
+			const right = left + width;
+
+			const container = rects
+				.filter((rect) => rect.x <= x && x <= rect.x + rect.width && rect.y - fontSize <= y && y <= rect.y + rect.height)
+				.sort((a, b) => a.width - b.width)[0];
+			const minX = container ? container.x + 8 : viewBox.x;
+			const maxX = container ? container.x + container.width - 8 : viewBox.x + viewBox.width;
+			const tolerance = fontSize * 0.3;
+
+			if (left < minX - tolerance || right > maxX + tolerance) {
+				fail(
+					`${label}: text "${line.text.trim().slice(0, 60)}" is about ${Math.round(width)}px wide and exceeds its ${container ? 'container' : 'canvas'} bounds (${Math.round(left)}–${Math.round(right)} vs ${Math.round(minX)}–${Math.round(maxX)}); shorten or wrap the label`,
+				);
+			}
+		}
+	}
+}
+
+function parseViewBox(contents, label) {
+	const match = contents.match(/viewBox\s*=\s*"([^"]+)"/);
+	if (!match) {
+		fail(`${label}: missing viewBox`);
+		return null;
+	}
+	const values = match[1].trim().split(/[\s,]+/).map(Number);
+	if (values.length !== 4 || values.some((value) => !Number.isFinite(value))) {
+		fail(`${label}: invalid viewBox "${match[1]}"`);
+		return null;
+	}
+	return { x: values[0], y: values[1], width: values[2], height: values[3] };
+}
+
+function pngDimensions(contents) {
+	if (contents.length < 24 || !contents.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+		return null;
+	}
+	return { width: contents.readUInt32BE(16), height: contents.readUInt32BE(20) };
+}
+
 let manifest;
 try {
 	manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
@@ -158,6 +270,12 @@ for (const [index, entry] of manifest.entries()) {
 			fail(`${context}: missing required string field "${field}"`);
 		}
 	}
+	for (const field of ['width', 'height']) {
+		if (!Number.isInteger(entry?.[field]) || entry[field] <= 0) {
+			fail(`${context}: missing positive integer "${field}" (viewBox or image width)`);
+		}
+	}
+
 	if (seenSlugs.has(entry.slug)) {
 		fail(`${context}: duplicate slug`);
 	}
@@ -211,14 +329,36 @@ for (const [index, entry] of manifest.entries()) {
 for (const entry of manifest) {
 	const sourcePath = path.join(diagramsDirectory, entry.source);
 	const outputPath = path.join(rootDirectory, 'public', entry.src.replace(/^\//, ''));
-	if (entry.sourceType === 'svg') {
-		if (await exists(sourcePath)) await validateXml(sourcePath, `source ${entry.source}`);
-		if (await exists(outputPath)) await validateXml(outputPath, `public${entry.src}`);
+
+	if (entry.sourceType === 'svg' || entry.sourceType === 'excalidraw') {
+		const svgFiles = entry.sourceType === 'svg'
+			? [[sourcePath, `source ${entry.source}`], [outputPath, `public${entry.src}`]]
+			: [[outputPath, `public${entry.src}`]];
+
+		for (const [filePath, label] of svgFiles) {
+			if (!(await exists(filePath))) continue;
+			await validateXml(filePath, label);
+			const contents = await readFile(filePath, 'utf8');
+			const viewBox = parseViewBox(contents, label);
+			if (viewBox) {
+				if (viewBox.width !== entry.width || viewBox.height !== entry.height) {
+					fail(`${label}: viewBox ${viewBox.width}x${viewBox.height} does not match manifest ${entry.width}x${entry.height}`);
+				}
+				if (viewBox.width % 4 !== 0 || viewBox.height % 4 !== 0) {
+					fail(`${label}: viewBox dimensions must be on the 4px grid`);
+				}
+				validateSvgTextBudget(contents, label, viewBox);
+			}
+		}
 	} else if (entry.sourceType === 'raster') {
-		if (await exists(sourcePath)) await validateRaster(sourcePath, `source ${entry.source}`);
-		if (await exists(outputPath)) await validateRaster(outputPath, `public${entry.src}`);
-	} else if (entry.sourceType === 'excalidraw' && (await exists(outputPath))) {
-		await validateXml(outputPath, `public${entry.src}`);
+		for (const [filePath, label] of [[sourcePath, `source ${entry.source}`], [outputPath, `public${entry.src}`]]) {
+			if (!(await exists(filePath))) continue;
+			await validateRaster(filePath, label);
+			const dimensions = pngDimensions(await readFile(filePath));
+			if (dimensions && (dimensions.width !== entry.width || dimensions.height !== entry.height)) {
+				fail(`${label}: image ${dimensions.width}x${dimensions.height} does not match manifest ${entry.width}x${entry.height}`);
+			}
+		}
 	}
 }
 

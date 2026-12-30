@@ -47,8 +47,8 @@ features, tokens, or UI.
   diagrams) are mapped in `src/pages/articles/[slug].astro`.
 - Diagrams are static SVG/raster assets built from `src/data/diagrams/` via
   `scripts/build-diagrams.mjs` and validated against the manifest, article references,
-  and XML/accessibility rules. Only add diagrams for existing articles; never hand-edit
-  `public/diagrams/`. Workflow: `docs/DIAGRAMS.md`.
+  and XML/accessibility, 4px-grid, and text-width rules. Only add diagrams for existing
+  articles; never hand-edit `public/diagrams/`. Workflow: `docs/DIAGRAMS.md`.
 - Homepage curation order is the manual list in `src/data/featured.ts`. A missing or
   duplicate slug fails the build; an empty list is valid and falls back to articles with
   `featured: true`, otherwise shows an empty state.

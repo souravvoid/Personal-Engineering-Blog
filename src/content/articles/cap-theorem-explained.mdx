@@ -129,7 +129,7 @@ Each Cassandra node is responsible for a token range in the ring. Each key is re
 
 ### Availability
 
-Cassandra is designed for always-on operation. Even if some nodes are down, the coordinator node can still service requests by contacting the remaining live replicas. This makes Cassandra AP-oriented by default: during a partition, the system continues to accept reads and writes, potentially returning stale data.
+Cassandra is designed for always-on operation. With lower consistency levels, the coordinator node can still service requests by contacting the remaining live replicas. This makes Cassandra AP-oriented by default: during a partition, operations at lower levels continue, potentially returning stale data.
 
 ### Tunable Consistency
 
@@ -177,7 +177,7 @@ The simplified explanation—that the CAP theorem says distributed systems can o
 <Diagram
   src="/diagrams/cap-theorem-partition.svg"
   alt="Two panels comparing normal operation with a network partition. Under normal operation, all replicas receive writes and C, A, and P can hold together. During a partition, a CP system rejects requests that cannot reach a quorum, while an AP system accepts requests on either side and reconciles later."
-  caption="Under normal operation all three properties can hold; the trade-off appears only while the network is partitioned."
+  caption="No trade-off is forced while the network is healthy; the CAP constraint appears only during a partition."
   zoom
 />
 
@@ -206,7 +206,7 @@ During a network partition, CP systems will **reject requests** that cannot be g
 AP systems will **continue accepting requests**, potentially returning stale or conflicting data. For example:
 
 - An AP Dynamo-style system will accept writes on any replica, even during a partition; conflicts are resolved later via vector clocks.
-- An AP Cassandra system with `LOCAL_QUORUM` or lower will continue accepting reads and writes, returning the most recent locally available data.
+- An AP Cassandra system with `LOCAL_QUORUM` or lower will continue accepting reads and writes as long as the local datacenter can form its quorum, returning the most recent locally available data.
 
 The choice between CP and AP involves understanding the cost of each approach:
 

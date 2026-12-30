@@ -1,93 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="dynamo-title dynamo-desc">
-  <title id="dynamo-title">Amazon Dynamo replication and hinted handoff</title>
-  <desc id="dynamo-desc">A conceptual diagram of the original Dynamo design. A coordinator selects three preferred replicas on a consistent-hash ring. When preferred replica D is unreachable, fallback node E stores the write with a hint for D, then replays it once D recovers. Vector clocks accompany each version to track causality.</desc>
-
-  <defs>
-    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
-      <path d="M0,0 L9,4 L0,8 z" fill="#191714"/>
-    </marker>
-    <marker id="arrow-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
-      <path d="M0,0 L9,4 L0,8 z" fill="#ff5252"/>
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
-      <path d="M0,0 L9,4 L0,8 z" fill="#2196f3"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="dynamo-architecture-title dynamo-architecture-desc">
+  <title id="dynamo-architecture-title">Amazon Dynamo replication and hinted handoff</title>
+  <desc id="dynamo-architecture-desc">A conceptual diagram of the original Dynamo design. A coordinator selects three preferred replicas on a consistent-hash ring. When preferred replica D is unreachable, fallback node E stores the write with a hint for D, then replays it once D recovers. Vector clocks accompany each version to track causality.</desc>
 
   <rect x="0" y="0" width="960" height="620" fill="#f7f1e3"/>
 
-  <text x="40" y="48" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="30" font-weight="700" fill="#191714">Amazon Dynamo: Hinted Handoff</text>
-  <text x="40" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15.5" fill="#4f473b">Original Dynamo design (2007), conceptual view. Any node can act as coordinator.</text>
+  <text x="40" y="48" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="28" font-weight="700" fill="#191714">Amazon Dynamo: Hinted Handoff</text>
+  <text x="40" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" fill="#4f473b">Original Dynamo design (2007), conceptual view. Any node may coordinate.</text>
 
-  <!-- Left: ring -->
-  <rect x="40" y="110" width="410" height="470" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="40" y="116" width="420" height="464" rx="10" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="64" y="140" width="216" height="28" rx="6" fill="#ffeb3b" stroke="#191714" stroke-width="2"/>
+  <text x="172" y="159" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#191714">CONSISTENT-HASH RING</text>
 
-  <rect x="64" y="130" width="216" height="30" rx="8" fill="#ffeb3b" stroke="#191714" stroke-width="2"/>
-  <text x="172" y="150" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#191714">CONSISTENT-HASH RING</text>
-
-  <polygon points="245,230 358,306 315,438 175,438 132,306" fill="none" stroke="#a99d89" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <polygon points="248,236 360,312 312,440 184,440 136,312" fill="none" stroke="#a99d89" stroke-width="2.5" stroke-dasharray="9 7"/>
 
   <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#191714">
-    <circle cx="245" cy="230" r="25" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-    <text x="245" y="236">A</text>
+    <circle cx="248" cy="236" r="26" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+    <text x="248" y="243">A</text>
 
-    <circle cx="358" cy="306" r="25" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-    <text x="358" y="312">B</text>
+    <circle cx="360" cy="312" r="26" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="360" y="319">B</text>
 
-    <circle cx="315" cy="438" r="25" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-    <text x="315" y="444">C</text>
+    <circle cx="312" cy="440" r="26" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="312" y="447">C</text>
 
-    <circle cx="175" cy="438" r="25" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
-    <text x="175" y="444">D</text>
+    <circle cx="184" cy="440" r="26" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
+    <text x="184" y="447">D</text>
 
-    <circle cx="132" cy="306" r="25" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
-    <text x="132" y="312">E</text>
+    <circle cx="136" cy="312" r="26" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
+    <text x="136" y="319">E</text>
   </g>
 
-  <text x="175" y="482" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#191714">D unavailable</text>
-  <text x="132" y="354" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#191714">fallback</text>
+  <text x="184" y="488" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#191714">D unavailable</text>
+  <text x="136" y="360" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#191714">fallback</text>
 
-  <text x="245" y="322" text-anchor="middle" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="21" font-weight="700" fill="#191714">Key K</text>
-  <text x="245" y="345" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">N = 3 preferred replicas:</text>
-  <text x="245" y="364" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">B, C, D</text>
+  <text x="248" y="324" text-anchor="middle" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="21" font-weight="700" fill="#191714">Key K</text>
+  <text x="248" y="348" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">N = 3 preferred replicas:</text>
+  <text x="248" y="368" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">B, C, D</text>
 
-  <rect x="64" y="502" width="362" height="54" rx="8" fill="#eee5d2" stroke="#191714" stroke-width="2"/>
-  <text x="245" y="524" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#191714">Sloppy quorum keeps the write available.</text>
-  <text x="245" y="544" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">E is not a preferred owner, so it stores a hint for D.</text>
+  <rect x="64" y="504" width="372" height="52" rx="8" fill="#eee5d2" stroke="#191714" stroke-width="2"/>
+  <text x="250" y="526" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#191714">Sloppy quorum keeps the write available.</text>
+  <text x="250" y="546" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">E stores a hint for D until D recovers.</text>
 
-  <!-- Right: steps -->
-  <rect x="474" y="110" width="446" height="470" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="484" y="116" width="436" height="464" rx="10" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="508" y="140" width="296" height="28" rx="6" fill="#2196f3" stroke="#191714" stroke-width="2"/>
+  <text x="656" y="159" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#191714">WRITE PATH WITH A FAILURE</text>
 
-  <rect x="498" y="130" width="310" height="30" rx="8" fill="#2196f3" stroke="#191714" stroke-width="2"/>
-  <text x="653" y="150" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#191714">WRITE PATH WITH A FAILURE</text>
+  <rect x="508" y="180" width="388" height="68" rx="8" fill="#eee5d2" stroke="#191714" stroke-width="2"/>
+  <circle cx="532" cy="214" r="14" fill="#191714"/>
+  <text x="532" y="219" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#f7f1e3">1</text>
+  <text x="556" y="208" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">Coordinator selects N = 3 owners</text>
+  <text x="556" y="230" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">Preferred replicas for K: B, C, D.</text>
 
-  <!-- Step 1 -->
-  <rect x="498" y="178" width="398" height="70" rx="8" fill="#eee5d2" stroke="#191714" stroke-width="2"/>
-  <circle cx="526" cy="213" r="15" fill="#191714"/>
-  <text x="526" y="219" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#f7f1e3">1</text>
-  <text x="554" y="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">Coordinator selects N = 3 owners</text>
-  <text x="554" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">Preferred replicas for key K are B, C, and D.</text>
+  <rect x="508" y="264" width="388" height="80" rx="8" fill="#fffaf0" stroke="#191714" stroke-width="2"/>
+  <circle cx="532" cy="304" r="14" fill="#ff5252" stroke="#191714" stroke-width="2"/>
+  <text x="532" y="309" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#191714">2</text>
+  <text x="556" y="292" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">D is unreachable → write to E</text>
+  <text x="556" y="314" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">E stores the value plus “hint: D”.</text>
+  <text x="556" y="334" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">A sloppy quorum can still ack the write.</text>
 
-  <!-- Step 2 -->
-  <rect x="498" y="264" width="398" height="86" rx="8" fill="#fffaf0" stroke="#191714" stroke-width="2"/>
-  <circle cx="526" cy="307" r="15" fill="#ff5252" stroke="#191714" stroke-width="2"/>
-  <text x="526" y="313" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">2</text>
-  <text x="554" y="292" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">D is unreachable → write to E</text>
-  <text x="554" y="314" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">E stores the value plus metadata “hint: D”.</text>
-  <text x="554" y="334" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">A sloppy quorum can still acknowledge the write.</text>
+  <rect x="508" y="360" width="388" height="80" rx="8" fill="#fffaf0" stroke="#191714" stroke-width="2"/>
+  <circle cx="532" cy="400" r="14" fill="#2196f3" stroke="#191714" stroke-width="2"/>
+  <text x="532" y="405" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#191714">3</text>
+  <text x="556" y="388" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">D recovers → E hands off the hint</text>
+  <text x="556" y="410" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">E forwards the hint to D, then deletes it.</text>
+  <text x="556" y="430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">This is hinted handoff.</text>
 
-  <!-- Step 3 -->
-  <rect x="498" y="366" width="398" height="86" rx="8" fill="#fffaf0" stroke="#191714" stroke-width="2"/>
-  <circle cx="526" cy="409" r="15" fill="#2196f3" stroke="#191714" stroke-width="2"/>
-  <text x="526" y="415" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">3</text>
-  <text x="554" y="394" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714">D recovers → E hands off the hint</text>
-  <text x="554" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">E forwards the hinted write to D, then removes it.</text>
-  <text x="554" y="436" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">This is hinted handoff.</text>
-
-  <!-- Vector clock callout -->
-  <rect x="498" y="468" width="398" height="88" rx="8" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-  <text x="516" y="494" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#191714">Causality is tracked with vector clocks</text>
-  <text x="516" y="516" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#191714">Example clock format: {B: 2, C: 1, E: 1}</text>
-  <text x="516" y="537" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#191714">Incomparable clocks mean concurrent writes.</text>
+  <rect x="508" y="456" width="388" height="100" rx="8" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+  <text x="524" y="484" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#191714">Causality is tracked with vector clocks</text>
+  <text x="524" y="508" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#191714">Example clock format: {B: 2, C: 1, E: 1}</text>
+  <text x="524" y="532" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#191714">Incomparable clocks mean concurrent writes.</text>
 </svg>

@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated from an editable Excalidraw source by scripts/build-diagrams.mjs -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -6 918 566" width="918" height="566" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">CAP under normal operation vs. network partition</title>
-  <desc id="diagram-desc">Two-panel comparison: during normal operation all three CAP properties can hold; during a network partition the system must choose between consistency (CP) and availability (AP).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="cap-theorem-partition-title cap-theorem-partition-desc">
+  <title id="cap-theorem-partition-title">CAP under normal operation vs. network partition</title>
+  <desc id="cap-theorem-partition-desc">Two-panel comparison: during normal operation all three CAP properties can hold; during a network partition the system must choose between consistency (CP) and availability (AP).</desc>
   <defs></defs>
-  <rect x="8" y="-6" width="918" height="566" fill="#f7f1e3"/>
-  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="30" font-weight="700" fill="#191714" text-anchor="start"><tspan x="40" y="50.6">CAP under Normal Operation vs. Partition</tspan></text>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#4f473b" text-anchor="start"><tspan x="40" y="80.71">The theorem constrains behavior during a partition — not all of the time.</tspan></text>
-  <rect x="40" y="108" width="416" height="420" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <rect x="64" y="130" width="210" height="32" rx="6.4" fill="#ffeb3b" stroke="#191714" stroke-width="2"/>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="1"><tspan x="169" y="147.25">NORMAL OPERATION</tspan></text>
-  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="64" y="201.68">Consistency + availability</tspan></text>
-  <ellipse cx="120" cy="280" rx="36" ry="36" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <ellipse cx="234" cy="280" rx="36" ry="36" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <ellipse cx="348" cy="280" rx="36" ry="36" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="120" y="286.4">A</tspan></text>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="234" y="286.4">B</tspan></text>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="348" y="286.4">C</tspan></text>
-  <path d="M 156 280 L 198 280" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 270 280 L 312 280" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="248" y="345.48">Writes reach every replica; reads reflect the latest</tspan><tspan x="248" y="362.98">committed write.</tspan></text>
-  <rect x="64" y="404" width="368" height="84" rx="14" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="248" y="436.71">No partition: C, A, and P can all hold</tspan><tspan x="248" y="456.09">at the same time.</tspan></text>
-  <rect x="472" y="108" width="416" height="420" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <rect x="496" y="130" width="196" height="32" rx="6.4" fill="#ff5252" stroke="#191714" stroke-width="2"/>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="1"><tspan x="594" y="147.25">NETWORK PARTITION</tspan></text>
-  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="496" y="201.68">Choose under a partition</tspan></text>
-  <ellipse cx="540" cy="268" rx="28" ry="28" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <ellipse cx="606" cy="268" rx="28" ry="28" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <ellipse cx="812" cy="268" rx="28" ry="28" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="540" y="273.12">A</tspan></text>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="606" y="273.12">B</tspan></text>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="812" y="273.12">C</tspan></text>
-  <path d="M 712 226 L 712 320" fill="none" stroke="#ff5252" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="596" y="314.25">majority can form quorum</tspan></text>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="820" y="314.25">minority cut off</tspan></text>
-  <rect x="496" y="350" width="176" height="78" rx="14" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="584" y="373.89">CP · consistent</tspan></text>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#191714" text-anchor="middle"><tspan x="584" y="396.66">Rejects requests that</tspan><tspan x="584" y="412.91">can't reach a quorum.</tspan></text>
-  <rect x="688" y="350" width="176" height="78" rx="14" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="776" y="373.89">AP · available</tspan></text>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#191714" text-anchor="middle"><tspan x="776" y="396.66">Accepts reads/writes;</tspan><tspan x="776" y="412.91">may serve stale data.</tspan></text>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="680" y="461.07">The trade-off applies only while</tspan><tspan x="680" y="477.95">the partition lasts.</tspan></text>
+  <rect x="0" y="0" width="960" height="620" fill="#f7f1e3"/>
+  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="28" font-weight="700" fill="#191714" text-anchor="start"><tspan x="40" y="62.96">CAP under Normal Operation vs. Partition</tspan></text>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#4f473b" text-anchor="start"><tspan x="40" y="88.3">The theorem constrains behavior during a partition — not all of the time.</tspan></text>
+  <rect x="40" y="116" width="420" height="464" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="64" y="140" width="176" height="28" rx="5.6" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="0.8"><tspan x="152" y="156.84">NORMAL OPERATION</tspan></text>
+  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="64" y="211.68">Consistency + availability</tspan></text>
+  <ellipse cx="124" cy="276" rx="32" ry="32" fill="none" stroke="#191714" stroke-width="2.5"/>
+  <ellipse cx="248" cy="276" rx="32" ry="32" fill="none" stroke="#191714" stroke-width="2.5"/>
+  <ellipse cx="372" cy="276" rx="32" ry="32" fill="none" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="18" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="124" y="278.76">A</tspan></text>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="18" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="248" y="278.76">B</tspan></text>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="18" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="372" y="278.76">C</tspan></text>
+  <path d="M 156 276 L 216 276" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 280 276 L 340 276" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="250" y="347.48">Writes reach all replicas.</tspan><tspan x="250" y="364.98">Reads see the latest write.</tspan></text>
+  <rect x="64" y="428" width="372" height="96" rx="14" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="250" y="469.12">Healthy network:</tspan><tspan x="250" y="489.12">no trade-off is forced.</tspan></text>
+  <rect x="484" y="116" width="436" height="464" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="508" y="140" width="192" height="28" rx="5.6" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="0.8"><tspan x="604" y="156.84">NETWORK PARTITION</tspan></text>
+  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="508" y="211.68">Choose under a partition</tspan></text>
+  <ellipse cx="544" cy="272" rx="28" ry="28" fill="none" stroke="#191714" stroke-width="2.5"/>
+  <ellipse cx="612" cy="272" rx="28" ry="28" fill="none" stroke="#191714" stroke-width="2.5"/>
+  <ellipse cx="832" cy="272" rx="28" ry="28" fill="none" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="544" y="274.12">A</tspan></text>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="612" y="274.12">B</tspan></text>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="832" y="274.12">C</tspan></text>
+  <path d="M 712 228 L 712 332" fill="none" stroke="#ff5252" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="608" y="326.25">majority can form quorum</tspan></text>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="822" y="326.25">minority cut off</tspan></text>
+  <rect x="508" y="356" width="176" height="88" rx="14" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="596" y="379.89">CP · consistent</tspan></text>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#191714" text-anchor="middle"><tspan x="596" y="406.66">Rejects requests</tspan><tspan x="596" y="422.91">without quorum.</tspan></text>
+  <rect x="700" y="356" width="176" height="88" rx="14" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="788" y="379.89">AP · available</tspan></text>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#191714" text-anchor="middle"><tspan x="788" y="406.66">Accepts requests;</tspan><tspan x="788" y="422.91">may be stale.</tspan></text>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#4f473b" text-anchor="middle"><tspan x="702" y="479.07">Only while the partition lasts.</tspan></text>
 </svg>

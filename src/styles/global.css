@@ -3078,7 +3078,17 @@ select:disabled {
 	}
 
 	.diagram-image {
-		min-width: 44rem;
+		min-width: var(--diagram-min-width, 44rem);
+	}
+}
+
+@media print {
+	.diagram-frame {
+		overflow-x: visible;
+	}
+
+	.diagram-image {
+		min-width: 0;
 	}
 }
 

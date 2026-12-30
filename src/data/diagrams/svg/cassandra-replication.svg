@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img" aria-labelledby="cassandra-title cassandra-desc">
-  <title id="cassandra-title">Apache Cassandra consistency levels with replication factor 3</title>
-  <desc id="cassandra-desc">A coordinator sends an operation to three replicas. With replication factor 3, consistency level ONE requires 1 replica and tolerates 2 unavailable replicas, QUORUM requires 2 replicas and tolerates 1 unavailable replica, and ALL requires 3 replicas and tolerates no unavailable replicas.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img" aria-labelledby="cassandra-replication-title cassandra-replication-desc">
+  <title id="cassandra-replication-title">Apache Cassandra consistency levels with replication factor 3</title>
+  <desc id="cassandra-replication-desc">A coordinator sends an operation to three replicas. With replication factor 3, consistency level ONE requires 1 replica and tolerates 2 unavailable replicas, QUORUM requires 2 replicas and tolerates 1 unavailable replica, and ALL requires 3 replicas and tolerates no unavailable replicas.</desc>
 
   <defs>
     <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth">
@@ -11,92 +11,76 @@
 
   <rect x="0" y="0" width="960" height="660" fill="#f7f1e3"/>
 
-  <text x="40" y="48" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="30" font-weight="700" fill="#191714">Cassandra Consistency Levels (RF = 3)</text>
-  <text x="40" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15.5" fill="#4f473b">The coordinator contacts replicas; the consistency level sets how many must respond for the operation.</text>
+  <text x="40" y="48" font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="28" font-weight="700" fill="#191714">Cassandra Consistency Levels (RF = 3)</text>
+  <text x="40" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" fill="#4f473b">The coordinator contacts replicas; each level sets the response threshold.</text>
 
-  <!-- Top: coordinator fans out to replicas -->
-  <rect x="40" y="110" width="880" height="200" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="40" y="116" width="880" height="196" rx="10" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="64" y="140" width="152" height="28" rx="6" fill="#ffeb3b" stroke="#191714" stroke-width="2"/>
+  <text x="140" y="159" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#191714">READ / WRITE PATH</text>
 
-  <rect x="64" y="130" width="152" height="30" rx="8" fill="#ffeb3b" stroke="#191714" stroke-width="2"/>
-  <text x="140" y="150" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#191714">READ / WRITE PATH</text>
+  <rect x="88" y="204" width="220" height="56" rx="8" fill="#eee5d2" stroke="#191714" stroke-width="2.5"/>
+  <text x="198" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="700" fill="#191714">Coordinator</text>
+  <text x="198" y="246" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">handles client request</text>
 
-  <rect x="88" y="204" width="190" height="54" rx="10" fill="#eee5d2" stroke="#191714" stroke-width="2.5"/>
-  <text x="183" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="700" fill="#191714">Coordinator</text>
-  <text x="183" y="246" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">receives the client request</text>
-
-  <path d="M 183 204 V 176 H 807" fill="none" stroke="#191714" stroke-width="2.5"/>
-  <line x1="467" y1="176" x2="467" y2="204" stroke="#191714" stroke-width="2.5" marker-end="url(#arrow-ink)"/>
-  <line x1="637" y1="176" x2="637" y2="204" stroke="#191714" stroke-width="2.5" marker-end="url(#arrow-ink)"/>
-  <line x1="807" y1="176" x2="807" y2="204" stroke="#191714" stroke-width="2.5" marker-end="url(#arrow-ink)"/>
+  <path d="M 198 204 V 180 H 824" fill="none" stroke="#191714" stroke-width="2.5"/>
+  <line x1="464" y1="180" x2="464" y2="204" stroke="#191714" stroke-width="2.5" marker-end="url(#arrow-ink)"/>
+  <line x1="644" y1="180" x2="644" y2="204" stroke="#191714" stroke-width="2.5" marker-end="url(#arrow-ink)"/>
+  <line x1="824" y1="180" x2="824" y2="204" stroke="#191714" stroke-width="2.5" marker-end="url(#arrow-ink)"/>
 
   <g font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="15" font-weight="700" text-anchor="middle" fill="#191714">
-    <rect x="392" y="204" width="150" height="54" rx="10" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-    <text x="467" y="237">Replica 1</text>
-
-    <rect x="562" y="204" width="150" height="54" rx="10" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-    <text x="637" y="237">Replica 2</text>
-
-    <rect x="732" y="204" width="150" height="54" rx="10" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-    <text x="807" y="237">Replica 3</text>
+    <rect x="392" y="204" width="144" height="56" rx="8" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+    <text x="464" y="237">Replica 1</text>
+    <rect x="572" y="204" width="144" height="56" rx="8" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+    <text x="644" y="237">Replica 2</text>
+    <rect x="752" y="204" width="144" height="56" rx="8" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+    <text x="824" y="237">Replica 3</text>
   </g>
+  <text x="480" y="288" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#4f473b">With RF = 3, each key has 3 replicas; the level is per operation.</text>
 
-  <text x="500" y="287" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">With RF = 3, each key has 3 replicas. The consistency level is chosen per operation.</text>
-
-  <!-- Consistency level table -->
-  <rect x="40" y="330" width="880" height="290" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-
-  <text x="64" y="360" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#4f473b">LEVEL</text>
-  <text x="190" y="360" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#4f473b">REPLICAS REQUIRED</text>
-  <text x="462" y="360" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#4f473b">IF REPLICAS ARE DOWN</text>
-
+  <rect x="40" y="332" width="880" height="288" rx="10" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <text x="64" y="360" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.6" fill="#4f473b">LEVEL</text>
+  <text x="196" y="360" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.6" fill="#4f473b">REPLICAS REQUIRED</text>
+  <text x="468" y="360" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.6" fill="#4f473b">IF REPLICAS ARE DOWN</text>
   <line x1="56" y1="372" x2="904" y2="372" stroke="#a99d89" stroke-width="1.5"/>
 
-  <!-- ONE -->
-  <text x="64" y="411" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#191714">ONE</text>
-  <text x="64" y="431" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4f473b">availability-first</text>
-
+  <text x="64" y="412" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#191714">ONE</text>
+  <text x="64" y="432" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4f473b">availability-first</text>
   <g>
-    <rect x="190" y="390" width="72" height="40" rx="6" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
-    <text x="226" y="416" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
-    <rect x="270" y="390" width="72" height="40" rx="6" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="5 5"/>
-    <text x="306" y="416" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#4f473b">–</text>
-    <rect x="350" y="390" width="72" height="40" rx="6" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="5 5"/>
-    <text x="386" y="416" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#4f473b">–</text>
+    <rect x="196" y="392" width="72" height="40" rx="6" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
+    <text x="232" y="418" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
+    <rect x="276" y="392" width="72" height="40" rx="6" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="312" y="418" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#4f473b">–</text>
+    <rect x="356" y="392" width="72" height="40" rx="6" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="392" y="418" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#4f473b">–</text>
   </g>
-  <text x="462" y="406" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#191714">1 replica must respond; 2 may be unavailable.</text>
-  <text x="462" y="428" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">Reads may return stale data if the chosen replica is behind.</text>
+  <text x="468" y="408" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#191714">1 replica must respond; 2 may be unavailable.</text>
+  <text x="468" y="430" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">Reads may be stale if the chosen replica lags.</text>
+  <line x1="56" y1="456" x2="904" y2="456" stroke="#eee5d2" stroke-width="2"/>
 
-  <line x1="56" y1="454" x2="904" y2="454" stroke="#eee5d2" stroke-width="2"/>
-
-  <!-- QUORUM -->
-  <text x="64" y="491" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#191714">QUORUM</text>
-  <text x="64" y="511" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4f473b">2 of 3 replicas</text>
-
+  <text x="64" y="492" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#191714">QUORUM</text>
+  <text x="64" y="512" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4f473b">2 of 3 replicas</text>
   <g>
-    <rect x="190" y="470" width="72" height="40" rx="6" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-    <text x="226" y="496" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
-    <rect x="270" y="470" width="72" height="40" rx="6" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-    <text x="306" y="496" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
-    <rect x="350" y="470" width="72" height="40" rx="6" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="5 5"/>
-    <text x="386" y="496" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#4f473b">–</text>
+    <rect x="196" y="472" width="72" height="40" rx="6" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="232" y="498" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
+    <rect x="276" y="472" width="72" height="40" rx="6" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+    <text x="312" y="498" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
+    <rect x="356" y="472" width="72" height="40" rx="6" fill="#fffaf0" stroke="#a99d89" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="392" y="498" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#4f473b">–</text>
   </g>
-  <text x="462" y="486" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#191714">2 replicas must respond; 1 may be unavailable.</text>
-  <text x="462" y="508" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">With R = 2 and W = 2, quorums overlap on at least one replica.</text>
+  <text x="468" y="488" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#191714">2 replicas must respond; 1 may be unavailable.</text>
+  <text x="468" y="510" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">R = 2 and W = 2 overlap on at least one replica.</text>
+  <line x1="56" y1="536" x2="904" y2="536" stroke="#eee5d2" stroke-width="2"/>
 
-  <line x1="56" y1="534" x2="904" y2="534" stroke="#eee5d2" stroke-width="2"/>
-
-  <!-- ALL -->
-  <text x="64" y="571" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#191714">ALL</text>
-  <text x="64" y="591" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4f473b">consistency-first</text>
-
+  <text x="64" y="572" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#191714">ALL</text>
+  <text x="64" y="592" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#4f473b">consistency-first</text>
   <g>
-    <rect x="190" y="550" width="72" height="40" rx="6" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
-    <text x="226" y="576" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
-    <rect x="270" y="550" width="72" height="40" rx="6" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
-    <text x="306" y="576" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
-    <rect x="350" y="550" width="72" height="40" rx="6" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
-    <text x="386" y="576" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
+    <rect x="196" y="552" width="72" height="40" rx="6" fill="#eee5d2" stroke="#191714" stroke-width="2.5"/>
+    <text x="232" y="578" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
+    <rect x="276" y="552" width="72" height="40" rx="6" fill="#eee5d2" stroke="#191714" stroke-width="2.5"/>
+    <text x="312" y="578" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
+    <rect x="356" y="552" width="72" height="40" rx="6" fill="#eee5d2" stroke="#191714" stroke-width="2.5"/>
+    <text x="392" y="578" text-anchor="middle" font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#191714">✓</text>
   </g>
-  <text x="462" y="566" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#191714">All 3 replicas must respond; 0 may be unavailable.</text>
-  <text x="462" y="588" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">Fails when any replica is down or partitioned away.</text>
+  <text x="468" y="568" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#191714">All 3 replicas must respond; 0 may be unavailable.</text>
+  <text x="468" y="590" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#4f473b">Fails when any replica is down or partitioned away.</text>
 </svg>

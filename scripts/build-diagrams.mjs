@@ -24,6 +24,7 @@ for (const entry of manifest) {
 	if (entry.sourceType === 'excalidraw') {
 		const scene = JSON.parse(await readFile(sourcePath, 'utf8'));
 		const svg = renderExcalidraw(scene, {
+			slug: entry.slug,
 			title: entry.title,
 			description: entry.description,
 		});

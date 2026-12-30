@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated from an editable Excalidraw source by scripts/build-diagrams.mjs -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 -6 912 566" width="912" height="566" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">CP vs. AP request behavior during a partition</title>
-  <desc id="diagram-desc">Side-by-side request outcomes during a partition: a CP system commits on the majority side and rejects requests without quorum; an AP system accepts requests on either side and reconciles after healing.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="cp-ap-behavior-title cp-ap-behavior-desc">
+  <title id="cp-ap-behavior-title">CP vs. AP request behavior during a partition</title>
+  <desc id="cp-ap-behavior-desc">Side-by-side request outcomes during a partition: a CP system commits on the majority side and rejects requests without quorum; an AP system accepts requests on either side and reconciles after healing.</desc>
   <defs><marker id="arrow-191714" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L9,4 L0,8 z" fill="#191714"/></marker></defs>
-  <rect x="8" y="-6" width="912" height="566" fill="#f7f1e3"/>
-  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="30" font-weight="700" fill="#191714" text-anchor="start"><tspan x="40" y="50.6">CP vs. AP: One Request During a Partition</tspan></text>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#4f473b" text-anchor="start"><tspan x="40" y="80.71">Same split network, different guarantee: consistency or availability.</tspan></text>
-  <rect x="40" y="108" width="416" height="420" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <rect x="64" y="130" width="210" height="32" rx="6.4" fill="#ffeb3b" stroke="#191714" stroke-width="2"/>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="1"><tspan x="169" y="147.25">CP · CONSISTENCY</tspan></text>
-  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="64" y="201.68">Consistency wins</tspan></text>
-  <rect x="64" y="236" width="188" height="62" rx="12.4" fill="#f7f1e3" stroke="#191714" stroke-width="2"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="158" y="261.89">Request reaches</tspan><tspan x="158" y="280.02">majority side</tspan></text>
-  <path d="M 252 267 L 288 267" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
-  <rect x="288" y="236" width="144" height="62" rx="12.4" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="360" y="261.89">Quorum</tspan><tspan x="360" y="280.02">commits</tspan></text>
-  <rect x="64" y="322" width="188" height="62" rx="12.4" fill="#f7f1e3" stroke="#191714" stroke-width="2"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="158" y="347.89">Request reaches</tspan><tspan x="158" y="366.02">minority side</tspan></text>
-  <path d="M 252 353 L 288 353" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
-  <rect x="288" y="322" width="144" height="62" rx="12.4" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="360" y="347.89">Error</tspan><tspan x="360" y="366.02">returned</tspan></text>
-  <rect x="64" y="410" width="368" height="64" rx="12.8" fill="#f7f1e3" stroke="#191714" stroke-width="2"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="248" y="434.89">Consistent reads, but the</tspan><tspan x="248" y="453.02">minority side is unavailable.</tspan></text>
-  <rect x="472" y="108" width="416" height="420" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
-  <rect x="496" y="130" width="210" height="32" rx="6.4" fill="#ff5252" stroke="#191714" stroke-width="2"/>
-  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12.5" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="1"><tspan x="601" y="147.25">AP · AVAILABILITY</tspan></text>
-  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="496" y="201.68">Availability wins</tspan></text>
-  <rect x="496" y="236" width="188" height="62" rx="12.4" fill="#f7f1e3" stroke="#191714" stroke-width="2"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="590" y="261.89">Request hits</tspan><tspan x="590" y="280.02">either side</tspan></text>
-  <path d="M 684 267 L 720 267" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
-  <rect x="720" y="236" width="144" height="62" rx="12.4" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="792" y="261.89">Accepted</tspan><tspan x="792" y="280.02">locally</tspan></text>
-  <rect x="496" y="322" width="188" height="62" rx="12.4" fill="#f7f1e3" stroke="#191714" stroke-width="2"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="590" y="347.89">Partition</tspan><tspan x="590" y="366.02">heals</tspan></text>
-  <path d="M 684 353 L 720 353" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
-  <rect x="720" y="322" width="144" height="62" rx="12.4" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="792" y="347.89">Replicas</tspan><tspan x="792" y="366.02">reconcile</tspan></text>
-  <rect x="496" y="410" width="368" height="64" rx="12.8" fill="#f7f1e3" stroke="#191714" stroke-width="2"/>
-  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="680" y="434.89">Always responds, but reads can be</tspan><tspan x="680" y="453.02">stale or conflicting until repair.</tspan></text>
+  <rect x="0" y="0" width="960" height="620" fill="#f7f1e3"/>
+  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="28" font-weight="700" fill="#191714" text-anchor="start"><tspan x="40" y="62.96">CP vs. AP: One Request During a Partition</tspan></text>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#4f473b" text-anchor="start"><tspan x="40" y="88.3">Same split network, different guarantee: consistency or availability.</tspan></text>
+  <rect x="40" y="116" width="420" height="464" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="64" y="140" width="184" height="28" rx="5.6" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="0.8"><tspan x="156" y="156.84">CP · CONSISTENCY</tspan></text>
+  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="64" y="211.68">Consistency wins</tspan></text>
+  <rect x="64" y="240" width="176" height="64" rx="12.8" fill="#f7f1e3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="152" y="267.48">Request reaches</tspan><tspan x="152" y="284.98">majority side</tspan></text>
+  <path d="M 244 272 L 284 272" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
+  <rect x="288" y="240" width="144" height="64" rx="12.8" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="360" y="267.48">Quorum</tspan><tspan x="360" y="284.98">commits</tspan></text>
+  <rect x="64" y="324" width="176" height="64" rx="12.8" fill="#f7f1e3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="152" y="351.48">Request reaches</tspan><tspan x="152" y="368.98">minority side</tspan></text>
+  <path d="M 244 356 L 284 356" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
+  <rect x="288" y="324" width="144" height="64" rx="12.8" fill="#ff5252" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="360" y="351.48">Error</tspan><tspan x="360" y="368.98">returned</tspan></text>
+  <rect x="64" y="420" width="368" height="72" rx="14" fill="#f7f1e3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="248" y="451.48">Consistent reads, but the</tspan><tspan x="248" y="468.98">minority side is unavailable.</tspan></text>
+  <rect x="484" y="116" width="436" height="464" rx="14" fill="#fffaf0" stroke="#191714" stroke-width="2.5"/>
+  <rect x="508" y="140" width="188" height="28" rx="5.6" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" fill="#191714" text-anchor="middle" letter-spacing="0.8"><tspan x="602" y="156.84">AP · AVAILABILITY</tspan></text>
+  <text font-family="'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="24" font-weight="700" fill="#191714" text-anchor="start"><tspan x="508" y="211.68">Availability wins</tspan></text>
+  <rect x="508" y="240" width="176" height="64" rx="12.8" fill="#f7f1e3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="596" y="267.48">Request hits</tspan><tspan x="596" y="284.98">either side</tspan></text>
+  <path d="M 688 272 L 716 272" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
+  <rect x="720" y="240" width="144" height="64" rx="12.8" fill="#ffeb3b" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="792" y="267.48">Accepted</tspan><tspan x="792" y="284.98">locally</tspan></text>
+  <rect x="508" y="324" width="176" height="64" rx="12.8" fill="#f7f1e3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="596" y="351.48">Partition</tspan><tspan x="596" y="368.98">heals</tspan></text>
+  <path d="M 688 356 L 716 356" fill="none" stroke="#191714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-191714)"/>
+  <rect x="720" y="324" width="144" height="64" rx="12.8" fill="#2196f3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#191714" text-anchor="middle"><tspan x="792" y="351.48">Replicas</tspan><tspan x="792" y="368.98">reconcile</tspan></text>
+  <rect x="508" y="420" width="388" height="72" rx="14" fill="#f7f1e3" stroke="#191714" stroke-width="2.5"/>
+  <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#191714" text-anchor="middle"><tspan x="702" y="451.48">Always responds, but reads</tspan><tspan x="702" y="468.98">can be stale until repair.</tspan></text>
 </svg>

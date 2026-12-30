@@ -1,4 +1,6 @@
 ---
+import manifest from '../../data/diagrams/manifest.json';
+
 interface Props {
 	src: string;
 	alt: string;
@@ -16,14 +18,26 @@ if (!src?.startsWith('/diagrams/')) {
 if (!alt?.trim()) {
 	throw new Error(`Diagram ${src} requires non-empty alt text`);
 }
+
+const entry = manifest.find((item) => item.src === src);
+const width = entry?.width;
+const height = entry?.height;
 ---
 
 <figure class:list={['diagram', { 'diagram-expandable': zoom }]}>
-	<div class="diagram-frame" role="group" aria-label={caption ? `Diagram: ${caption}` : 'Diagram'} tabindex="0">
+	<div
+		class="diagram-frame"
+		role="group"
+		aria-label={caption ? `Diagram: ${caption}` : 'Diagram'}
+		tabindex="0"
+		style={width ? `--diagram-min-width: ${width}px;` : undefined}
+	>
 		<img
 			class="diagram-image"
 			src={src}
 			alt={alt}
+			width={width}
+			height={height}
 			loading={eager ? 'eager' : 'lazy'}
 			decoding="async"
 		/>
