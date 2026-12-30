@@ -1,7 +1,7 @@
 ---
 title: 'The CAP Theorem Explained: Consistency, Availability, and Partition Tolerance'
 description: 'A detailed engineering case study of the CAP theorem using Amazon Dynamo and Apache Cassandra, with practical consistency and availability trade-offs.'
-publishedAt: 2027-01-05
+publishedAt: 2026-12-30
 category: system-design
 tags:
   - System Design
@@ -29,10 +29,11 @@ Distributed systems need the CAP theorem because real-world infrastructure faces
 The theorem does not say "pick two." It says: *in the presence of a partition, you must choose between consistency and availability*. When there is no partition, all three properties can be satisfied. The real engineering challenge is designing systems that make the right trade-off under partition, not avoiding the choice entirely.
 
 <Diagram
-  src="/diagrams/cap-theorem-visual.png"
-  alt="Abstract editorial illustration for the CAP theorem: geometric shapes on a yellow grid"
-  caption="The CAP trade-off is a constraint on behavior during a partition, not a permanent choice of two properties."
+  src="/diagrams/cap-theorem-overview.svg"
+  alt="CAP theorem overview: cards define consistency, availability, and partition tolerance; under a network partition the system chooses CP (reject requests without quorum) or AP (accept requests and reconcile later)."
+  caption="Partition tolerance is mandatory; the CAP constraint forces a choice between consistency and availability only while the network is partitioned."
   eager
+  zoom
 />
 
 ---

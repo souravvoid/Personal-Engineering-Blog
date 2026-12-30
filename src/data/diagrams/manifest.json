@@ -1,17 +1,18 @@
 [
 	{
-		"slug": "cap-theorem-visual",
-		"src": "/diagrams/cap-theorem-visual.png",
-		"source": "images/cap-theorem-visual.png",
-		"sourceType": "raster",
-		"title": "CAP theorem editorial illustration",
-		"description": "Abstract editorial illustration using the publication palette: a yellow grid with a square, circle, and rounded rectangle.",
+		"slug": "cap-theorem-overview",
+		"src": "/diagrams/cap-theorem-overview.svg",
+		"source": "excalidraw/cap-theorem-overview.excalidraw",
+		"sourceType": "excalidraw",
+		"title": "CAP theorem: the partition constraint",
+		"description": "Three property cards define consistency, availability, and partition tolerance. During a network partition, partition tolerance is mandatory and the system must choose CP (reject requests without quorum) or AP (accept requests and reconcile later).",
 		"article": "cap-theorem-explained",
 		"topics": [
-			"CAP Theorem"
+			"CAP Theorem",
+			"Partition Behavior"
 		],
-		"width": 739,
-		"height": 472
+		"width": 960,
+		"height": 600
 	},
 	{
 		"slug": "cap-theorem-partition",

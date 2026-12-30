@@ -23,6 +23,16 @@ const shapes = ['a', 'b', 'c', 'd'] as const;
 				loading="lazy"
 				decoding="async"
 			/>
+		) : article.id === 'cap-theorem-explained' ? (
+			<img
+				class="article-cover-image"
+				src="/diagrams/cap-theorem-overview.svg"
+				alt="CAP theorem diagram: consistency, availability, and partition tolerance; under a partition, choose CP or AP"
+				width="960"
+				height="600"
+				loading="eager"
+				decoding="async"
+			/>
 		) : (
 			<svg class="article-cover-art" viewBox="0 0 480 300" role="img" aria-label={`Geometric illustration for ${article.data.title}`}>
 				<rect class="cover-bg" x="0" y="0" width="480" height="300" />
