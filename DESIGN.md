@@ -188,10 +188,10 @@ EOF
   Hover fills a topic cell with yellow.
 - **Most-read**: tabs for week / month / all time, keyboard-operable; only recorded
   values appear, otherwise an honest empty state.
-- **Article page**: paper reading surface, metadata row in mono, inline collapsible TOC
-  on narrow screens, sticky aside TOC on desktop, 4px reading progress bar, heading
-  anchors, copy-link button, author card, references section, previous/next links,
-  related articles.
+- **Article page**: paper reading surface, metadata row in mono, captioned cover/diagram
+  plate (`Fig.` label in mono), inline collapsible TOC on narrow screens, sticky aside TOC
+  on desktop, 4px reading progress bar, heading anchors, copy-link button, author card,
+  references section, previous/next links, related articles.
 - **Code blocks**: dark surface, hard border and shadow, blue header strip with language
   badge and copy button. Horizontal scrolling stays inside the block.
 - **Prose tables**: horizontally scrollable wrapper behaviour, bordered cells, `min-width`
@@ -200,10 +200,12 @@ EOF
   red accent with dark text. Both have a mono uppercase label.
 - **Diagrams**: `<Diagram>` renders a light editorial SVG/raster plate inside a hard
   `3px` bordered frame with a hard shadow, optional caption (`Fig.` label in mono), and
-  optional no-JS full-size link. Diagrams keep their intrinsic aspect ratio; below
-  `768px` the frame scrolls horizontally inside itself at the diagram's native viewBox
-  width so labels stay legible. Follow `docs/DIAGRAMS.md` for palette, typography,
-  accessibility, and source conventions.
+  optional no-JS full-size link and a mobile-only mono "Scroll to explore →" hint.
+  Diagrams keep their intrinsic aspect ratio; below `768px` the frame scrolls horizontally
+  inside itself at the diagram's native viewBox width so labels stay legible. Follow
+  `docs/DIAGRAMS.md` for palette, typography, accessibility, and source conventions.
+- **Empty states**: bordered elevated panel with a yellow icon, serif title, and an
+  action; below `768px` the icon stacks above the text with tighter padding.
 - **Footer**: inverse surface with brand, Explore, Publication, and Follow columns;
   links underlined; RSS, Sitemap, GitHub, LinkedIn, Contact, Privacy present.
 

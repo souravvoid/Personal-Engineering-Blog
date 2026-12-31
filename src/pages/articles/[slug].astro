@@ -55,6 +55,13 @@ const path = articlePath(article);
 const canonical = article.data.canonicalUrl ?? absoluteUrl(path);
 const coverImage = article.data.coverImage;
 const heroDiagram = article.id === 'cap-theorem-explained' ? '/diagrams/cap-theorem-overview.svg' : undefined;
+const coverCaption =
+	article.data.coverImageAlt ??
+	(coverImage
+		? `Cover image for ${article.data.title}.`
+		: heroDiagram
+			? 'CAP theorem at a glance: partition tolerance is mandatory; under a partition, choose CP or AP.'
+			: `Palette-only geometric cover for ${category.name}.`);
 const breadcrumbs = [
 	{ name: 'Home', path: '/' },
 	{ name: category.name, path: `/categories/${category.slug}` },
@@ -146,6 +153,7 @@ const components = {
 
 				<figure class="article-figure">
 					<ArticleCover article={article} />
+					<figcaption class="article-figure-caption diagram-caption">{coverCaption}</figcaption>
 				</figure>
 
 				{hasToc && <div class="article-toc-inline"><ArticleToc headings={headings} variant="details" /></div>}

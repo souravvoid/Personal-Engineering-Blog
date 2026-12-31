@@ -1978,6 +1978,11 @@ select:disabled {
 	display: none;
 }
 
+.article-figure-caption {
+	margin-top: var(--space-2);
+	text-wrap: pretty;
+}
+
 .article-content {
 	grid-column: 1;
 	min-width: 0;
@@ -2053,6 +2058,15 @@ select:disabled {
 
 .diagram-zoom:hover {
 	color: var(--accent-blue-hover);
+}
+
+.diagram-scroll-hint {
+	display: none;
+	flex: none;
+	color: var(--ink-muted);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	font-weight: 600;
 }
 
 .article-end {
@@ -3076,6 +3090,13 @@ select:disabled {
 		min-width: 7rem;
 	}
 
+	.empty-state {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-2);
+		padding: var(--space-3);
+	}
+
 	.diagram {
 		margin: var(--space-3) 0;
 	}
@@ -3086,6 +3107,10 @@ select:disabled {
 
 	.diagram-image {
 		min-width: var(--diagram-min-width, 44rem);
+	}
+
+	.diagram-scroll-hint {
+		display: inline;
 	}
 }
 
