@@ -1,5 +1,6 @@
 ---
 import type { Article, PopularityRange } from '../lib/articles';
+import { formatDate } from '../lib/format';
 import ArticleCard from './ArticleCard.astro';
 
 interface Props {
@@ -67,7 +68,7 @@ const hasData = ranges.some((range) => range.entries.length > 0);
 							)}
 						</ol>
 					))}
-					{generatedAt && <p class="popularity-note">Aggregated from recorded reads; last updated {new Date(generatedAt).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}.</p>}
+					{generatedAt && <p class="popularity-note">Aggregated from recorded reads; last updated {formatDate(generatedAt)}.</p>}
 				</div>
 			) : (
 				<div class="empty-state">
@@ -93,7 +94,7 @@ const hasData = ranges.some((range) => range.entries.length > 0);
 		const tabs = [...group.querySelectorAll<HTMLButtonElement>('[data-range-tab]')];
 		const panels = [...group.querySelectorAll<HTMLElement>('[data-range-panel]')];
 
-		function selectTab(tab: HTMLButtonElement, focus = false) {
+		function selectTab(tab: HTMLButtonElement, focus = false, syncUrl = true) {
 			const range = tab.dataset.rangeTab;
 			for (const item of tabs) {
 				const selected = item === tab;
@@ -103,10 +104,23 @@ const hasData = ranges.some((range) => range.entries.length > 0);
 			for (const panel of panels) {
 				panel.hidden = panel.dataset.rangePanel !== range;
 			}
+			if (syncUrl) {
+				const url = new URL(window.location.href);
+				if (range && range !== tabs[0]?.dataset.rangeTab) {
+					url.searchParams.set('period', range);
+				} else {
+					url.searchParams.delete('period');
+				}
+				window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+			}
 			if (focus) {
 				tab.focus();
 			}
 		}
+
+		const initialRange = new URLSearchParams(window.location.search).get('period');
+		const initialTab = tabs.find((tab) => tab.dataset.rangeTab === initialRange) ?? tabs[0];
+		if (initialTab) selectTab(initialTab, false, false);
 
 		tabs.forEach((tab, index) => {
 			tab.addEventListener('click', () => selectTab(tab));

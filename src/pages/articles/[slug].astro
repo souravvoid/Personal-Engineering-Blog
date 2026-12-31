@@ -54,6 +54,7 @@ const { newer, older } = await getAdjacentArticles(article);
 const path = articlePath(article);
 const canonical = article.data.canonicalUrl ?? absoluteUrl(path);
 const coverImage = article.data.coverImage;
+const heroDiagram = article.id === 'cap-theorem-explained' ? '/diagrams/cap-theorem-overview.svg' : undefined;
 const breadcrumbs = [
 	{ name: 'Home', path: '/' },
 	{ name: category.name, path: `/categories/${category.slug}` },
@@ -76,8 +77,13 @@ const components = {
 	title={article.data.title}
 	description={article.data.description}
 	canonicalUrl={canonical}
-	image={coverImage}
-	imageAlt={article.data.coverImageAlt ?? `Illustration for ${article.data.title}`}
+	image={coverImage ?? heroDiagram}
+	imageAlt={
+		article.data.coverImageAlt ??
+		(heroDiagram
+			? 'CAP theorem diagram: consistency, availability, and partition tolerance; under a partition, choose CP or AP'
+			: `Illustration for ${article.data.title}`)
+	}
 	type="article"
 	publishedTime={publishedAt.toISOString()}
 	modifiedTime={modifiedAt.toISOString()}
@@ -131,10 +137,10 @@ const components = {
 							type="button"
 							data-copy-link
 							data-copy-url={canonical}
-							aria-live="polite"
 						>
 							Copy link
 						</button>
+						<span class="sr-only" role="status" aria-live="polite" data-copy-link-status></span>
 					</div>
 				</header>
 
@@ -217,9 +223,18 @@ const components = {
 			progress.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
 		};
 
+		let frame = 0;
+		const scheduleProgress = () => {
+			if (frame) return;
+			frame = window.requestAnimationFrame(() => {
+				frame = 0;
+				updateProgress();
+			});
+		};
+
 		updateProgress();
-		window.addEventListener('scroll', updateProgress, { passive: true });
-		window.addEventListener('resize', updateProgress);
+		window.addEventListener('scroll', scheduleProgress, { passive: true });
+		window.addEventListener('resize', scheduleProgress);
 	}
 
 	// Copy a full section URL when a heading anchor is clicked.
@@ -233,6 +248,7 @@ const components = {
 	});
 
 	// Copy the article's canonical URL with a short confirmation.
+	const copyStatus = document.querySelector<HTMLElement>('[data-copy-link-status]');
 	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-link]')) {
 		let resetTimer: number | undefined;
 		button.addEventListener('click', async () => {
@@ -240,12 +256,15 @@ const components = {
 			try {
 				await navigator.clipboard.writeText(url);
 				button.textContent = 'Link copied';
+				if (copyStatus) copyStatus.textContent = 'Link copied.';
 			} catch {
 				button.textContent = 'Copy failed';
+				if (copyStatus) copyStatus.textContent = 'Copy failed. Copy the link from your browser address bar.';
 			}
 			window.clearTimeout(resetTimer);
 			resetTimer = window.setTimeout(() => {
 				button.textContent = 'Copy link';
+				if (copyStatus) copyStatus.textContent = '';
 			}, 1800);
 		});
 	}

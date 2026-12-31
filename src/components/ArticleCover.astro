@@ -20,7 +20,8 @@ const shapes = ['a', 'b', 'c', 'd'] as const;
 				alt={article.data.coverImageAlt ?? ''}
 				width="1200"
 				height="630"
-				loading="lazy"
+				loading={className === 'featured-card-cover' ? 'lazy' : 'eager'}
+				fetchpriority={className === 'featured-card-cover' ? undefined : 'high'}
 				decoding="async"
 			/>
 		) : article.id === 'cap-theorem-explained' ? (
@@ -31,6 +32,7 @@ const shapes = ['a', 'b', 'c', 'd'] as const;
 				width="960"
 				height="600"
 				loading="eager"
+				fetchpriority="high"
 				decoding="async"
 			/>
 		) : (

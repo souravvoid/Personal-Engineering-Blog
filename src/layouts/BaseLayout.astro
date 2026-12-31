@@ -1,4 +1,5 @@
 ---
+import jetbrainsMonoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -78,6 +79,7 @@ const safeJsonLd = (value: JsonLdObject) =>
 		<meta name="description" content={description} />
 		{noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
 		<link rel="canonical" href={canonical} />
+		<link rel="preload" as="font" type="font/woff2" href={jetbrainsMonoLatin} crossorigin />
 		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e3" />
 		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181614" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

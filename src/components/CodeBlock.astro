@@ -21,7 +21,8 @@ const label = languageLabels[language] ?? (language ? language : 'Code');
 <figure class="code-block" data-language={language || undefined}>
 	<figcaption class="code-block-header">
 		<span class="code-block-language">{label}</span>
-		<button class="copy-button" type="button" data-copy-code aria-live="polite">Copy</button>
+		<button class="copy-button" type="button" data-copy-code>Copy</button>
+		<span class="sr-only" role="status" aria-live="polite" data-copy-code-status></span>
 	</figcaption>
 	<pre class={className} translate="no" {...rest}><slot /></pre>
 </figure>
@@ -56,6 +57,7 @@ const label = languageLabels[language] ?? (language ? language : 'Code');
 	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy-code]');
 
 	for (const button of buttons) {
+		const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-code-status]');
 		let resetTimer: number | undefined;
 
 		button.addEventListener('click', async () => {
@@ -65,13 +67,16 @@ const label = languageLabels[language] ?? (language ? language : 'Code');
 			try {
 				await copyText(code);
 				button.textContent = 'Copied';
+				if (status) status.textContent = 'Code copied.';
 			} catch {
 				button.textContent = 'Copy failed';
+				if (status) status.textContent = 'Copy failed. Select the code and copy it manually.';
 			}
 
 			window.clearTimeout(resetTimer);
 			resetTimer = window.setTimeout(() => {
 				button.textContent = 'Copy';
+				if (status) status.textContent = '';
 			}, 1600);
 		});
 	}

@@ -20,17 +20,19 @@ if (!alt?.trim()) {
 }
 
 const entry = manifest.find((item) => item.src === src);
-const width = entry?.width;
-const height = entry?.height;
+if (!entry) {
+	throw new Error(`Diagram ${src} is missing from the manifest`);
+}
+const { width, height } = entry;
 ---
 
 <figure class:list={['diagram', { 'diagram-expandable': zoom }]}>
 	<div
 		class="diagram-frame"
-		role="group"
-		aria-label={caption ? `Diagram: ${caption}` : 'Diagram'}
+		role="region"
+		aria-label="Scrollable diagram"
 		tabindex="0"
-		style={width ? `--diagram-min-width: ${width}px;` : undefined}
+		style={`--diagram-min-width: ${width}px;`}
 	>
 		<img
 			class="diagram-image"
@@ -43,19 +45,18 @@ const height = entry?.height;
 		/>
 	</div>
 	{(caption || zoom) && (
-		<div class="diagram-meta">
-			{caption && <figcaption class="diagram-caption">{caption}</figcaption>}
+		<figcaption class="diagram-meta">
+			{caption && <span class="diagram-caption">{caption}</span>}
 			{zoom && (
 				<a
 					class="diagram-zoom"
 					href={src}
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label={`Open full-size diagram in a new tab: ${alt}`}
 				>
 					Open full size <span aria-hidden="true">↗</span>
 				</a>
 			)}
-		</div>
+		</figcaption>
 	)}
 </figure>

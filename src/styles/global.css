@@ -422,7 +422,7 @@ button {
 	z-index: var(--z-overlay);
 	display: grid;
 	gap: 0.25rem;
-	width: min(16rem, calc(100vw - 2rem));
+	width: min(16rem, calc(100% - 2rem));
 	padding: var(--space-2);
 	border: var(--border-width) solid var(--border);
 	border-radius: var(--radius);
@@ -1997,6 +1997,7 @@ select:disabled {
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
 	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
 }
 
 .diagram-frame:focus-visible {
@@ -2394,8 +2395,14 @@ select:disabled {
 /* Heading anchors */
 
 .heading-anchor {
-	margin-left: 0.35rem;
-	padding: 0 0.25rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.25rem;
+	min-height: 2.25rem;
+	margin-left: 0.25rem;
+	padding: 0 0.5rem;
+	vertical-align: middle;
 	border-radius: var(--radius-sm);
 	font-family: var(--font-mono);
 	font-size: 0.75em;
