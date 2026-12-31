@@ -16,6 +16,23 @@ Avoid generic SaaS layouts (gradient hero, three equal feature cards, glassmorph
 heavy animation, 3D effects, tiny low-contrast type, stock photography, and content
 that pretends the archive is busier than it is.
 
+## Token hierarchy
+
+Styling is plain CSS custom properties in `src/styles/global.css` — no utility
+framework or build-time token transform. Three layers keep changes small and
+predictable:
+
+1. **Primitive values** — hex colours, rem sizes, and durations declared once in
+   `:root` and overridden only in `[data-theme='dark']`.
+2. **Semantic tokens** — purpose-named surfaces, ink, borders, and accents
+   (`--bg`, `--paper`, `--ink`, `--accent`). Components reference these, never raw hex.
+3. **Component tokens and variants** — code, shape, elevation, focus, and motion
+   tokens (`--code-bg`, `--radius`, `--shadow`, `--focus-ring`), composed into
+   selector variants (`.article-row-ranked`, `[data-state='error']`,
+   `[aria-current='page']`). Component state order is base → variant →
+   `:hover` / `:active` / `:focus-visible`, all derived from semantic tokens.
+   Add new variants as CSS rules using existing tokens before adding new tokens.
+
 ## Colour tokens
 
 | Token | Light | Dark | Use |
@@ -24,17 +41,26 @@ that pretends the archive is busier than it is.
 | `--bg-elevated` | `#fffaf0` | `#23201c` | Cards, panels, header |
 | `--bg-muted` | `#eee5d2` | `#2b2722` | Alternating sections, controls |
 | `--paper` | `#fffaf0` | `#201d19` | Article reading surface |
+| `--paper-ink` | `#1b1813` | `#f4ecdc` | Text on article reading surface |
+| `--paper-muted` | `#544b3e` | `#c7bca8` | Metadata and secondary text on paper |
 | `--ink` | `#191714` | `#f4ecdc` | Primary text |
 | `--ink-muted` | `#4f473b` | `#c4b9a6` | Secondary text, metadata |
 | `--border` | `#191714` | `#efe6d6` | Structural borders |
 | `--border-soft` | `#a99d89` | `#7c7263` | Rules, quiet separators, TOC rail |
 | `--accent` | `#ffeb3b` | `#f5df3a` | Primary highlight, active controls |
+| `--accent-hover` | `#f2dc24` | `#e2cb25` | Accent hover state |
 | `--accent-blue` | `#2196f3` | `#4da3ff` | Category labels, progress, info states |
+| `--accent-blue-hover` | `#1976d2` | `#2f8de6` | Blue hover state |
 | `--accent-red` | `#ff5252` | `#ff6b6b` | Warnings, error states, one cover family |
+| `--accent-red-hover` | `#d93636` | `#e64c4c` | Red hover state |
 | `--accent-ink` | `#191714` | `#11100e` | Text on accent fills |
 | `--surface-dark` | `#191714` | `#0f0e0d` | Footer, inverse surfaces |
 | `--on-dark` | `#f7f1e3` | `#f4ecdc` | Text on inverse surfaces |
 | `--code-bg` | `#12100e` | `#0d0c0b` | Code block and inline code surface |
+| `--code-header` | `#2196f3` | `#2a2925` | Code block header strip |
+| `--code-ink` | `#f4ecdc` | `#f4ecdc` | Code block text |
+| `--shadow-color` | `#191714` | `#000000` | Hard offset shadow colour |
+| `--focus-ring` | `#191714` | `#f5df3a` | Keyboard focus outline |
 | `--yellow-on-dark` | `#ffeb3b` | `#f5df3a` | Inline code, footer accents |
 
 Rules:
@@ -192,8 +218,9 @@ EOF
   plate (`Fig.` label in mono), inline collapsible TOC on narrow screens, sticky aside TOC
   on desktop, 4px reading progress bar, heading anchors, copy-link button, author card,
   references section, previous/next links, related articles.
-- **Code blocks**: dark surface, hard border and shadow, blue header strip with language
-  badge and copy button. Horizontal scrolling stays inside the block.
+- **Code blocks**: dark surface, hard border and shadow, `--code-header` strip (blue in
+  light, neutral in dark) with language badge and copy button. Horizontal scrolling stays
+  inside the block.
 - **Prose tables**: horizontally scrollable wrapper behaviour, bordered cells, `min-width`
   so columns remain readable.
 - **Callouts**: `<Note>` and `<Warning>` only. Note is elevated paper; Warning uses the

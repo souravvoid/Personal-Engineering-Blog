@@ -1,12 +1,18 @@
 /* ==========================================================================
    Sourav — Engineering notes
    Editorial design system (see DESIGN.md for the full specification)
+
+   Plain-CSS token hierarchy:
+     1. Primitive values (hex, rem, ms) live once in :root and [data-theme='dark'].
+     2. Semantic tokens (--bg, --ink, --accent, --border) are theme-scoped.
+     3. Component tokens and variants compose semantic tokens; states follow
+        base → variant ([data-*], [aria-*], .variant) → :hover/:active/:focus-visible.
    ========================================================================== */
 
 :root {
 	color-scheme: light;
 
-	/* Surfaces and ink */
+	/* Semantic: surfaces and ink */
 	--bg: #f7f1e3;
 	--bg-elevated: #fffaf0;
 	--bg-muted: #eee5d2;
@@ -18,7 +24,7 @@
 	--border: #191714;
 	--border-soft: #a99d89;
 
-	/* Accents — same family across themes, tuned for contrast */
+	/* Semantic: accents — same family across themes, tuned for contrast */
 	--accent: #ffeb3b;
 	--accent-blue: #2196f3;
 	--accent-red: #ff5252;
@@ -30,12 +36,12 @@
 	--on-dark: #f7f1e3;
 	--yellow-on-dark: #ffeb3b;
 
-	/* Code */
+	/* Component: code surface */
 	--code-bg: #12100e;
 	--code-header: #2196f3;
 	--code-ink: #f4ecdc;
 
-	/* Shape */
+	/* Component: shape, elevation, focus */
 	--radius: 0.5rem;
 	--radius-sm: 0.25rem;
 	--border-width: 3px;
